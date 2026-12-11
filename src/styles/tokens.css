@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+:root,
+[data-skin='ametista'] {
+  color-scheme: light;
+
+  --am-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --am-color-background: #ffffff;
+  --am-color-surface: #ffffff;
+  --am-color-surface-muted: #f6f4fb;
+  --am-color-foreground: #201733;
+  --am-color-muted: #6b6280;
+  --am-color-border: #ded8ea;
+
+  --am-color-primary: #6d28d9;
+  --am-color-primary-hover: #5b21b6;
+  --am-color-primary-active: #4c1d95;
+  --am-color-primary-fg: #ffffff;
+
+  --am-color-secondary: #ede9fe;
+  --am-color-secondary-hover: #ddd6fe;
+  --am-color-secondary-fg: #4c1d95;
+
+  --am-color-success: #15803d;
+  --am-color-success-surface: #ecfdf3;
+  --am-color-warning: #b45309;
+  --am-color-warning-surface: #fffbeb;
+  --am-color-danger: #b91c1c;
+  --am-color-danger-hover: #991b1b;
+  --am-color-danger-surface: #fef2f2;
+
+  --am-color-focus: #2563eb;
+  --am-color-backdrop: rgb(15 12 24 / 55%);
+
+  --am-radius-sm: 0.375rem;
+  --am-radius-md: 0.625rem;
+  --am-radius-lg: 1rem;
+  --am-radius-full: 9999px;
+
+  --am-shadow-sm: 0 1px 2px rgb(32 23 51 / 8%);
+  --am-shadow-md: 0 8px 24px rgb(32 23 51 / 12%);
+
+  --am-control-height: 40px;
+}
+
+[data-skin='opala'] {
+  --am-color-background: #fffaf7;
+  --am-color-surface: #ffffff;
+  --am-color-surface-muted: #fff1eb;
+  --am-color-foreground: #3d2029;
+  --am-color-muted: #7c5e68;
+  --am-color-border: #efd8d0;
+
+  --am-color-primary: #be3c6b;
+  --am-color-primary-hover: #a42e5c;
+  --am-color-primary-active: #8b244d;
+  --am-color-primary-fg: #ffffff;
+
+  --am-color-secondary: #ffe4ec;
+  --am-color-secondary-hover: #ffd3e0;
+  --am-color-secondary-fg: #8b244d;
+
+  --am-color-backdrop: rgb(61 32 41 / 55%);
+}
+
+[data-skin='high-contrast'] {
+  color-scheme: dark;
+
+  --am-color-background: #000000;
+  --am-color-surface: #000000;
+  --am-color-surface-muted: #121212;
+  --am-color-foreground: #ffffff;
+  --am-color-muted: #e5e5e5;
+  --am-color-border: #ffffff;
+
+  --am-color-primary: #ffffff;
+  --am-color-primary-hover: #e5e5e5;
+  --am-color-primary-active: #cccccc;
+  --am-color-primary-fg: #000000;
+
+  --am-color-secondary: #000000;
+  --am-color-secondary-hover: #1a1a1a;
+  --am-color-secondary-fg: #ffffff;
+
+  --am-color-success: #b7f7c2;
+  --am-color-success-surface: #001b08;
+  --am-color-warning: #ffe08a;
+  --am-color-warning-surface: #1c1300;
+  --am-color-danger: #ffb4b4;
+  --am-color-danger-hover: #ffcdcd;
+  --am-color-danger-surface: #240000;
+
+  --am-color-focus: #ffe608;
+  --am-color-backdrop: rgb(0 0 0 / 85%);
+
+  --am-shadow-sm: none;
+  --am-shadow-md: none;
+}
+
+[data-density='compact'] {
+  --am-control-height: 32px;
+}
+
+@theme inline {
+  --spacing: 4px;
+
+  --font-am-sans: var(--am-font-sans);
+
+  --color-am-background: var(--am-color-background);
+  --color-am-surface: var(--am-color-surface);
+  --color-am-surface-muted: var(--am-color-surface-muted);
+  --color-am-foreground: var(--am-color-foreground);
+  --color-am-muted: var(--am-color-muted);
+  --color-am-border: var(--am-color-border);
+  --color-am-primary: var(--am-color-primary);
+  --color-am-primary-hover: var(--am-color-primary-hover);
+  --color-am-primary-active: var(--am-color-primary-active);
+  --color-am-primary-fg: var(--am-color-primary-fg);
+  --color-am-secondary: var(--am-color-secondary);
+  --color-am-secondary-hover: var(--am-color-secondary-hover);
+  --color-am-secondary-fg: var(--am-color-secondary-fg);
+  --color-am-success: var(--am-color-success);
+  --color-am-success-surface: var(--am-color-success-surface);
+  --color-am-warning: var(--am-color-warning);
+  --color-am-warning-surface: var(--am-color-warning-surface);
+  --color-am-danger: var(--am-color-danger);
+  --color-am-danger-hover: var(--am-color-danger-hover);
+  --color-am-danger-surface: var(--am-color-danger-surface);
+  --color-am-focus: var(--am-color-focus);
+
+  --radius-am-sm: var(--am-radius-sm);
+  --radius-am-md: var(--am-radius-md);
+  --radius-am-lg: var(--am-radius-lg);
+
+  --shadow-am-sm: var(--am-shadow-sm);
+  --shadow-am-md: var(--am-shadow-md);
+}

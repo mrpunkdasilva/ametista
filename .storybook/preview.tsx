@@ -1,0 +1,59 @@
+import type { Preview } from '@storybook/react-vite'
+import { ThemeProvider } from '../src/theme'
+import { skinLabels, skins, type Skin } from '../src/theme/skins'
+import '../src/styles/globals.css'
+
+const preview: Preview = {
+  globalTypes: {
+    skin: {
+      description: 'Skin aplicada a todos os componentes',
+      defaultValue: 'ametista',
+      toolbar: {
+        title: 'Skin',
+        icon: 'paintbrush',
+        dynamicTitle: true,
+        items: skins.map((skin) => ({ value: skin, title: skinLabels[skin] })),
+      },
+    },
+  },
+  parameters: {
+    layout: 'centered',
+    controls: {
+      matchers: {
+        color: /(background|color)$/i,
+        date: /Date$/i,
+      },
+    },
+    a11y: {
+      test: 'error',
+    },
+    viewport: {
+      viewports: {
+        mobile: {
+          name: 'Mobile · 375px',
+          styles: { width: '375px', height: '720px' },
+        },
+        tablet: {
+          name: 'Tablet · 768px',
+          styles: { width: '768px', height: '900px' },
+        },
+        desktop: {
+          name: 'Desktop · 1280px',
+          styles: { width: '1280px', height: '900px' },
+        },
+      },
+    },
+  },
+  decorators: [
+    (Story, context) => (
+      <ThemeProvider
+        skin={(context.globals.skin as Skin) ?? 'ametista'}
+        className="min-h-[160px] w-full max-w-[1180px] p-4"
+      >
+        <Story />
+      </ThemeProvider>
+    ),
+  ],
+}
+
+export default preview
