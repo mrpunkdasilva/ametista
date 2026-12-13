@@ -3,7 +3,7 @@ import { Search, Trash2 } from 'lucide-react'
 import { IconButton } from './IconButton'
 
 const meta = {
-  title: 'Componentes/IconButton',
+  title: 'Componentes/Ações/IconButton',
   component: IconButton,
   tags: ['autodocs'],
   args: { label: 'Buscar', icon: <Search aria-hidden="true" className="size-5" /> },

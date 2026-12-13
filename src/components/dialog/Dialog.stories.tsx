@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '../button/Button'
-import { Dialog } from './Dialog'
+import { Dialog, DialogClose } from './Dialog'
 
 const meta = {
-  title: 'Componentes/Dialog',
+  title: 'Componentes/Sobreposição/Dialog',
   component: Dialog,
   tags: ['autodocs'],
   args: {
@@ -17,8 +17,8 @@ const meta = {
     ),
     footer: (
       <>
-        <Button variant="secondary">Voltar</Button>
-        <Button>Confirmar</Button>
+        <DialogClose render={<Button variant="secondary">Voltar</Button>} />
+        <DialogClose render={<Button>Confirmar</Button>} />
       </>
     ),
   },
@@ -37,4 +37,7 @@ type Story = StoryObj<typeof meta>
 
 export const Padrao: Story = {}
 export const Grande: Story = { args: { size: 'lg' } }
-export const Aberto: Story = { args: { open: true, trigger: undefined } }
+export const Aberto: Story = {
+  tags: ['!autodocs'],
+  args: { defaultOpen: true, trigger: undefined },
+}

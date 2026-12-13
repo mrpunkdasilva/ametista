@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Switch } from './Switch'
 
 const meta = {
-  title: 'Componentes/Switch',
+  title: 'Componentes/Formulários/Switch',
   component: Switch,
   tags: ['autodocs'],
   args: { label: 'Receber notificações', hint: 'Você pode desativar quando quiser.' },

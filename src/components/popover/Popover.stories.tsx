@@ -3,7 +3,7 @@ import { Button } from '../button/Button'
 import { Popover } from './Popover'
 
 const meta = {
-  title: 'Componentes/Popover',
+  title: 'Componentes/Sobreposição/Popover',
   component: Popover,
   tags: ['autodocs'],
   args: {

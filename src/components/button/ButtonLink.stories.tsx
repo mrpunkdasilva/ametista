@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ButtonLink } from './ButtonLink'
 
 const meta = {
-  title: 'Componentes/ButtonLink',
+  title: 'Componentes/Ações/ButtonLink',
   component: ButtonLink,
   tags: ['autodocs'],
   args: { href: '#catalogo', children: 'Ver catálogo' },

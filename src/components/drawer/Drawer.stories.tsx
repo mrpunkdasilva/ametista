@@ -3,7 +3,7 @@ import { Button } from '../button/Button'
 import { Drawer } from './Drawer'
 
 const meta = {
-  title: 'Componentes/Drawer',
+  title: 'Componentes/Sobreposição/Drawer',
   component: Drawer,
   tags: ['autodocs'],
   args: {

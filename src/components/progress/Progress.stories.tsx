@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Progress } from './Progress'
 
 const meta = {
-  title: 'Componentes/Progress',
+  title: 'Componentes/Feedback/Progress',
   component: Progress,
   tags: ['autodocs'],
   args: { label: 'Progresso do pedido', value: 60, showValue: true },

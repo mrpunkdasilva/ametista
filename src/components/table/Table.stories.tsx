@@ -3,7 +3,7 @@ import { Badge } from '../badge/Badge'
 import { Table, TableCell, TableHead } from './Table'
 
 const meta = {
-  title: 'Componentes/Table',
+  title: 'Componentes/Exibição de dados/Table',
   component: Table,
   tags: ['autodocs'],
   parameters: {

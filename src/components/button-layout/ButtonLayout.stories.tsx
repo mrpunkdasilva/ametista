@@ -4,7 +4,7 @@ import { ButtonLink } from '../button/ButtonLink'
 import { ButtonLayout } from './ButtonLayout'
 
 const meta = {
-  title: 'Componentes/ButtonLayout',
+  title: 'Componentes/Ações/ButtonLayout',
   component: ButtonLayout,
   tags: ['autodocs'],
   parameters: {

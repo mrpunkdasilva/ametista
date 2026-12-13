@@ -9,7 +9,7 @@ const options = [
 ]
 
 const meta = {
-  title: 'Componentes/Select',
+  title: 'Componentes/Formulários/Select',
   component: Select,
   tags: ['autodocs'],
   args: { label: 'Tipo de cliente', options, placeholder: 'Escolha um tipo' },

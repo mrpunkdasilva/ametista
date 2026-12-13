@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Pagination } from './Pagination'
 
 const meta = {
-  title: 'Componentes/Pagination',
+  title: 'Componentes/Navegação/Pagination',
   component: Pagination,
   tags: ['autodocs'],
   args: { totalPages: 8 },

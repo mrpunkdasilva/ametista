@@ -3,7 +3,7 @@ import { Button } from '../button/Button'
 import { Tooltip } from './Tooltip'
 
 const meta = {
-  title: 'Componentes/Tooltip',
+  title: 'Componentes/Sobreposição/Tooltip',
   component: Tooltip,
   tags: ['autodocs'],
   args: {

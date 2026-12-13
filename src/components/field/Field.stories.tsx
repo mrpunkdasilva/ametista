@@ -3,7 +3,7 @@ import { Field } from './Field'
 import { Input } from '../input/Input'
 
 const meta = {
-  title: 'Componentes/Field',
+  title: 'Componentes/Formulários/Field',
   component: Field,
   tags: ['autodocs'],
   args: { label: 'Telefone', children: () => null },

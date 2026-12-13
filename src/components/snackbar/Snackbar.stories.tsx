@@ -3,7 +3,7 @@ import { Button } from '../button/Button'
 import { Snackbar } from './Snackbar'
 
 const meta = {
-  title: 'Componentes/Snackbar',
+  title: 'Componentes/Feedback/Snackbar',
   component: Snackbar,
   tags: ['autodocs'],
   args: { message: 'Pedido copiado para a área de transferência.' },

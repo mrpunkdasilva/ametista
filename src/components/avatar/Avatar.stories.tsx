@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from './Avatar'
 
 const meta = {
-  title: 'Componentes/Avatar',
+  title: 'Componentes/Exibição de dados/Avatar',
   component: Avatar,
   tags: ['autodocs'],
   args: { alt: 'Nome do cliente', initials: 'AN' },

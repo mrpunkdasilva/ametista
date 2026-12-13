@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RadioGroup } from './RadioGroup'
 
 const meta = {
-  title: 'Componentes/RadioGroup',
+  title: 'Componentes/Formulários/RadioGroup',
   component: RadioGroup,
   tags: ['autodocs'],
   args: {

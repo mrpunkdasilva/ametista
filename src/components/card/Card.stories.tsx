@@ -3,7 +3,7 @@ import { Button } from '../button/Button'
 import { Card, CardDescription } from './Card'
 
 const meta = {
-  title: 'Componentes/Card',
+  title: 'Componentes/Exibição de dados/Card',
   component: Card,
   tags: ['autodocs'],
   parameters: {

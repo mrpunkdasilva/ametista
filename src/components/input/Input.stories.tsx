@@ -3,7 +3,7 @@ import { Mail } from 'lucide-react'
 import { Input } from './Input'
 
 const meta = {
-  title: 'Componentes/Input',
+  title: 'Componentes/Formulários/Input',
   component: Input,
   tags: ['autodocs'],
   args: { label: 'E-mail', placeholder: 'voce@empresa.com', type: 'email' },

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Accordion } from './Accordion'
 
 const meta = {
-  title: 'Componentes/Accordion',
+  title: 'Componentes/Exibição de dados/Accordion',
   component: Accordion,
   tags: ['autodocs'],
   args: {

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from './Badge'
 
 const meta = {
-  title: 'Componentes/Badge',
+  title: 'Componentes/Exibição de dados/Badge',
   component: Badge,
   tags: ['autodocs'],
   args: { children: 'Em estoque', tone: 'success' },
