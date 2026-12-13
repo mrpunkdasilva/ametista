@@ -4,6 +4,9 @@
   "description": "Design system da Opala: componentes acessíveis, responsivos e baseados em shadcn/Base UI.",
   "license": "UNLICENSED",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist"
   ],
@@ -31,7 +34,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:a11y": "vitest run src/tests/a11y"
+    "test:a11y": "vitest run src/tests/a11y",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
