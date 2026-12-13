@@ -27,10 +27,13 @@ export function Accordion({
   multiple = false,
   className,
 }: AccordionProps) {
+  const safeValue = Array.isArray(value) ? value : undefined
+  const safeDefaultValue = Array.isArray(defaultValue) ? defaultValue : undefined
+
   return (
     <AccordionPrimitive.Root
-      defaultValue={defaultValue}
-      value={value}
+      defaultValue={safeDefaultValue}
+      value={safeValue}
       onValueChange={onValueChange}
       multiple={multiple}
       className={cn('w-full divide-y divide-am-border border-y border-am-border', className)}

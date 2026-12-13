@@ -8,15 +8,15 @@ const tones = {
     Icon: Info,
   },
   success: {
-    wrapper: 'border-transparent bg-am-success-surface text-am-success',
+    wrapper: 'border-am-success bg-am-success-surface text-am-success',
     Icon: CheckCircle2,
   },
   warning: {
-    wrapper: 'border-transparent bg-am-warning-surface text-am-warning',
+    wrapper: 'border-am-warning bg-am-warning-surface text-am-warning',
     Icon: TriangleAlert,
   },
   danger: {
-    wrapper: 'border-transparent bg-am-danger-surface text-am-danger',
+    wrapper: 'border-am-danger bg-am-danger-surface text-am-danger',
     Icon: AlertCircle,
   },
 } as const

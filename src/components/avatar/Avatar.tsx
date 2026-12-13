@@ -15,12 +15,21 @@ const sizes = {
   lg: 'size-14 text-base',
 } as const
 
+const sizePx = {
+  sm: 32,
+  md: 40,
+  lg: 56,
+} as const
+
 export function Avatar({ src, alt, initials, size = 'md', className }: AvatarProps) {
   const [failed, setFailed] = useState(false)
   const showImage = Boolean(src) && !failed
+  const dimension = sizePx[size]
 
   return (
     <span
+      role={showImage ? undefined : 'img'}
+      aria-label={showImage ? undefined : alt}
       className={cn(
         'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-am-full bg-am-secondary text-am-secondary-fg font-semibold',
         sizes[size],
@@ -31,6 +40,9 @@ export function Avatar({ src, alt, initials, size = 'md', className }: AvatarPro
         <img
           src={src}
           alt={alt}
+          width={dimension}
+          height={dimension}
+          decoding="async"
           onError={() => setFailed(true)}
           className="size-full object-cover"
         />

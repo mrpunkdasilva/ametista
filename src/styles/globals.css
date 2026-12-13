@@ -9,6 +9,8 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1rem;
+    scroll-padding-bottom: 1rem;
   }
 
   body {

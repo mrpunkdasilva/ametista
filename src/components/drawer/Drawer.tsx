@@ -1,6 +1,6 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { isValidElement, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
 export interface DrawerProps {
@@ -37,7 +37,13 @@ export function Drawer({
 }: DrawerProps) {
   return (
     <DialogPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-      {trigger ? <DialogPrimitive.Trigger>{trigger}</DialogPrimitive.Trigger> : null}
+      {trigger ? (
+        isValidElement(trigger) ? (
+          <DialogPrimitive.Trigger render={trigger} />
+        ) : (
+          <DialogPrimitive.Trigger>{trigger}</DialogPrimitive.Trigger>
+        )
+      ) : null}
       <DialogPrimitive.Portal>
         <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-am-backdrop transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
         <DialogPrimitive.Popup
@@ -52,7 +58,7 @@ export function Drawer({
             <DialogPrimitive.Title className="text-xl font-semibold">{title}</DialogPrimitive.Title>
             <DialogPrimitive.Close
               aria-label="Fechar painel"
-              className="rounded-am-sm p-1 text-am-muted hover:bg-am-surface-muted hover:text-am-foreground"
+              className="rounded-am-sm p-1.5 text-am-muted hover:bg-am-surface-muted hover:text-am-foreground"
             >
               <X aria-hidden="true" className="size-5" />
             </DialogPrimitive.Close>

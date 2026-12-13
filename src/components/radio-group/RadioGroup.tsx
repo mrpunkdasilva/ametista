@@ -42,6 +42,7 @@ export function RadioGroup({
   return (
     <fieldset
       aria-describedby={describedBy}
+      aria-invalid={Boolean(error) || undefined}
       className={cn('flex w-full flex-col gap-2 border-0 p-0', className)}
     >
       <legend className="text-sm font-medium text-am-foreground">{label}</legend>
@@ -62,8 +63,12 @@ export function RadioGroup({
               type="radio"
               name={groupId}
               value={option.value}
-              checked={value === option.value}
-              defaultChecked={value === undefined && defaultValue === option.value}
+              checked={value !== undefined ? value === option.value : undefined}
+              defaultChecked={
+                value === undefined && defaultValue !== undefined
+                  ? defaultValue === option.value
+                  : undefined
+              }
               disabled={option.disabled}
               onChange={() => onValueChange?.(option.value)}
               className="peer sr-only"

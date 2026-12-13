@@ -132,6 +132,7 @@
   --radius-am-sm: var(--am-radius-sm);
   --radius-am-md: var(--am-radius-md);
   --radius-am-lg: var(--am-radius-lg);
+  --radius-am-full: var(--am-radius-full);
 
   --shadow-am-sm: var(--am-shadow-sm);
   --shadow-am-md: var(--am-shadow-md);

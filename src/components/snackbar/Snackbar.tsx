@@ -33,7 +33,7 @@ export function Snackbar({
           type="button"
           aria-label="Fechar aviso"
           onClick={onDismiss}
-          className="rounded-am-sm p-1 hover:bg-am-surface-muted hover:text-am-foreground"
+          className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-am-sm p-1.5 hover:bg-am-surface-muted hover:text-am-foreground"
         >
           <X aria-hidden="true" className="size-4" />
         </button>

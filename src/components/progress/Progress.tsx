@@ -9,7 +9,8 @@ export interface ProgressProps {
 }
 
 export function Progress({ value, label, max = 100, showValue = false, className }: ProgressProps) {
-  const percentage = Math.min(100, Math.max(0, (value / max) * 100))
+  const clampedValue = Math.min(max, Math.max(0, value))
+  const percentage = max > 0 ? (clampedValue / max) * 100 : 0
 
   return (
     <div className={cn('flex w-full flex-col gap-1.5', className)}>
@@ -22,12 +23,12 @@ export function Progress({ value, label, max = 100, showValue = false, className
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={max}
-        aria-valuenow={value}
+        aria-valuenow={clampedValue}
         className="h-2 w-full overflow-hidden rounded-am-full bg-am-surface-muted"
       >
         <div
-          className="h-full rounded-am-full bg-am-primary transition-[width]"
-          style={{ width: `${percentage}%` }}
+          className="h-full w-full origin-left rounded-am-full bg-am-primary transition-transform"
+          style={{ transform: `scaleX(${percentage / 100})` }}
         />
       </div>
     </div>

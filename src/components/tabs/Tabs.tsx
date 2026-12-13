@@ -37,7 +37,7 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, classNa
             key={item.value}
             value={item.value}
             disabled={item.disabled}
-            className="shrink-0 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-am-muted whitespace-nowrap hover:text-am-foreground data-[selected]:border-am-primary data-[selected]:text-am-primary data-[disabled]:opacity-50"
+            className="shrink-0 cursor-pointer rounded-t-am-md border-b-2 border-transparent px-3.5 py-2 text-sm font-medium whitespace-nowrap text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus data-[active]:border-am-primary data-[active]:bg-am-secondary data-[active]:font-semibold data-[active]:text-am-secondary-fg data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
           >
             {item.label}
           </TabsPrimitive.Tab>

@@ -1,6 +1,6 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { isValidElement, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
 const sizes = {
@@ -22,6 +22,8 @@ export interface DialogProps {
   className?: string
 }
 
+export const DialogClose = DialogPrimitive.Close
+
 export function Dialog({
   title,
   children,
@@ -36,12 +38,18 @@ export function Dialog({
 }: DialogProps) {
   return (
     <DialogPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-      {trigger ? <DialogPrimitive.Trigger>{trigger}</DialogPrimitive.Trigger> : null}
+      {trigger ? (
+        isValidElement(trigger) ? (
+          <DialogPrimitive.Trigger render={trigger} />
+        ) : (
+          <DialogPrimitive.Trigger>{trigger}</DialogPrimitive.Trigger>
+        )
+      ) : null}
       <DialogPrimitive.Portal>
         <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-am-backdrop transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
         <DialogPrimitive.Popup
           className={cn(
-            'fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-am-lg border border-am-border bg-am-surface p-5 text-am-foreground shadow-am-md transition-all sm:p-6',
+            'fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-am-lg border border-am-border bg-am-surface p-5 text-am-foreground shadow-am-md transition-[opacity,transform] sm:p-6',
             'data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0',
             sizes[size],
             className,
@@ -51,7 +59,7 @@ export function Dialog({
             <DialogPrimitive.Title className="text-xl font-semibold">{title}</DialogPrimitive.Title>
             <DialogPrimitive.Close
               aria-label="Fechar janela"
-              className="rounded-am-sm p-1 text-am-muted hover:bg-am-surface-muted hover:text-am-foreground"
+              className="rounded-am-sm p-1.5 text-am-muted hover:bg-am-surface-muted hover:text-am-foreground"
             >
               <X aria-hidden="true" className="size-5" />
             </DialogPrimitive.Close>
