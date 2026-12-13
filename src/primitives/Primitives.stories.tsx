@@ -7,7 +7,7 @@ import { Stack } from './Stack'
 import { Text } from './Text'
 
 const meta = {
-  title: 'Fundação/Primitivos de layout',
+  title: 'Fundação/Primitivos/Visão geral',
   parameters: {
     docs: {
       description: {

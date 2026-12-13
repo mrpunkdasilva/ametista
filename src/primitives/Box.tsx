@@ -17,7 +17,11 @@ const radii = {
   full: 'rounded-am-full',
 } as const
 
-export interface BoxProps extends HTMLAttributes<HTMLDivElement> {
+type BoxElement =
+  'div' | 'section' | 'article' | 'main' | 'aside' | 'header' | 'footer' | 'nav' | 'span'
+
+export interface BoxProps extends HTMLAttributes<HTMLElement> {
+  as?: BoxElement
   padding?: ResponsiveValue<number>
   paddingX?: ResponsiveValue<number>
   paddingY?: ResponsiveValue<number>
@@ -27,6 +31,7 @@ export interface BoxProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export function Box({
+  as: Component = 'div',
   padding,
   paddingX,
   paddingY,
@@ -38,7 +43,7 @@ export function Box({
   ...props
 }: BoxProps) {
   return (
-    <div
+    <Component
       className={cn(
         padding && spacing(padding, 'p'),
         paddingX && spacing(paddingX, 'px'),
@@ -51,6 +56,6 @@ export function Box({
       {...props}
     >
       {children}
-    </div>
+    </Component>
   )
 }
