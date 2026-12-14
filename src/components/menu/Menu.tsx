@@ -24,13 +24,7 @@ export interface MenuProps {
 /**
  * Accessible dropdown action menu built on Base UI Menu primitives.
  */
-export function Menu({
-  trigger,
-  items,
-  align = 'start',
-  side = 'bottom',
-  className,
-}: MenuProps) {
+export function Menu({ trigger, items, align = 'start', side = 'bottom', className }: MenuProps) {
   return (
     <MenuPrimitive.Root>
       {isValidElement(trigger) ? (

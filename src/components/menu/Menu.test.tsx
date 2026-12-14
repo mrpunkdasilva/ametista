@@ -15,7 +15,13 @@ describe('Menu', () => {
         trigger={<Button>Ações</Button>}
         items={[
           { id: 'summarize', label: 'Resumir seleção', onSelect: onSummarize },
-          { id: 'delete', label: 'Excluir', onSelect: onDelete, danger: true, separatorBefore: true },
+          {
+            id: 'delete',
+            label: 'Excluir',
+            onSelect: onDelete,
+            danger: true,
+            separatorBefore: true,
+          },
         ]}
       />,
     )
