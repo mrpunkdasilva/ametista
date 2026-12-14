@@ -12,7 +12,9 @@ const external = (id: string) =>
   id === 'class-variance-authority' ||
   id === 'clsx' ||
   id === 'tailwind-merge' ||
-  id === 'lucide-react'
+  id === 'lucide-react' ||
+  id === 'animejs' ||
+  id.startsWith('animejs/')
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

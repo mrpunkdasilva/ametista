@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { useId } from 'react'
-import { Check } from 'lucide-react'
+import { Check, CircleAlert } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
 export interface CheckboxProps extends Omit<
@@ -33,7 +33,7 @@ export function Checkbox({
       <label
         htmlFor={checkboxId}
         className={cn(
-          'inline-flex cursor-pointer items-start gap-2.5 text-sm text-am-foreground',
+          'inline-flex min-h-9 cursor-pointer items-center gap-2.5 text-sm text-am-foreground',
           disabled && 'cursor-not-allowed opacity-55',
         )}
       >
@@ -50,7 +50,7 @@ export function Checkbox({
         <span
           aria-hidden="true"
           className={cn(
-            'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-am-sm border-2 border-am-border bg-am-surface transition-colors',
+            'flex size-5 shrink-0 items-center justify-center rounded-am-sm border-2 border-am-border bg-am-surface transition-colors',
             'peer-checked:border-am-primary peer-checked:bg-am-primary peer-checked:[&>svg]:opacity-100',
             'peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-am-focus',
             'peer-aria-[invalid=true]:border-am-danger',
@@ -58,7 +58,14 @@ export function Checkbox({
         >
           <Check className="size-3.5 text-am-primary-fg opacity-0" />
         </span>
-        <span>{label}</span>
+        <span>
+          {label}
+          {required ? (
+            <span aria-hidden="true" className="ml-0.5 text-am-danger">
+              *
+            </span>
+          ) : null}
+        </span>
       </label>
       {hint ? (
         <p id={hintId} className="pl-7.5 text-xs text-am-muted">
@@ -66,8 +73,13 @@ export function Checkbox({
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="pl-7.5 text-xs font-medium text-am-danger">
-          {error}
+        <p
+          id={errorId}
+          role="alert"
+          className="flex items-center gap-1.5 pl-7.5 text-xs font-medium text-am-danger"
+        >
+          <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" />
+          <span>{error}</span>
         </p>
       ) : null}
     </div>

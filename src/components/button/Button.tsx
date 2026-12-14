@@ -2,9 +2,10 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { LoaderCircle } from 'lucide-react'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { cn } from '../../lib/cn'
+import { usePressMotion } from '../../motion/interactions'
 
 export const buttonVariants = cva(
-  'inline-flex min-h-[var(--am-control-height)] items-center justify-center gap-2 rounded-am-md font-semibold transition-colors disabled:pointer-events-none disabled:opacity-55',
+  'inline-flex min-h-[var(--am-control-height)] items-center justify-center gap-2 rounded-am-md font-semibold transition-[background-color,border-color,color,box-shadow,transform] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-55',
   {
     variants: {
       variant: {
@@ -53,13 +54,36 @@ export function Button({
   className,
   children,
   type = 'button',
+  onPointerDown,
+  onPointerUp,
+  onPointerLeave,
+  onPointerCancel,
   ...props
 }: ButtonProps) {
+  const { ref, pressProps } = usePressMotion<HTMLButtonElement>(Boolean(disabled || loading))
+
   return (
     <button
+      ref={ref}
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
+      onPointerDown={(event) => {
+        pressProps.onPointerDown()
+        onPointerDown?.(event)
+      }}
+      onPointerUp={(event) => {
+        pressProps.onPointerUp()
+        onPointerUp?.(event)
+      }}
+      onPointerLeave={(event) => {
+        pressProps.onPointerLeave()
+        onPointerLeave?.(event)
+      }}
+      onPointerCancel={(event) => {
+        pressProps.onPointerCancel()
+        onPointerCancel?.(event)
+      }}
       className={cn(buttonVariants({ variant, size, fullWidth }), className)}
       {...props}
     >

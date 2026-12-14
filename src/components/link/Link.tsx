@@ -4,7 +4,7 @@ import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
 export const linkVariants = cva(
-  'inline-flex items-center gap-1.5 font-medium transition-colors rounded-am-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus',
+  'group inline-flex items-center gap-1.5 font-medium transition-[color,opacity,transform] rounded-am-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus',
   {
     variants: {
       variant: {
@@ -88,9 +88,16 @@ export function Link({
     >
       {startIcon}
       {children}
-      {endIcon}
+      {endIcon ? (
+        <span className="inline-flex transition-transform duration-200 group-hover:translate-x-0.5">
+          {endIcon}
+        </span>
+      ) : null}
       {isExternal && showExternalIcon ? (
-        <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
+        <ExternalLink
+          aria-hidden="true"
+          className="size-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        />
       ) : null}
     </a>
   )

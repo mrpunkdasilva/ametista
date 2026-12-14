@@ -60,7 +60,7 @@ export function Select({
             aria-describedby={describedBy}
             aria-invalid={invalid || undefined}
             className={cn(
-              'flex h-[var(--am-control-height)] w-full items-center justify-between gap-2 rounded-am-md border border-am-border bg-am-surface px-3 text-sm text-am-foreground transition-colors hover:border-am-muted data-[disabled]:opacity-55 aria-[invalid=true]:border-am-danger',
+              'flex h-[var(--am-control-height)] w-full items-center justify-between gap-2 rounded-am-md border border-am-border bg-am-surface px-3.5 py-2 text-sm text-am-foreground shadow-am-sm transition-colors hover:border-am-muted data-[popup-open]:border-am-primary data-[disabled]:cursor-not-allowed data-[disabled]:bg-am-surface-muted/60 data-[disabled]:opacity-60 aria-[invalid=true]:border-am-danger',
               className,
             )}
           >
@@ -77,7 +77,7 @@ export function Select({
                     key={option.value}
                     value={option.value}
                     disabled={option.disabled}
-                    className="flex cursor-pointer items-center justify-between gap-2 rounded-am-sm px-2 py-2 outline-none data-[disabled]:opacity-50 data-[highlighted]:bg-am-surface-muted"
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-am-sm px-3 py-2.5 outline-none data-[disabled]:opacity-50 data-[highlighted]:bg-am-surface-muted"
                   >
                     <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
                     <SelectPrimitive.ItemIndicator aria-hidden="true">

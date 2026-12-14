@@ -1,3 +1,4 @@
+import { CircleAlert } from 'lucide-react'
 import { useId, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
@@ -34,7 +35,7 @@ export function Field({
   const describedBy = [hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined
 
   return (
-    <div className={cn('flex w-full flex-col gap-1.5', className)}>
+    <div className={cn('flex w-full flex-col gap-2', className)}>
       <label htmlFor={fieldId} className="text-sm font-medium text-am-foreground">
         {label}
         {required ? (
@@ -55,8 +56,9 @@ export function Field({
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="text-xs font-medium text-am-danger">
-          {error}
+        <p id={errorId} role="alert" className="flex items-center gap-1.5 text-xs font-medium text-am-danger">
+          <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" />
+          <span>{error}</span>
         </p>
       ) : null}
     </div>

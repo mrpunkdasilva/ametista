@@ -6,6 +6,7 @@ import { PromptSuggestions } from './PromptSuggestions'
 const meta: Meta<typeof PromptSuggestions> = {
   title: 'IA/PromptSuggestions',
   component: PromptSuggestions,
+  tags: ['autodocs'],
   args: {
     onSelect: fn(),
     items: [

@@ -5,6 +5,7 @@ import { AiStatus } from './AiStatus'
 const meta: Meta<typeof AiStatus> = {
   title: 'IA/AiStatus',
   component: AiStatus,
+  tags: ['autodocs'],
   args: {
     state: 'thinking',
     detail: 'Consultando base de conhecimento',

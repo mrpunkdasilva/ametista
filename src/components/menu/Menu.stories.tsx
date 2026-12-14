@@ -7,6 +7,7 @@ import { Menu } from './Menu'
 const meta: Meta<typeof Menu> = {
   title: 'Componentes/Sobreposição/Menu',
   component: Menu,
+  tags: ['autodocs'],
   args: {
     trigger: <Button variant="secondary">Ações</Button>,
     items: [

@@ -40,9 +40,9 @@ export function PromptSuggestions({
               disabled={item.disabled}
               onClick={() => onSelect(item)}
               className={cn(
-                'inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-am-full border border-am-border bg-am-surface px-3.5 py-1.5 text-sm font-medium text-am-foreground transition-colors',
-                'hover:border-am-primary hover:bg-am-secondary hover:text-am-secondary-fg',
-                'disabled:cursor-not-allowed disabled:opacity-55',
+                'inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-am-full border border-am-border bg-am-surface px-3.5 py-1.5 text-sm font-medium text-am-foreground transition-[background-color,border-color,color,transform]',
+                'hover:-translate-y-0.5 hover:border-am-primary hover:bg-am-secondary hover:text-am-secondary-fg active:scale-[0.97]',
+                'disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0',
               )}
             >
               {item.icon}

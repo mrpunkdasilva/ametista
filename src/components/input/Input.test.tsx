@@ -26,4 +26,22 @@ describe('Input', () => {
     await user.type(screen.getByRole('textbox', { name: 'Nome' }), 'Ana')
     expect(screen.getByRole('textbox', { name: 'Nome' })).toHaveValue('Ana')
   })
+
+  it('alterna visibilidade da senha com botão acessível', async () => {
+    const user = userEvent.setup()
+    render(<Input label="Senha" type="password" defaultValue="segredo" />)
+
+    const input = screen.getByLabelText('Senha')
+    expect(input).toHaveAttribute('type', 'password')
+
+    const toggle = screen.getByRole('button', { name: 'Mostrar senha' })
+    expect(toggle).toHaveAttribute('aria-pressed', 'false')
+
+    await user.click(toggle)
+    expect(input).toHaveAttribute('type', 'text')
+    expect(screen.getByRole('button', { name: 'Ocultar senha' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+  })
 })

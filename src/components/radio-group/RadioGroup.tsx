@@ -1,3 +1,4 @@
+import { CircleAlert } from 'lucide-react'
 import { useId, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
@@ -18,6 +19,7 @@ export interface RadioGroupProps {
   hint?: string
   error?: string
   orientation?: 'vertical' | 'horizontal'
+  variant?: 'default' | 'card'
   className?: string
 }
 
@@ -31,6 +33,7 @@ export function RadioGroup({
   hint,
   error,
   orientation = 'vertical',
+  variant = 'default',
   className,
 }: RadioGroupProps) {
   const generatedId = useId()
@@ -54,7 +57,9 @@ export function RadioGroup({
             key={option.value}
             htmlFor={`${groupId}-${option.value}`}
             className={cn(
-              'inline-flex cursor-pointer items-start gap-2.5 text-sm text-am-foreground',
+              'inline-flex min-h-9 cursor-pointer items-center gap-2.5 text-sm text-am-foreground',
+              variant === 'card' &&
+                'items-start rounded-am-md border border-am-border bg-am-surface p-3.5 transition-colors hover:border-am-muted has-[:checked]:border-am-primary has-[:checked]:bg-am-secondary/35',
               option.disabled && 'cursor-not-allowed opacity-55',
             )}
           >
@@ -96,8 +101,13 @@ export function RadioGroup({
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="text-xs font-medium text-am-danger">
-          {error}
+        <p
+          id={errorId}
+          role="alert"
+          className="flex items-center gap-1.5 text-xs font-medium text-am-danger"
+        >
+          <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" />
+          <span>{error}</span>
         </p>
       ) : null}
     </fieldset>
