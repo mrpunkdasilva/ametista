@@ -1,2 +1,2 @@
-export { PromptSuggestions } from './PromptSuggestions'
-export type { PromptSuggestionItem, PromptSuggestionsProps } from './PromptSuggestions'
+export { PromptSuggestions } from './prompt-suggestions'
+export type { PromptSuggestionItem, PromptSuggestionsProps } from './prompt-suggestions'

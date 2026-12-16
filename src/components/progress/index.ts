@@ -1,2 +1,2 @@
-export { Progress } from './Progress'
-export type { ProgressProps } from './Progress'
+export { Progress } from './progress'
+export type { ProgressProps } from './progress'

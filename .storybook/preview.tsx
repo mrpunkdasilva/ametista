@@ -51,14 +51,21 @@ const preview: Preview = {
     },
   },
   decorators: [
-    (Story, context) => (
-      <ThemeProvider
-        skin={(context.globals.skin as Skin) ?? 'ametista'}
-        className="min-h-[160px] w-full max-w-[1180px] p-4"
-      >
-        <Story />
-      </ThemeProvider>
-    ),
+    (Story, context) => {
+      const isFullscreen = context.parameters?.layout === 'fullscreen'
+      return (
+        <ThemeProvider
+          skin={(context.globals.skin as Skin) ?? 'ametista'}
+          className={
+            isFullscreen
+              ? 'min-h-[160px] w-full'
+              : 'mx-auto min-h-[160px] w-full max-w-[1180px] p-4'
+          }
+        >
+          <Story />
+        </ThemeProvider>
+      )
+    },
   ],
 }
 

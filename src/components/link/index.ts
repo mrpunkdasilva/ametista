@@ -1,2 +1,2 @@
-export { Link, linkVariants } from './Link'
-export type { LinkProps } from './Link'
+export { Link, linkVariants } from './link'
+export type { LinkProps } from './link'

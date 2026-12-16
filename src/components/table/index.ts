@@ -8,7 +8,7 @@ export {
   TableHead,
   TableHeader,
   TableRow,
-} from './Table'
+} from './table'
 export type {
   SortDirection,
   TableCaptionProps,
@@ -18,4 +18,4 @@ export type {
   TableHeaderProps,
   TableProps,
   TableRowProps,
-} from './Table'
+} from './table'

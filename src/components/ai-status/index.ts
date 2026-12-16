@@ -1,2 +1,2 @@
-export { AiStatus } from './AiStatus'
-export type { AiStatusProps, AiStatusState } from './AiStatus'
+export { AiStatus } from './ai-status'
+export type { AiStatusProps, AiStatusState } from './ai-status'

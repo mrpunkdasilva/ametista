@@ -1,2 +1,2 @@
-export { Skeleton } from './Skeleton'
-export type { SkeletonProps } from './Skeleton'
+export { Skeleton } from './skeleton'
+export type { SkeletonProps } from './skeleton'

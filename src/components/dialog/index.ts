@@ -1,2 +1,2 @@
-export { Dialog, DialogClose } from './Dialog'
-export type { DialogProps } from './Dialog'
+export { Dialog, DialogClose } from './dialog'
+export type { DialogProps } from './dialog'

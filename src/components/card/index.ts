@@ -9,5 +9,5 @@ export {
   CardMedia,
   CardMediaFrame,
   CardTitle,
-} from './Card'
-export type { CardMediaFrameProps, CardMediaProps, CardProps, CardTitleProps } from './Card'
+} from './card'
+export type { CardMediaFrameProps, CardMediaProps, CardProps, CardTitleProps } from './card'
