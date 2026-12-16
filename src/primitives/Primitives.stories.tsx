@@ -1,18 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Box } from './Box'
-import { Grid } from './Grid'
-import { Inline } from './Inline'
-import { ResponsiveLayout } from './ResponsiveLayout'
-import { Stack } from './Stack'
-import { Text } from './Text'
+import { Box, Grid, Heading, Inline, Text, ResponsiveLayout, Stack } from './index'
 
 const meta = {
-  title: 'Fundação/Primitivos/Visão geral',
+  title: 'Foundation/Primitives/Overview',
   parameters: {
     docs: {
       description: {
         component:
-          'Primitivos inspirados no Mistica. `space`, `padding` e `columns` aceitam valores responsivos `{ mobile, tablet, desktop }`, que viram classes `md:` e `lg:`.',
+          'Primitives inspired by Mistica. `space`, `padding`, and `columns` accept responsive `{ mobile, tablet, desktop }` values that map to `md:` and `lg:` classes.',
       },
     },
   },
@@ -21,7 +16,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const StackResponsivo: Story = {
+export const ResponsiveStack: Story = {
   render: () => (
     <Stack
       space={{ mobile: 2, tablet: 4, desktop: 6 }}
@@ -40,10 +35,10 @@ export const StackResponsivo: Story = {
   ),
 }
 
-export const InlineComQuebra: Story = {
+export const WrappingInline: Story = {
   render: () => (
     <Inline space={2} verticalSpace={2} className="max-w-sm">
-      {['Analgésico', 'Antitérmico', 'Vitamina C', 'Genérico'].map((item) => (
+      {['Painkiller', 'Antipyretic', 'Vitamin C', 'Generic'].map((item) => (
         <Box key={item} padding={{ mobile: 2, desktop: 3 }} background="muted" radius="full">
           {item}
         </Box>
@@ -52,27 +47,27 @@ export const InlineComQuebra: Story = {
   ),
 }
 
-export const GridResponsivo: Story = {
+export const ResponsiveGrid: Story = {
   render: () => (
     <Grid columns={{ mobile: 1, tablet: 2, desktop: 3 }} space={{ mobile: 2, desktop: 4 }}>
       {[1, 2, 3, 4, 5, 6].map((item) => (
         <Box key={item} padding={4} border radius="md">
-          Célula {item}
+          Cell {item}
         </Box>
       ))}
     </Grid>
   ),
 }
 
-export const LayoutDePagina: Story = {
+export const PageLayout: Story = {
   render: () => (
     <ResponsiveLayout padding={{ mobile: 4, desktop: 8 }} className="bg-am-surface-muted">
       <Stack space={4}>
-        <Text as="h1" variant="title-2">
-          Catálogo responsivo
-        </Text>
+        <Heading level={1} variant="title-2">
+          Responsive catalog
+        </Heading>
         <Text variant="body-small" color="muted">
-          O conteúdo acompanha o viewport sem depender de JavaScript.
+          Content adapts to the viewport without relying on JavaScript.
         </Text>
       </Stack>
     </ResponsiveLayout>
