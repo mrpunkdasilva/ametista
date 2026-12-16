@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from 'react'
+import { forwardRef, type HTMLAttributes } from 'react'
 import { cn } from '../../lib/cn'
 import { spacing, type ResponsiveValue } from '../../lib/responsive'
 
@@ -10,29 +10,27 @@ const maxWidths = {
   full: 'max-w-none',
 } as const
 
-type ContainerElement = 'div' | 'section' | 'main' | 'article' | 'header' | 'footer'
-
-export interface ContainerProps extends HTMLAttributes<HTMLElement> {
-  as?: ContainerElement
+export interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
   maxWidth?: keyof typeof maxWidths
   paddingX?: ResponsiveValue<number>
   center?: boolean
 }
 
-/**
- * Centered structural container with consistent horizontal padding and max-width presets.
- */
-export function Container({
-  as: Component = 'div',
-  maxWidth = 'xl',
-  paddingX = { mobile: 4, tablet: 6, desktop: 8 },
-  center = true,
-  className,
-  children,
-  ...props
-}: ContainerProps) {
+/** Centered structural `<div>` container with consistent horizontal padding and max-width presets. */
+export const Container = forwardRef<HTMLDivElement, ContainerProps>(function Container(
+  {
+    maxWidth = 'xl',
+    paddingX = { mobile: 4, tablet: 6, desktop: 8 },
+    center = true,
+    className,
+    children,
+    ...props
+  },
+  ref,
+) {
   return (
-    <Component
+    <div
+      ref={ref}
       className={cn(
         'w-full',
         center && 'mx-auto',
@@ -43,6 +41,6 @@ export function Container({
       {...props}
     >
       {children}
-    </Component>
+    </div>
   )
-}
+})

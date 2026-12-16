@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from 'react'
+import { forwardRef, type HTMLAttributes } from 'react'
 import { cn } from '../../lib/cn'
 import { typographyColors, type TypographyColor } from '../typography'
 
@@ -9,27 +9,20 @@ export const textVariants = {
   eyebrow: 'text-xs font-semibold uppercase tracking-widest text-am-muted',
 } as const
 
-export type TextElement = 'p' | 'span' | 'strong' | 'em' | 'small'
-
-export interface TextProps extends HTMLAttributes<HTMLElement> {
-  as?: TextElement
+export interface TextProps extends HTMLAttributes<HTMLParagraphElement> {
   variant?: keyof typeof textVariants
   color?: TypographyColor
   truncate?: boolean
 }
 
-/** Semantic typographic primitive defaulting to `<p>` for body copy, captions, and eyebrow labels. */
-export function Text({
-  as: Component = 'p',
-  variant = 'body',
-  color = 'foreground',
-  truncate = false,
-  className,
-  children,
-  ...props
-}: TextProps) {
+/** Semantic `<p>` typography primitive for body copy, captions, and eyebrow labels. */
+export const Text = forwardRef<HTMLParagraphElement, TextProps>(function Text(
+  { variant = 'body', color = 'foreground', truncate = false, className, children, ...props },
+  ref,
+) {
   return (
-    <Component
+    <p
+      ref={ref}
       className={cn(
         textVariants[variant],
         typographyColors[color],
@@ -39,6 +32,6 @@ export function Text({
       {...props}
     >
       {children}
-    </Component>
+    </p>
   )
-}
+})
