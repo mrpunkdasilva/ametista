@@ -1,11 +1,12 @@
 import { Check, Copy, KeyRound } from 'lucide-react'
-import { useState } from 'react'
 import { Badge } from '../../components/badge/badge'
 import { Button } from '../../components/button/button'
+import type { PixKeyType } from '../../domains/banking/banking.domain'
+import { useClipboard } from '../../hooks'
 import { cn } from '../../lib/cn'
 import { Article, Box, Inline, Text, Span } from '../../primitives'
 
-export type PixKeyType = 'CPF' | 'E-mail' | 'Telefone' | 'Aleatória'
+export type { PixKeyType }
 
 export interface PixKeyCardProps {
   /** Type of Pix key. */
@@ -21,18 +22,7 @@ export interface PixKeyCardProps {
  * Pix key summary card with one-click copy action.
  */
 export function PixKeyCard({ keyType, keyValue, onCopy, className }: PixKeyCardProps) {
-  const [copied, setCopied] = useState(false)
-
-  async function handleCopy() {
-    try {
-      await navigator.clipboard?.writeText(keyValue)
-    } catch {
-      // Clipboard API may be unavailable in restricted contexts.
-    }
-    setCopied(true)
-    onCopy?.()
-    setTimeout(() => setCopied(false), 2000)
-  }
+  const { copied, copy } = useClipboard({ onCopy: () => onCopy?.() })
 
   return (
     <Article
@@ -66,7 +56,7 @@ export function PixKeyCard({ keyType, keyValue, onCopy, className }: PixKeyCardP
       <Button
         variant="secondary"
         size="sm"
-        onClick={handleCopy}
+        onClick={() => void copy(keyValue)}
         startIcon={
           copied ? (
             <Check aria-hidden="true" className="size-3.5" />

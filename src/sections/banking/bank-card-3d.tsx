@@ -2,6 +2,8 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Check, Copy, Eye, EyeOff, RotateCw } from 'lucide-react'
 import { type PointerEvent, useState } from 'react'
 import { prefersReducedMotion } from '../../components/motion/presets'
+import { maskCardDisplay } from '../../domains/banking/banking.domain'
+import { useClipboard } from '../../hooks'
 import { cn } from '../../lib/cn'
 import { Box, Inline, Text, Span, Stack } from '../../primitives'
 import type { BankCardBrand, BankCardStatus, BankCardType } from './bank-card'
@@ -62,11 +64,10 @@ export function BankCard3D({
 }: BankCard3DProps) {
   const [revealed, setRevealed] = useState(false)
   const [flipped, setFlipped] = useState(false)
-  const [copied, setCopied] = useState(false)
+  const { copied, copy } = useClipboard({ resetAfterMs: 1800, onCopy })
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50 })
 
-  const maskedNumber = `•••• •••• •••• ${last4}`
-  const displayNumber = revealed && fullNumber ? fullNumber : maskedNumber
+  const displayNumber = maskCardDisplay(last4, fullNumber, revealed)
   const isBlocked = status === 'blocked'
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -89,13 +90,7 @@ export function BankCard3D({
   }
 
   const handleCopy = () => {
-    const value = fullNumber ?? last4
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      void navigator.clipboard.writeText(value)
-    }
-    onCopy?.(value)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1800)
+    void copy(fullNumber ?? last4)
   }
 
   const controlButtonClass =

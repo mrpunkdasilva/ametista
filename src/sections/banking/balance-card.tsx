@@ -2,6 +2,7 @@ import { Eye, EyeOff, TrendingUp } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { Heading, Inline, Text, Region, Span, Stack } from '../../primitives'
+import { useBankingPrivacy } from '../../providers'
 
 export interface BalanceCardProps {
   /** Heading label above the balance amount. */
@@ -28,7 +29,16 @@ export function BalanceCard({
   actions,
   className,
 }: BalanceCardProps) {
-  const [hidden, setHidden] = useState(defaultHidden)
+  const privacy = useBankingPrivacy()
+  const [localHidden, setLocalHidden] = useState(defaultHidden)
+  const hidden = privacy ? privacy.hidden : localHidden
+  const toggleHidden = () => {
+    if (privacy) {
+      privacy.toggleHidden()
+    } else {
+      setLocalHidden((prev) => !prev)
+    }
+  }
 
   return (
     <Region
@@ -45,7 +55,7 @@ export function BalanceCard({
         </Heading>
         <button
           type="button"
-          onClick={() => setHidden((prev) => !prev)}
+          onClick={toggleHidden}
           aria-label={hidden ? 'Mostrar saldo' : 'Ocultar saldo'}
           aria-pressed={hidden}
           className="inline-flex size-9 items-center justify-center rounded-am-md border border-am-border bg-am-surface-muted text-am-foreground transition-colors hover:bg-am-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus"

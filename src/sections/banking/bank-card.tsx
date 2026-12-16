@@ -1,6 +1,8 @@
 import { Check, Copy, CreditCard, Eye, EyeOff, Lock } from 'lucide-react'
 import { useState } from 'react'
 import { Badge } from '../../components/badge/badge'
+import { maskCardCvv, maskCardDisplay } from '../../domains/banking/banking.domain'
+import { useClipboard } from '../../hooks'
 import { cn } from '../../lib/cn'
 import { Article, Box, Inline, Text, Span, Stack } from '../../primitives'
 
@@ -62,24 +64,13 @@ export function BankCard({
   className,
 }: BankCardProps) {
   const [revealed, setRevealed] = useState(false)
-  const [copied, setCopied] = useState(false)
+  const { copied, copy } = useClipboard({ onCopy: () => onCopy?.() })
 
-  const maskedNumber = `•••• •••• •••• ${last4}`
-  const displayedNumber = revealed && fullNumber ? fullNumber : maskedNumber
-  const displayedCvv = revealed && cvv ? cvv : '•••'
+  const displayedNumber = maskCardDisplay(last4, fullNumber, revealed)
+  const displayedCvv = cvv ? maskCardCvv(cvv, revealed) : '•••'
   const isBlocked = status === 'blocked'
 
-  async function handleCopy() {
-    const valueToCopy = fullNumber ?? last4
-    try {
-      await navigator.clipboard?.writeText(valueToCopy)
-    } catch {
-      // Clipboard API may be unavailable in restricted contexts.
-    }
-    setCopied(true)
-    onCopy?.()
-    setTimeout(() => setCopied(false), 2000)
-  }
+  const handleCopy = () => void copy(fullNumber ?? last4)
 
   return (
     <Article

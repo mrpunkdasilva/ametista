@@ -1,5 +1,5 @@
 import { Check, Copy } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useClipboard } from '../../hooks'
 import { Span, VisuallyHidden } from '../../primitives'
 import { Button } from '../button/button'
 
@@ -28,39 +28,14 @@ export function CopyButton({
   resetDelay = 2000,
   className,
 }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false)
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current)
-      }
-    }
-  }, [])
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard?.writeText(value)
-    } catch {
-      // Ignore clipboard permission errors in restricted contexts
-    }
-
-    setCopied(true)
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current)
-    }
-    timeoutRef.current = setTimeout(() => {
-      setCopied(false)
-    }, resetDelay)
-  }
+  const { copied, copy } = useClipboard({ resetAfterMs: resetDelay })
 
   return (
     <Span className="inline-flex items-center">
       <Button
         variant={variant}
         size={size}
-        onClick={handleCopy}
+        onClick={() => void copy(value)}
         className={className}
         startIcon={
           copied ? (
