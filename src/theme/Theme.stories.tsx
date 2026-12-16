@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '../components/button/button'
 import { Badge } from '../components/badge/badge'
+import { Button } from '../components/button/button'
+import { Box, Grid, Heading, Inline, Stack, Text } from '../primitives'
 import { ThemeProvider } from './ThemeProvider'
 import { skinLabels, skins } from './skins'
 
@@ -11,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'CSS tokens switched via `data-skin`. Use the Storybook "Skin" toolbar to toggle any story, including high contrast.',
+          'CSS tokens switched via `data-skin`. Use the Storybook "Skin" toolbar to toggle any story across light, dark, domain-specific, and high-contrast themes.',
       },
     },
   },
@@ -22,20 +23,37 @@ type Story = StoryObj<typeof meta>
 
 export const AllSkins: Story = {
   render: () => (
-    <div className="grid w-full gap-4 p-4 lg:grid-cols-3">
+    <Grid columns={{ mobile: 1, tablet: 2, desktop: 3 }} space={4} className="w-full p-4">
       {skins.map((skin) => (
-        <ThemeProvider key={skin} skin={skin} className="rounded-am-lg border border-am-border p-4">
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-2">
-              <strong>{skinLabels[skin]}</strong>
+        <ThemeProvider
+          key={skin}
+          skin={skin}
+          className="rounded-am-lg border border-am-border p-5 shadow-am-sm"
+        >
+          <Stack space={4}>
+            <Inline space={2} align="center" className="justify-between">
+              <Heading level={3} variant="body" className="font-semibold">
+                {skinLabels[skin]}
+              </Heading>
               <Badge tone="primary">{skin}</Badge>
-            </div>
-            <p className="text-sm text-am-muted">Secondary text with validated contrast.</p>
-            <Button>Continue</Button>
-          </div>
+            </Inline>
+
+            <Box padding={3} background="muted" radius="md" border>
+              <Text variant="body-small" color="muted">
+                Surface & text tokens with WCAG AA contrast.
+              </Text>
+            </Box>
+
+            <Inline space={2}>
+              <Button size="sm">Primary</Button>
+              <Button size="sm" variant="secondary">
+                Secondary
+              </Button>
+            </Inline>
+          </Stack>
         </ThemeProvider>
       ))}
-    </div>
+    </Grid>
   ),
 }
 
