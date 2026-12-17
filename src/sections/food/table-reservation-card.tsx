@@ -106,7 +106,7 @@ export function TableReservationCard({
 
   if (confirmedReservation) {
     return (
-      <Card className={cn('p-6', className)}>
+      <Card className={cn('w-full max-w-2xl p-6', className)}>
         <Stack space={5}>
           <Inline align="center" space={3} className="justify-between">
             <Inline align="center" space={2.5}>
@@ -171,7 +171,7 @@ export function TableReservationCard({
   }
 
   return (
-    <Card className={cn('p-6', className)}>
+    <Card className={cn('w-full max-w-2xl p-6', className)}>
       <Stack space={5}>
         <Stack space={1}>
           <Heading level={3} className="text-xl font-bold text-am-foreground">

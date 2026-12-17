@@ -200,7 +200,7 @@ export function ComboModifierCard({
   }
 
   return (
-    <Card className={cn('overflow-hidden', className)}>
+    <Card className={cn('w-full max-w-2xl overflow-hidden', className)}>
       <Card.MediaFrame className="flex h-44 items-center justify-center bg-am-surface-muted">
         {imageUrl ? (
           <Card.Media

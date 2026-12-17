@@ -125,6 +125,7 @@ export type BrandPreset =
   | 'restaurant'
   | 'pizzeria'
   | 'acai'
+  | 'wine-cellar'
   | 'fashion'
   | 'fintech'
   | 'tech'
@@ -244,6 +245,25 @@ export const brandPresets: Record<BrandPreset, BrandThemeConfig> = {
       secondaryFg: '#166534',
       border: '#e4d0f5',
       fontDisplay: fontPresets['plus-jakarta'].fontDisplay,
+      fontSans: fontPresets['plus-jakarta'].fontSans,
+    },
+  },
+  'wine-cellar': {
+    skin: 'obsidian',
+    tokens: {
+      background: '#120b0e',
+      surface: '#1b1116',
+      surfaceMuted: '#26181f',
+      foreground: '#faf5f7',
+      muted: '#cbb8c0',
+      primary: '#d97706',
+      primaryHover: '#b45309',
+      primaryActive: '#92400e',
+      primaryFg: '#120b0e',
+      secondary: '#3a1a26',
+      secondaryFg: '#fecdd3',
+      border: '#3b2630',
+      fontDisplay: fontPresets.editorial.fontDisplay,
       fontSans: fontPresets['plus-jakarta'].fontSans,
     },
   },

@@ -8,6 +8,7 @@ import { ComboModifierCard, type ComboOptionGroup } from './combo-modifier-card'
 import { MenuItemCard } from './menu-item-card'
 import { PizzaBuilder } from './pizza-builder'
 import { TableReservationCard } from './table-reservation-card'
+import { WebMenuCatalog, type WebMenuCategory } from './web-menu-catalog'
 
 function CartSummaryProbe() {
   const cart = useCart()
@@ -216,6 +217,128 @@ describe('Componentes de Food & Gastronomy', () => {
     await user.click(screen.getByRole('button', { name: /adicionar açaí/i }))
 
     expect(screen.getByTestId('cart-probe')).toHaveTextContent('1:35.00')
+
+    await expectNoA11yViolations(container)
+  })
+
+  it('renderiza MenuItemCard horizontal com volume, 18+, estado esgotado e stepper de quantidade', async () => {
+    const user = userEvent.setup()
+
+    const { container } = render(
+      <CartProvider>
+        <MenuItemCard
+          id="malbec-750"
+          name="Malbec Reserva"
+          description="Vinho tinto encorpado com notas de frutas negras."
+          unitPrice={120}
+          volume="750 ml"
+          ageRestricted
+          layout="horizontal"
+          imageUrl="https://example.com/malbec.jpg"
+        />
+        <MenuItemCard
+          id="gin-esgotado"
+          name="Gin Botânico"
+          unitPrice={150}
+          volume="700 ml"
+          ageRestricted
+          available={false}
+          layout="horizontal"
+        />
+        <CartSummaryProbe />
+      </CartProvider>,
+    )
+
+    expect(screen.getByText('750 ml')).toBeInTheDocument()
+    expect(screen.getAllByText('18+')).toHaveLength(2)
+    expect(screen.getByRole('button', { name: 'Esgotado' })).toBeDisabled()
+
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+    expect(screen.getByTestId('cart-probe')).toHaveTextContent('1:120.00')
+
+    await user.click(screen.getByRole('button', { name: 'Aumentar quantidade de Malbec Reserva' }))
+    expect(screen.getByTestId('cart-probe')).toHaveTextContent('2:240.00')
+
+    await user.click(screen.getByRole('button', { name: 'Diminuir quantidade de Malbec Reserva' }))
+    expect(screen.getByTestId('cart-probe')).toHaveTextContent('1:120.00')
+
+    await user.click(screen.getByRole('button', { name: 'Diminuir quantidade de Malbec Reserva' }))
+    expect(screen.getByTestId('cart-probe')).toHaveTextContent('0:0.00')
+
+    await expectNoA11yViolations(container)
+  })
+
+  it('filtra categorias e busca no WebMenuCatalog com EmptyState, sacola ao vivo e acessibilidade', async () => {
+    const user = userEvent.setup()
+
+    const categories: WebMenuCategory[] = [
+      {
+        id: 'vinhos',
+        label: 'Vinhos',
+        items: [
+          {
+            id: 'cabernet',
+            name: 'Cabernet Sauvignon',
+            description: 'Vinho tinto seco chileno.',
+            unitPrice: 95,
+            volume: '750 ml',
+            ageRestricted: true,
+          },
+        ],
+      },
+      {
+        id: 'cervejas',
+        label: 'Cervejas',
+        items: [
+          {
+            id: 'ipa-artesanal',
+            name: 'IPA Artesanal',
+            description: 'Cerveja lupulada com notas cítricas.',
+            unitPrice: 24,
+            volume: '473 ml',
+            ageRestricted: true,
+          },
+        ],
+      },
+    ]
+
+    const { container } = render(
+      <CartProvider>
+        <WebMenuCatalog
+          storeName="Adega Ametista"
+          storeDescription="Vinhos selecionados e cervejas especiais."
+          rating="4.9 (200+)"
+          deliveryTime="30-40 min"
+          minOrder="Pedido mín. R$ 40,00"
+          categories={categories}
+        />
+        <CartSummaryProbe />
+      </CartProvider>,
+    )
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Adega Ametista' })).toBeInTheDocument()
+    expect(screen.getByText('Cabernet Sauvignon')).toBeInTheDocument()
+    expect(screen.getByText('IPA Artesanal')).toBeInTheDocument()
+
+    // Filter by category
+    await user.click(screen.getByRole('button', { name: 'Cervejas' }))
+    expect(screen.queryByText('Cabernet Sauvignon')).not.toBeInTheDocument()
+    expect(screen.getByText('IPA Artesanal')).toBeInTheDocument()
+
+    // Add item from catalog to live cart
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+    expect(screen.getByTestId('cart-probe')).toHaveTextContent('1:24.00')
+
+    // Search with no results triggers EmptyState
+    await user.click(screen.getByRole('button', { name: 'Todos' }))
+    const searchInput = screen.getByRole('searchbox', { name: 'Buscar no cardápio' })
+    await user.type(searchInput, 'refrigerante inexistente')
+
+    expect(screen.getByText('Nenhum item encontrado')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Limpar filtros' }))
+
+    expect(screen.getByText('Cabernet Sauvignon')).toBeInTheDocument()
+    expect(screen.getByText('IPA Artesanal')).toBeInTheDocument()
 
     await expectNoA11yViolations(container)
   })

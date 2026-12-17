@@ -150,7 +150,7 @@ export function PizzaBuilder({
   }
 
   return (
-    <Card className={cn('p-6', className)}>
+    <Card className={cn('w-full max-w-2xl p-6', className)}>
       <Stack space={6}>
         <Inline align="center" space={3} className="justify-between">
           <Inline align="center" space={2.5}>
