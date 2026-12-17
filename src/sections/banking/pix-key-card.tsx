@@ -4,7 +4,7 @@ import { Button } from '../../components/button/button'
 import type { PixKeyType } from '../../domains/banking/banking.domain'
 import { useClipboard } from '../../hooks'
 import { cn } from '../../lib/cn'
-import { Article, Box, Inline, Text, Span } from '../../primitives'
+import { Article, Box, Inline, Span, Stack, Text } from '../../primitives'
 
 export type { PixKeyType }
 
@@ -32,30 +32,31 @@ export function PixKeyCard({ keyType, keyValue, onCopy, className }: PixKeyCardP
       radius="lg"
       border
       className={cn(
-        'flex flex-col justify-between gap-3 text-am-foreground shadow-am-sm sm:flex-row sm:items-center',
+        'flex flex-col justify-between gap-4 text-am-foreground shadow-am-sm sm:flex-row sm:items-center',
         className,
       )}
     >
-      <Inline space={3} wrap={false} className="min-w-0">
+      <Inline space={3} align="center" wrap={false} className="min-w-0 flex-1">
         <Span
           aria-hidden="true"
           className="flex size-10 shrink-0 items-center justify-center rounded-am-md bg-am-secondary text-am-secondary-fg"
         >
           <KeyRound className="size-4" />
         </Span>
-        <Box className="min-w-0">
-          <Inline space={2} wrap={false}>
+        <Stack space={1.5} className="min-w-0 flex-1">
+          <Box>
             <Badge tone="primary">{keyType}</Badge>
-          </Inline>
-          <Text truncate variant="body-small" className="mt-1 font-mono font-medium">
+          </Box>
+          <Text truncate variant="body-small" className="font-mono font-medium">
             {keyValue}
           </Text>
-        </Box>
+        </Stack>
       </Inline>
 
       <Button
         variant="secondary"
         size="sm"
+        className="shrink-0"
         onClick={() => void copy(keyValue)}
         startIcon={
           copied ? (

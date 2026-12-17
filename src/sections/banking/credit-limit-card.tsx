@@ -39,9 +39,9 @@ export function CreditLimitCard({
       background="surface"
       radius="lg"
       border
-      className={cn('flex flex-col gap-4 text-am-foreground shadow-am-sm', className)}
+      className={cn('flex flex-col justify-between gap-5 text-am-foreground shadow-am-sm', className)}
     >
-      <Stack direction="row" align="baseline" justify="between" space={3}>
+      <Stack direction="row" align="start" justify="between" space={4}>
         <Box>
           <Heading level={2} variant="body-small" color="muted" className="font-medium">
             Limite disponível

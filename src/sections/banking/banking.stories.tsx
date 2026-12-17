@@ -12,8 +12,17 @@ import { PixKeyCard } from './pix-key-card'
 import { QuickActionsGrid } from './quick-actions-grid'
 import { TransactionList } from './transaction-list'
 
-const meta: Meta = {
+const meta = {
   title: 'Solutions/Banking/Cards & Account',
+  component: BankCard,
+  subcomponents: {
+    BankCard3D,
+    BalanceCard,
+    CreditLimitCard,
+    PixKeyCard,
+    QuickActionsGrid,
+    TransactionList,
+  },
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
@@ -24,7 +33,7 @@ const meta: Meta = {
       },
     },
   },
-}
+} satisfies Meta<typeof BankCard>
 
 export default meta
 
@@ -198,7 +207,7 @@ export const BalanceAndQuickActions: Story = {
 
 export const LimitAndPixKeys: Story = {
   render: () => (
-    <div className="grid max-w-3xl gap-4 md:grid-cols-2">
+    <div className="mx-auto grid max-w-5xl items-start gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_1.2fr]">
       <CreditLimitCard
         used={3450}
         limit={10000}
