@@ -1,57 +1,78 @@
+<div align="center">
+
+<img src="./public/ametista.png" alt="Ametista Design System" width="320" />
+
 # Ametista
 
-![](./public/ametista.png)
+**Opala's semantic, multi-brand React design system.**  
+Built on headless [Base UI](https://base-ui.com) primitives, styled with `class-variance-authority`, CSS design tokens, and Tailwind CSS v4.
 
-Opala's React design system. Built on top of headless primitives from [Base UI](https://base-ui.com), styled with `class-variance-authority`, CSS design tokens, and Tailwind CSS v4.
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18_%26_19-149eca?style=flat-square&logo=react&logoColor=white" alt="React 18 and 19" /> <img src="https://img.shields.io/badge/TypeScript-Strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript Strict" /> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" /> <img src="https://img.shields.io/badge/Base_UI-Headless-6d28d9?style=flat-square" alt="Base UI Headless" /> <img src="https://img.shields.io/badge/WCAG-2.2_AA-15803d?style=flat-square" alt="WCAG 2.2 AA" /> <img src="https://img.shields.io/badge/Tests-250_passing-15803d?style=flat-square&logo=vitest&logoColor=white" alt="250 passing tests" />
+</p>
+
+[Why Ametista](#why-use-ametista) • [Differentiators](#key-differentiators) • [Architecture](#architecture) • [How to Use](#how-to-use) • [Theming](#theming--multi-brand-support) • [Catalog](#catalog) • [Development](#development)
+
+</div>
+
+---
 
 ## Why Use Ametista?
 
-- **Ship consistent products faster** — go from low-level semantic primitives to complete layouts, charts, data tables, and ready-to-use domain flows without rebuilding boilerplate.
-- **Multi-brand & multi-theme out of the box** — switch between 9 built-in light, dark, and high-contrast skins (`ametista`, `opala`, `esmeralda`, `safira`, `quartzo`, `midnight`, `obsidian`, `ocean-dark`, `high-contrast`) and densities (`comfortable`, `compact`) via CSS tokens without touching component code.
-- **Accessible by construction** — WCAG 2.2 Level AA focus states, keyboard navigation, ARIA attributes, and `axe-core` verification are baked into every component rather than bolted on later.
-- **No provider lock-in** — wrap your app in `AmetistaProvider` for shared theme, cart, and banking privacy state, or drop individual components directly into an existing React app.
-- **Clean semantic DOM** — strict primitive boundaries prevent `<div>` soup and keep markup predictable for screen readers, SEO, and automated testing.
-- **Ready for real-world domains** — includes specialized modules for **Banking/Fintech**, **Pharmacy/Healthcare**, **E-commerce**, and **AI/Chat** interfaces alongside core UI controls.
+- **Ship consistent products faster** — move from low-level semantic primitives to complete layouts, 24 SVG charts, data tables, and ready-to-use domain flows without rewriting boilerplate.
+- **Multi-brand & multi-theme out of the box** — switch across 9 built-in skins, 11 industry brand presets, 6 font presets, and custom token overrides without changing component code.
+- **Accessible by construction** — WCAG 2.2 Level AA focus states, keyboard navigation, ARIA wiring, and automated `axe-core` assertions built into every layer.
+- **No provider lock-in** — wrap your app in `AmetistaProvider` for shared theme, cart, toast, and banking privacy state, or drop individual components directly into any React app.
+- **Clean semantic DOM** — strict primitive boundaries eliminate `<div>` soup and keep markup predictable for screen readers, SEO, and automated testing.
+- **Ready for real-world domains** — specialized modules for **Banking/Fintech**, **Pharmacy/Healthcare**, **E-commerce**, **Food & Beverage** (snack bars, restaurants, pizzerias, acai shops, wine cellars), and **AI/Chat** interfaces.
+
+---
 
 ## Key Differentiators
 
-- **Semantic HTML by design**: no `<div>` soup and no polymorphic `as` prop. Every landmark (`Region`, `Article`, `Main`, `Aside`, `Nav`, `LandmarkHeader`, `LandmarkFooter`), list (`List`, `OrderedList`, `ListItem`, `DescriptionList`, `DescriptionTerm`, `DescriptionDetails`), and text element (`Heading`, `Text`, `Span`, `Time`) has its own semantic primitive.
-- **Accessibility (WCAG 2.2 Level AA)**: native interactive controls, Base UI headless ARIA behavior, `Field` wiring (`aria-invalid`, `aria-describedby`), `aria-live` status announcements, `prefers-reduced-motion` support, `eslint-plugin-jsx-a11y`, automated `axe-core` tests, and `@storybook/addon-a11y`.
-- **Performance & lightweight bundle**: zero runtime CSS-in-JS overhead (pure CSS variables + Tailwind CSS v4), tree-shakeable ESM/CJS builds, lightweight SVG charts with no heavy third-party charting dependency, and layout-shift prevention (`aspect-*`, `loading="lazy"`, `decoding="async"`) on media.
-- **Tokenized multi-skin theming**: 9 light, dark, and high-contrast skins switched via `data-skin` plus `comfortable` / `compact` density modes via `data-density`, all sharing the same component APIs.
-- **Mobile-first responsiveness**: responsive props (`{ mobile, tablet, desktop }`) backed by static CSS generation (`@source inline`) so spacing and grid layouts adapt without JavaScript resize listeners.
+| Pillar | What Ametista Delivers |
+| --- | --- |
+| **Semantic HTML** | 26 dedicated primitives (`Region`, `Article`, `Main`, `Aside`, `Nav`, `Heading`, `Text`, `Span`, `List`, `OrderedList`, `ListItem`, `DescriptionList`, `Time`) with **no polymorphic `as` prop**. |
+| **Accessibility** | Native controls, Base UI headless ARIA patterns, `Field` wiring (`aria-invalid`, `aria-describedby`), `aria-live` announcements, `prefers-reduced-motion`, `eslint-plugin-jsx-a11y`, `axe-core`, and `@storybook/addon-a11y`. |
+| **Performance** | Zero runtime CSS-in-JS overhead (pure CSS variables + Tailwind v4), tree-shakeable ESM/CJS builds, zero-dependency SVG charts, and CLS prevention (`aspect-*`, `loading="lazy"`, `decoding="async"`). |
+| **Multi-Brand Theming** | 9 light/dark/high-contrast skins via `data-skin`, 2 densities via `data-density`, industry `brand` presets, `font` presets, and inline white-label `tokens` overrides. |
+| **Responsiveness** | Mobile-first `{ mobile, tablet, desktop }` props (`375px`, `768px`, `1024px`) backed by static CSS generation (`@source inline`), with `useBreakpoint()` for behavioral shifts. |
 
-## Core Principles
-
-- **Accessibility first** — semantic HTML landmarks and native controls whenever possible, Base UI ARIA patterns for complex overlays, visible focus rings, automated `axe-core` assertions in tests, and `@storybook/addon-a11y` in Storybook.
-- **Responsive by default** — 375px (`mobile`), 768px (`tablet`), and 1024px (`desktop`) reference breakpoints; layout props accept `{ mobile, tablet, desktop }` responsive objects.
-- **Semantic composition** — dedicated semantic primitives (`Region`, `Article`, `Main`, `Aside`, `Nav`, `Heading`, `Text`, `Span`, `List`, `OrderedList`, `ListItem`, `DescriptionList`, `Time`) with no polymorphic `as` prop.
-- **Storybook as contract** — every primitive, component, section, and domain flow documents states, controls, and accessibility notes in Storybook.
+---
 
 ## Architecture
 
-Ametista follows a strict layered composition model so visual tokens, semantic HTML, interactive state, and business rules stay decoupled:
+Ametista enforces a strict layered composition model so visual tokens, semantic HTML, interactive state, and business rules stay decoupled:
 
 ```text
-styles/ & theme/   (CSS variables, 9 skins, density)
+styles/ & theme/   ──▶  CSS custom properties, 9 skins, brand/font presets, density
         │
         ▼
-  primitives/      (pure semantic HTML wrappers, no polymorphic `as`)
+  primitives/      ──▶  26 pure semantic HTML wrappers (zero polymorphic `as`)
         │
         ▼
-  components/      (reusable UI controls built with Base UI + CVA + hooks)
+  components/      ──▶  Reusable UI controls (Base UI + CVA + hooks)
         │
         ▼
-   sections/       (page layouts, navigation, marketing, and multi-step flows)
+   sections/       ──▶  Page layouts, navigation, marketing, and domain flows
         │
         ▼
-   domains/        (domain types, formatters, and business-specific exports)
+   domains/        ──▶  Domain types, formatters, and business-specific exports
 ```
 
-- **Strict HTML boundary (`primitives/`)**: structural and typographic HTML tags (`section`, `article`, `main`, `aside`, `nav`, `header`, `footer`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `h1`–`h6`, `p`, `span`, `time`) live inside `src/primitives/`. Components and sections compose those primitives instead of raw structural tags.
-- **Headless interactions (`components/`)**: complex overlays and widgets wrap `@base-ui/react` with `class-variance-authority` variants and `Field` accessibility wiring.
-- **Reusable state & cross-cutting context (`hooks/` & `providers/`)**: shared stateful patterns (`useClipboard`, `useControllableState`, `useDisclosure`, `useDismiss`, `useBreakpoint`) live in `src/hooks/`. Optional contexts (`ThemeProvider`, `BankingPrivacyProvider`, `CartProvider`) are composed by `AmetistaProvider` while keeping components functional standalone.
-- **Domain isolation (`domains/`)**: domain-specific helpers and formatters (`BankingDomain`, `PharmacyDomain`, `AiDomain`, `ChatDomain`) keep business rules separate from generic UI primitives.
+| Layer | Responsibility |
+| --- | --- |
+| `src/styles/` & `src/theme/` | CSS variables (`tokens.css`), `ThemeProvider`, `skinTokenRegistry`, and JSON/CSS/Figma token exporters. |
+| `src/primitives/` | Strict HTML boundary (`Box`, `Container`, `Region`, `Article`, `Main`, `Aside`, `Nav`, `Heading`, `Text`, `Span`, `Time`, lists). |
+| `src/components/` | Accessible form controls, overlays, data visualization (`Chart`, `DataTable`, `Timeline`), and media carousels. |
+| `src/hooks/` | Shared stateful logic (`useClipboard`, `useControllableState`, `useDisclosure`, `useDismiss`, `useBreakpoint`). |
+| `src/providers/` | Optional contexts (`AmetistaProvider`, `ThemeProvider`, `BankingPrivacyProvider`, `CartProvider`, `ToastProvider`). |
+| `src/sections/` & `src/domains/` | Composite layouts and domain packages (`BankingDomain`, `PharmacyDomain`, `SnackBarDomain`, `RestaurantDomain`, `PizzeriaDomain`, `AcaiDomain`, `WineCellarDomain`, `AiDomain`, `ChatDomain`). |
+
+> [!NOTE]
+> Structural and typographic HTML tags stay isolated inside `src/primitives/`. Components and sections compose Ametista primitives rather than raw structural markup.
+
+---
 
 ## How to Use
 
@@ -60,8 +81,6 @@ styles/ & theme/   (CSS variables, 9 skins, density)
 ```bash
 npm install @opala/ametista react react-dom
 ```
-
-Import the stylesheet once at your app entry point and wrap your application with `AmetistaProvider` (or `ThemeProvider` if you only need theming):
 
 ```tsx
 import '@opala/ametista/styles.css'
@@ -76,6 +95,9 @@ export function App() {
   )
 }
 ```
+
+> [!TIP]
+> `AmetistaProvider` composes `ThemeProvider`, `BankingPrivacyProvider`, `CartProvider`, and `ToastProvider`. Every component also works standalone outside the provider using the default theme.
 
 ### 2. Build Accessible Forms
 
@@ -96,20 +118,17 @@ export function TransferForm() {
 }
 ```
 
-### 3. Compose Domain Flows with Providers
+### 3. White-Label Storefronts & Domain Flows
 
 ```tsx
-import {
-  AmetistaProvider,
-  CartDrawer,
-  PharmacyCheckoutFlow,
-  useCart,
-} from '@opala/ametista'
+import { AmetistaProvider, CartDrawer, PharmacyCheckoutFlow } from '@opala/ametista'
 
 export function PharmacyPage() {
   return (
     <AmetistaProvider
-      skin="esmeralda"
+      brand="pharmacy"
+      font="dm-sans"
+      tokens={{ primary: '#047857', radiusMd: '0.75rem' }}
       defaultCartItems={[
         { id: '1', name: 'Dipirona 500mg', price: 14.9, quantity: 1 },
       ]}
@@ -121,98 +140,110 @@ export function PharmacyPage() {
 }
 ```
 
-### Available Skins, Brand Presets & Custom Tokens
-
-- **Light skins**: `ametista`, `opala`, `esmeralda`, `safira`, `quartzo`
-- **Dark skins**: `midnight`, `obsidian`, `ocean-dark`, `high-contrast`
-- **Industry brand presets (`brand` prop)**: `pharmacy`, `grocery`, `burger`, `fashion`, `fintech`, `tech`
-- **Custom white-label overrides (`tokens` prop)**: override `primary`, `secondary`, `background`, `surface`, `foreground`, `radiusMd`, `fontSans`, etc. per storefront:
-
-```tsx
-<AmetistaProvider
-  brand="burger"
-  tokens={{ primary: '#c8281c', radiusMd: '0.75rem' }}
->
-  {/* Burger storefront UI */}
-</AmetistaProvider>
-```
-
-- **Densities**: `comfortable` (default) and `compact`
-
-### Responsive Layout
+### 4. Responsive Layouts
 
 ```tsx
 import { Box, Grid, Stack } from '@opala/ametista'
 
 <Grid columns={{ mobile: 1, tablet: 2, desktop: 3 }} space={{ mobile: 2, desktop: 6 }}>
   <Box padding={4} background="surface" radius="md" border>
-    {/* ... */}
+    {/* Responsive card */}
   </Box>
 </Grid>
 
 <Stack direction={{ mobile: 'column', desktop: 'row' }} space={4}>
-  {/* ... */}
+  {/* Responsive stack */}
 </Stack>
 ```
 
-`useBreakpoint()` is available for cases where behavior—not just styling—needs to adapt across viewports.
+---
+
+## Theming & Multi-Brand Support
+
+| Category | Options |
+| --- | --- |
+| **Light Skins** | `ametista`, `opala`, `esmeralda`, `safira`, `quartzo` |
+| **Dark & A11y Skins** | `midnight`, `obsidian`, `ocean-dark`, `high-contrast` |
+| **Brand Presets (`brand`)** | `pharmacy`, `grocery`, `burger`, `snack-bar`, `restaurant`, `pizzeria`, `acai`, `wine-cellar`, `fashion`, `fintech`, `tech` |
+| **Font Presets (`font`)** | `inter`, `plus-jakarta`, `dm-sans`, `editorial`, `system`, `mono` |
+| **Densities (`density`)** | `comfortable` (40px controls), `compact` (32px controls) |
+| **Token Export** | `exportTokensAsJson()`, `exportTokensAsCss()`, `exportFigmaVariablesJson()` |
+
+---
 
 ## Catalog
 
-- **Primitives (`src/primitives`)**:
-  - Layout & surfaces: `Box`, `Container`, `Grid`, `Inline`, `ResponsiveLayout`, `Spacer`, `Stack`
-  - Landmarks: `Region`, `Article`, `Main`, `Aside`, `Nav`, `LandmarkHeader`, `LandmarkFooter`
-  - Lists: `List`, `OrderedList`, `ListItem`, `DescriptionList`, `DescriptionTerm`, `DescriptionDetails`
-  - Typography & utility: `Heading`, `Text`, `Span`, `Time`, `VisuallyHidden`
+<details>
+<summary><strong>Primitives (`src/primitives`)</strong> — 26 semantic layout, landmark, list, and typography primitives</summary>
+
+- **Layout & Surfaces**: `Box`, `Container`, `Grid`, `Inline`, `ResponsiveLayout`, `Spacer`, `Stack`
+- **Landmarks**: `Region`, `Article`, `Main`, `Aside`, `Nav`, `LandmarkHeader`, `LandmarkFooter`
+- **Lists**: `List`, `OrderedList`, `ListItem`, `DescriptionList`, `DescriptionTerm`, `DescriptionDetails`
+- **Typography & Utility**: `Heading`, `Text`, `Span`, `Time`, `VisuallyHidden`
+
+</details>
+
+<details>
+<summary><strong>Core UI Components (`src/components`)</strong> — forms, overlays, navigation, charts, tables, and carousels</summary>
+
 - **Forms & Inputs**: `Button`, `ButtonLink`, `IconButton`, `ButtonLayout`, `Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `MaskedInput`, `CurrencyInput`, `Combobox`, `DatePicker`, `DateRangePicker`, `FileUpload`, `OtpInput`, `TagInput`, `Rating`
-- **Overlays, Navigation & Feedback**: `Dialog`, `Drawer`, `Popover`, `Tooltip`, `Menu`, `CommandPalette`, `Alert`, `Snackbar`, `Skeleton`, `Progress`, `Pagination`, `Stepper`, `EmptyState`, `CopyButton`, `CartButton`, `NotificationButton`
+- **Overlays & Feedback**: `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`, `Menu`, `CommandPalette`, `Alert`, `Snackbar`, `Skeleton`, `Progress`, `Pagination`, `Stepper`, `EmptyState`, `CopyButton`, `CartButton`, `NotificationButton`
 - **Data & Media**: `Badge`, `Card`, `Avatar`, `Divider`, `Tabs`, `Accordion`, `Table`, `DataTable`, `Chart` (24 chart types), `Timeline`, `StepTracker`, `Carousel`, `StoryCarousel`, `MediaGallery`, `ParallaxCarousel`
-- **Sections & Domain Solutions (`src/sections`, `src/domains`)**:
-  - Structural & Navigation: `Header`, `SubHeader`, `DashboardHeader`, `Footer`, `Hero`, `Logo`, `LogoCloud`, `PageShell`, `SplitLayout`, `BentoGrid`, `Section`, `SidebarLayout`, `AuthLayout`, `SettingsLayout`, `WizardLayout`, `KanbanBoardLayout`, `ProfileLayout`, `DocsLayout`, `TopNavigation`, `BottomNavigation`, `SidebarNavigation`, `NavigationRail`, `Breadcrumb`, `MegaMenu`, `TableOfContents`, `SkipLinks`, `QuickDock`, `FilterNavigation`, `HamburgerMenu`, `AvatarMenu`
-  - Data & Marketing: `StatCard`, `MetricStrip`, `DataToolbar`, `ActivityFeed`, `KeyValueList`, `PricingSection`, `FeatureGrid`, `CTABanner`, `FAQSection`, `ComparisonTable`, `NewsletterBanner`, `StatsSection`, `CookieConsentBanner`
-  - AI & Chat: `AiStatus`, `PromptSuggestions`, `Citation`, `DiffViewer`, `ModelSelector`, `ChatThread`, `ChatInput`, `FloatingChatWidget`
-  - Banking (`BankingDomain`): `BankCard`, `BankCard3D`, `BalanceCard`, `CreditLimitCard`, `QuickActionsGrid`, `TransactionList`, `PixKeyCard`, `PixTransferFlow`
-  - Pharmacy (`PharmacyDomain`): `MedicationCard`, `PrescriptionBadge`, `DosageSchedule`, `PickupVsDeliverySelector`, `OrderSummaryCard`, `PharmacyAlert`, `CartDrawer`, `PharmacyCheckoutFlow`
-  - E-commerce: `FacetedFilterSidebar`, `ProductComparator`, `ProductQuickViewModal`
-- **Hooks & Providers (`src/hooks`, `src/providers`)**:
-  - Hooks: `useBreakpoint`, `useClipboard`, `useControllableState`, `useDisclosure`, `useDismiss`
-  - Providers: `AmetistaProvider`, `ThemeProvider`, `BankingPrivacyProvider` (`useBankingPrivacy`), `CartProvider` (`useCart`)
+
+</details>
+
+<details>
+<summary><strong>Sections & Domain Solutions (`src/sections`, `src/domains`)</strong> — layouts, navigation, marketing, and vertical kits</summary>
+
+- **Structural & Navigation**: `Header`, `SubHeader`, `DashboardHeader`, `Footer`, `Hero`, `Logo`, `LogoCloud`, `PageShell`, `SplitLayout`, `BentoGrid`, `Section`, `SidebarLayout`, `AuthLayout`, `SettingsLayout`, `WizardLayout`, `KanbanBoardLayout`, `ProfileLayout`, `DocsLayout`, `TopNavigation`, `BottomNavigation`, `SidebarNavigation`, `NavigationRail`, `Breadcrumb`, `MegaMenu`, `TableOfContents`, `SkipLinks`, `QuickDock`, `FilterNavigation`, `HamburgerMenu`, `AvatarMenu`
+- **Data & Marketing**: `StatCard`, `MetricStrip`, `DataToolbar`, `ActivityFeed`, `KeyValueList`, `PricingSection`, `FeatureGrid`, `CTABanner`, `FAQSection`, `ComparisonTable`, `NewsletterBanner`, `StatsSection`, `CookieConsentBanner`
+- **AI & Chat**: `AiStatus`, `PromptSuggestions`, `Citation`, `DiffViewer`, `ModelSelector`, `ChatThread`, `ChatInput`, `FloatingChatWidget`
+- **Banking (`BankingDomain`)**: `BankCard`, `BankCard3D`, `BalanceCard`, `CreditLimitCard`, `QuickActionsGrid`, `TransactionList`, `PixKeyCard`, `PixTransferFlow`
+- **Pharmacy (`PharmacyDomain`)**: `MedicationCard`, `PrescriptionBadge`, `DosageSchedule`, `PickupVsDeliverySelector`, `OrderSummaryCard`, `PharmacyAlert`, `CartDrawer`, `PharmacyCheckoutFlow`
+- **E-commerce**: `FacetedFilterSidebar`, `ProductComparator`, `ProductQuickViewModal`
+- **Food & Beverage (`SnackBarDomain`, `RestaurantDomain`, `PizzeriaDomain`, `AcaiDomain`, `WineCellarDomain`)**: `WebMenuCatalog`, `MenuItemCard`, `ComboModifierCard`, `TableReservationCard`, `PizzaBuilder`, `AcaiBuilder`
+
+</details>
+
+<details>
+<summary><strong>Hooks & Providers (`src/hooks`, `src/providers`)</strong> — reusable state and context utilities</summary>
+
+- **Hooks**: `useBreakpoint`, `useClipboard`, `useControllableState`, `useDisclosure`, `useDismiss`, `useToast`, `useTheme`, `useCart`, `useBankingPrivacy`
+- **Providers**: `AmetistaProvider`, `ThemeProvider`, `BankingPrivacyProvider`, `CartProvider`, `ToastProvider`
+
+</details>
+
+---
 
 ## Development
 
 ```bash
 npm install
-npm run storybook       # http://localhost:6006
-npm test                # Vitest + Testing Library + axe-core
-npm run lint
-npm run typecheck
-npm run build           # ESM/CJS library + .d.ts + CSS
-npm run build:storybook # static Storybook build
+npm run storybook       # Start Storybook at http://localhost:6006
+npm test                # Run Vitest + Testing Library + axe-core
+npm run lint            # ESLint + jsx-a11y checks
+npm run typecheck       # TypeScript strict check (tsc --noEmit)
+npm run build           # Build ESM/CJS bundle + .d.ts + CSS
+npm run build:storybook # Build static Storybook documentation
 ```
 
-Use the Storybook **Skin** toolbar to preview any story across all 9 skins and switch between `Mobile (375px)`, `Tablet (768px)`, and `Desktop (1280px)` viewports.
+Use the Storybook **Skin** toolbar to preview any story across all 9 skins and toggle between `Mobile (375px)`, `Tablet (768px)`, and `Desktop (1280px)` viewports.
+
+---
 
 ## Project Structure
 
 ```text
-.storybook/         Storybook configuration (a11y, docs, skins, viewports)
+.storybook/         Storybook configuration (a11y, docs, skins, viewports, webfonts)
 specs/              Architecture notes and evolution backlog
 src/styles/         Design tokens and global Tailwind CSS v4 setup
-src/theme/          ThemeProvider, skin definitions, and density
-src/primitives/     Semantic layout, landmark, list, and typography primitives
+src/theme/          ThemeProvider, skins, brand/font presets, and token exporters
+src/primitives/     26 semantic layout, landmark, list, and typography primitives
 src/components/     Core UI components, stories, and tests
 src/sections/       Composite page sections, layouts, and domain flows
 src/domains/        Domain helpers, formatters, and domain exports
 src/hooks/          Reusable React hooks
-src/providers/      Context providers for theme, privacy, and cart state
+src/providers/      Context providers for theme, privacy, cart, and toast state
 src/lib/            cn(), responsive spacing utilities, and breakpoint helpers
 src/tests/          Vitest setup and axe-core accessibility helpers
 ```
-
-## Accessibility
-
-- Native controls (`button`, `input`, `label`, `fieldset`, `table`) and semantic landmarks whenever possible.
-- Headless Base UI primitives for dialogs, drawers, selects, tabs, accordions, tooltips, and popovers.
-- Required `aria-label` on icon-only controls; `aria-describedby` and `aria-invalid` wired through `Field`.
-- Tokenized focus rings and full `prefers-reduced-motion` support across animations.
-- Automated verification via `eslint-plugin-jsx-a11y`, `axe-core` in Vitest, and `@storybook/addon-a11y` in Storybook.
