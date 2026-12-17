@@ -1,4 +1,9 @@
 export {
+  CartDrawer,
+  type CartDrawerItem,
+  type CartDrawerProps,
+} from './cart-drawer'
+export {
   DosageSchedule,
   type DosagePeriod,
   type DosageScheduleItem,
@@ -19,6 +24,12 @@ export {
   type PharmacyAlertProps,
   type PharmacyAlertType,
 } from './pharmacy-alert'
+export {
+  PharmacyCheckoutFlow,
+  type PharmacyCheckoutFlowProps,
+  type PharmacyCheckoutItem,
+  type PharmacyCheckoutSubmission,
+} from './pharmacy-checkout-flow'
 export {
   PickupVsDeliverySelector,
   type DeliveryInfo,
