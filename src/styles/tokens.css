@@ -5,6 +5,8 @@
   color-scheme: light;
 
   --am-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --am-font-display: var(--am-font-sans);
+  --am-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --am-color-background: #ffffff;
   --am-color-surface: #ffffff;
@@ -274,6 +276,8 @@
   --spacing: 4px;
 
   --font-am-sans: var(--am-font-sans);
+  --font-am-display: var(--am-font-display);
+  --font-am-mono: var(--am-font-mono);
 
   --color-am-background: var(--am-color-background);
   --color-am-surface: var(--am-color-surface);

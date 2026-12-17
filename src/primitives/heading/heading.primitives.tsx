@@ -42,6 +42,7 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(function Hea
     <Tag
       ref={ref}
       className={cn(
+        'font-am-display',
         headingVariants[resolvedVariant],
         typographyColors[color],
         truncate && 'truncate',

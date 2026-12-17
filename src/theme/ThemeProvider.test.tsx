@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { ThemeProvider, useTheme } from './ThemeProvider'
+import { createBrandTheme } from './tokens'
 
 function CurrentTheme() {
-  const { skin, density, locale } = useTheme()
-  return <span>{`${skin}/${density}/${locale}`}</span>
+  const { skin, density, locale, brand } = useTheme()
+  return <span>{`${skin}/${density}/${locale}/${brand ?? 'none'}`}</span>
 }
 
 describe('ThemeProvider', () => {
@@ -15,7 +16,7 @@ describe('ThemeProvider', () => {
       </ThemeProvider>,
     )
 
-    const root = screen.getByText('opala/compact/pt-BR').parentElement
+    const root = screen.getByText('opala/compact/pt-BR/none').parentElement
     expect(root).toHaveAttribute('data-skin', 'opala')
     expect(root).toHaveAttribute('data-density', 'compact')
     expect(root).toHaveAttribute('lang', 'pt-BR')
@@ -30,6 +31,43 @@ describe('ThemeProvider', () => {
       </ThemeProvider>,
     )
 
-    expect(screen.getByText('high-contrast/comfortable/pt-BR')).toBeInTheDocument()
+    expect(screen.getByText('high-contrast/comfortable/pt-BR/none')).toBeInTheDocument()
+  })
+
+  it('aplica brand presets e custom tokens inline via CSS custom properties', () => {
+    const custom = createBrandTheme({
+      brand: 'burger',
+      tokens: { radiusMd: '1rem' },
+    })
+
+    render(
+      <ThemeProvider brand="burger" tokens={{ ...custom.tokens, primary: '#e11d48' }}>
+        <CurrentTheme />
+      </ThemeProvider>,
+    )
+
+    const root = screen.getByText('quartzo/comfortable/pt-BR/burger').parentElement
+    expect(root).toHaveAttribute('data-brand', 'burger')
+    expect(root).toHaveStyle({
+      '--am-color-primary': '#e11d48',
+      '--am-radius-md': '1rem',
+    })
+  })
+
+  it('aplica font presets e overrides de fontDisplay e fontMono', () => {
+    render(
+      <ThemeProvider
+        font="editorial"
+        tokens={{ fontMono: "'Fira Code', monospace" }}
+      >
+        <CurrentTheme />
+      </ThemeProvider>,
+    )
+
+    const root = screen.getByText('ametista/comfortable/pt-BR/none').parentElement
+    expect(root).toHaveStyle({
+      '--am-font-display': "'Playfair Display', Georgia, Cambria, 'Times New Roman', serif",
+      '--am-font-mono': "'Fira Code', monospace",
+    })
   })
 })

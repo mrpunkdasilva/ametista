@@ -1,0 +1,303 @@
+import type { CSSProperties } from 'react'
+import type { Skin } from './skins'
+
+export interface ThemeTokens {
+  colorScheme?: 'light' | 'dark'
+  fontSans?: string
+  fontDisplay?: string
+  fontMono?: string
+  background?: string
+  surface?: string
+  surfaceMuted?: string
+  foreground?: string
+  muted?: string
+  border?: string
+  primary?: string
+  primaryHover?: string
+  primaryActive?: string
+  primaryFg?: string
+  secondary?: string
+  secondaryHover?: string
+  secondaryFg?: string
+  success?: string
+  successSurface?: string
+  warning?: string
+  warningSurface?: string
+  danger?: string
+  dangerHover?: string
+  dangerSurface?: string
+  focus?: string
+  radiusSm?: string
+  radiusMd?: string
+  radiusLg?: string
+  controlHeight?: string
+}
+
+const TOKEN_TO_CSS_VAR: Record<keyof ThemeTokens, string> = {
+  colorScheme: 'color-scheme',
+  fontSans: '--am-font-sans',
+  fontDisplay: '--am-font-display',
+  fontMono: '--am-font-mono',
+  background: '--am-color-background',
+  surface: '--am-color-surface',
+  surfaceMuted: '--am-color-surface-muted',
+  foreground: '--am-color-foreground',
+  muted: '--am-color-muted',
+  border: '--am-color-border',
+  primary: '--am-color-primary',
+  primaryHover: '--am-color-primary-hover',
+  primaryActive: '--am-color-primary-active',
+  primaryFg: '--am-color-primary-fg',
+  secondary: '--am-color-secondary',
+  secondaryHover: '--am-color-secondary-hover',
+  secondaryFg: '--am-color-secondary-fg',
+  success: '--am-color-success',
+  successSurface: '--am-color-success-surface',
+  warning: '--am-color-warning',
+  warningSurface: '--am-color-warning-surface',
+  danger: '--am-color-danger',
+  dangerHover: '--am-color-danger-hover',
+  dangerSurface: '--am-color-danger-surface',
+  focus: '--am-color-focus',
+  radiusSm: '--am-radius-sm',
+  radiusMd: '--am-radius-md',
+  radiusLg: '--am-radius-lg',
+  controlHeight: '--am-control-height',
+}
+
+/** Converts semantic `ThemeTokens` into inline CSS custom properties for `ThemeProvider`. */
+export function tokensToCssVars(tokens?: ThemeTokens): CSSProperties {
+  if (!tokens) return {}
+  const vars: Record<string, string> = {}
+
+  for (const [key, value] of Object.entries(tokens) as Array<[keyof ThemeTokens, string | undefined]>) {
+    if (value !== undefined) {
+      vars[TOKEN_TO_CSS_VAR[key]] = value
+    }
+  }
+
+  return vars as CSSProperties
+}
+
+export type FontPreset = 'inter' | 'plus-jakarta' | 'dm-sans' | 'editorial' | 'system' | 'mono'
+
+export const fontPresets: Record<
+  FontPreset,
+  Required<Pick<ThemeTokens, 'fontSans' | 'fontDisplay' | 'fontMono'>>
+> = {
+  inter: {
+    fontSans: "'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+    fontDisplay: "'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+    fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
+  'plus-jakarta': {
+    fontSans: "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    fontDisplay: "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
+  'dm-sans': {
+    fontSans: "'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    fontDisplay: "'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
+  editorial: {
+    fontSans: "'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    fontDisplay: "'Playfair Display', Georgia, Cambria, 'Times New Roman', serif",
+    fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
+  system: {
+    fontSans: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontDisplay: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontMono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+  },
+  mono: {
+    fontSans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    fontDisplay: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
+}
+
+export type BrandPreset =
+  | 'pharmacy'
+  | 'grocery'
+  | 'burger'
+  | 'snack-bar'
+  | 'restaurant'
+  | 'pizzeria'
+  | 'acai'
+  | 'fashion'
+  | 'fintech'
+  | 'tech'
+
+export interface BrandThemeConfig {
+  skin: Skin
+  tokens: ThemeTokens
+}
+
+/** Ready-to-use industry presets for adapting Ametista to different client storefronts. */
+export const brandPresets: Record<BrandPreset, BrandThemeConfig> = {
+  pharmacy: {
+    skin: 'esmeralda',
+    tokens: {
+      primary: '#047857',
+      primaryHover: '#065f46',
+      secondary: '#d1fae5',
+      secondaryFg: '#065f46',
+    },
+  },
+  grocery: {
+    skin: 'esmeralda',
+    tokens: {
+      background: '#fafdf7',
+      surfaceMuted: '#eef7e6',
+      primary: '#3f7d18',
+      primaryHover: '#316212',
+      primaryActive: '#254a0d',
+      secondary: '#e2f5d3',
+      secondaryFg: '#254a0d',
+      border: '#cfe5be',
+      radiusLg: '1.25rem',
+    },
+  },
+  burger: {
+    skin: 'quartzo',
+    tokens: {
+      background: '#fffaf5',
+      surfaceMuted: '#fff1ea',
+      foreground: '#2b1612',
+      muted: '#7a5248',
+      primary: '#c8281c',
+      primaryHover: '#a61f15',
+      primaryActive: '#86170f',
+      primaryFg: '#ffffff',
+      secondary: '#ffe4dc',
+      secondaryFg: '#86170f',
+      border: '#f1d4cb',
+    },
+  },
+  'snack-bar': {
+    skin: 'quartzo',
+    tokens: {
+      background: '#fffdf5',
+      surfaceMuted: '#fef6d8',
+      foreground: '#2d1e08',
+      muted: '#785a28',
+      primary: '#d97706',
+      primaryHover: '#b45309',
+      primaryActive: '#92400e',
+      primaryFg: '#ffffff',
+      secondary: '#fef3c7',
+      secondaryFg: '#92400e',
+      border: '#f3dfb0',
+      fontDisplay: fontPresets['plus-jakarta'].fontDisplay,
+      fontSans: fontPresets['plus-jakarta'].fontSans,
+    },
+  },
+  restaurant: {
+    skin: 'quartzo',
+    tokens: {
+      background: '#fcfaf8',
+      surfaceMuted: '#f5efe9',
+      foreground: '#261717',
+      muted: '#6e5656',
+      primary: '#881337',
+      primaryHover: '#6b0f2b',
+      primaryActive: '#4c0519',
+      primaryFg: '#ffffff',
+      secondary: '#ffe4e6',
+      secondaryFg: '#881337',
+      border: '#e7d7d4',
+      fontDisplay: fontPresets.editorial.fontDisplay,
+      fontSans: fontPresets.editorial.fontSans,
+    },
+  },
+  pizzeria: {
+    skin: 'quartzo',
+    tokens: {
+      background: '#fffaf7',
+      surfaceMuted: '#fdeee7',
+      foreground: '#291711',
+      muted: '#735348',
+      primary: '#b91c1c',
+      primaryHover: '#991b1b',
+      primaryActive: '#7f1d1d',
+      primaryFg: '#ffffff',
+      secondary: '#dcfce7',
+      secondaryFg: '#166534',
+      border: '#eed4ca',
+      fontDisplay: fontPresets.editorial.fontDisplay,
+      fontSans: fontPresets['plus-jakarta'].fontSans,
+    },
+  },
+  acai: {
+    skin: 'ametista',
+    tokens: {
+      background: '#fcf8ff',
+      surfaceMuted: '#f5ebff',
+      foreground: '#240b36',
+      muted: '#684780',
+      primary: '#6b21a8',
+      primaryHover: '#581c87',
+      primaryActive: '#3b0764',
+      primaryFg: '#ffffff',
+      secondary: '#dcfce7',
+      secondaryFg: '#166534',
+      border: '#e4d0f5',
+      fontDisplay: fontPresets['plus-jakarta'].fontDisplay,
+      fontSans: fontPresets['plus-jakarta'].fontSans,
+    },
+  },
+  fashion: {
+    skin: 'ametista',
+    tokens: {
+      background: '#ffffff',
+      surfaceMuted: '#f4f4f5',
+      foreground: '#18181b',
+      muted: '#52525b',
+      primary: '#18181b',
+      primaryHover: '#27272a',
+      primaryActive: '#09090b',
+      primaryFg: '#ffffff',
+      secondary: '#f4f4f5',
+      secondaryFg: '#18181b',
+      border: '#e4e4e7',
+      radiusSm: '0.125rem',
+      radiusMd: '0.25rem',
+      radiusLg: '0.375rem',
+    },
+  },
+  fintech: {
+    skin: 'safira',
+    tokens: {
+      primary: '#1d4ed8',
+      primaryHover: '#1e40af',
+    },
+  },
+  tech: {
+    skin: 'midnight',
+    tokens: {
+      primary: '#818cf8',
+      primaryHover: '#6366f1',
+    },
+  },
+}
+
+/** Helper to compose a custom brand theme from a base skin or industry preset. */
+export function createBrandTheme({
+  brand,
+  skin,
+  tokens,
+}: {
+  brand?: BrandPreset
+  skin?: Skin
+  tokens?: ThemeTokens
+}): BrandThemeConfig {
+  const preset = brand ? brandPresets[brand] : undefined
+  return {
+    skin: skin ?? preset?.skin ?? 'ametista',
+    tokens: {
+      ...preset?.tokens,
+      ...tokens,
+    },
+  }
+}
