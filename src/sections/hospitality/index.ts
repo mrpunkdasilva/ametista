@@ -50,3 +50,22 @@ export {
   type StaySearchBarProps,
   type StaySearchQuery,
 } from './stay-search-bar'
+export {
+  GuestFolioCard,
+  HotelFrontDeskPanel,
+  HousekeepingBoard,
+  type FolioChargeCategory,
+  type FolioChargeItem,
+  type FolioPaymentMethod,
+  type FrontDeskMovement,
+  type GuestFolioCardProps,
+  type HotelFrontDeskPanelProps,
+  type HotelRoom,
+  type HotelRoomStatus,
+  type HousekeepingBoardProps,
+  type HousekeepingPriority,
+  type HousekeepingRoom,
+  type HousekeepingStatus,
+  type HousekeepingTask,
+  type LinenRestockItem,
+} from './hotel-operations'
