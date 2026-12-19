@@ -8,7 +8,7 @@
 Built on headless [Base UI](https://base-ui.com) primitives, styled with `class-variance-authority`, CSS design tokens, and Tailwind CSS v4.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-18_%26_19-149eca?style=flat-square&logo=react&logoColor=white" alt="React 18 and 19" /> <img src="https://img.shields.io/badge/TypeScript-Strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript Strict" /> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" /> <img src="https://img.shields.io/badge/Base_UI-Headless-6d28d9?style=flat-square" alt="Base UI Headless" /> <img src="https://img.shields.io/badge/WCAG-2.2_AA-15803d?style=flat-square" alt="WCAG 2.2 AA" /> <img src="https://img.shields.io/badge/Tests-250_passing-15803d?style=flat-square&logo=vitest&logoColor=white" alt="250 passing tests" />
+  <img src="https://img.shields.io/badge/React-18_%26_19-149eca?style=flat-square&logo=react&logoColor=white" alt="React 18 and 19" /> <img src="https://img.shields.io/badge/TypeScript-Strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript Strict" /> <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" /> <img src="https://img.shields.io/badge/Base_UI-Headless-6d28d9?style=flat-square" alt="Base UI Headless" /> <img src="https://img.shields.io/badge/Icons-150_Custom_SVGs-6d28d9?style=flat-square" alt="150 Custom SVG Icons" /> <img src="https://img.shields.io/badge/WCAG-2.2_AA-15803d?style=flat-square" alt="WCAG 2.2 AA" /> <img src="https://img.shields.io/badge/Tests-Vitest_%2B_Axe-15803d?style=flat-square&logo=vitest&logoColor=white" alt="Vitest and Axe tests" />
 </p>
 
 [Why Ametista](#why-use-ametista) • [Differentiators](#key-differentiators) • [Architecture](#architecture) • [How to Use](#how-to-use) • [Theming](#theming--multi-brand-support) • [Catalog](#catalog) • [Development](#development)
@@ -24,7 +24,8 @@ Built on headless [Base UI](https://base-ui.com) primitives, styled with `class-
 - **Accessible by construction** — WCAG 2.2 Level AA focus states, keyboard navigation, ARIA wiring, and automated `axe-core` assertions built into every layer.
 - **No provider lock-in** — wrap your app in `AmetistaProvider` for shared theme, cart, toast, and banking privacy state, or drop individual components directly into any React app.
 - **Clean semantic DOM** — strict primitive boundaries eliminate `<div>` soup and keep markup predictable for screen readers, SEO, and automated testing.
-- **Ready for real-world domains** — specialized modules for **Banking/Fintech**, **Pharmacy/Healthcare**, **E-commerce**, **Food & Beverage** (snack bars, restaurants, pizzerias, acai shops, wine cellars), and **AI/Chat** interfaces.
+- **Ready for real-world domains** — specialized modules for **Banking/Fintech**, **Pharmacy/Health**, **E-commerce (B2C, B2B & Marketplace)**, **Food & Beverage** (web menus, snack bars, restaurants, pizzerias, acai shops, wine cellars), **Hospitality**, **Beauty & Aesthetics**, **LegalTech**, **Education/LMS**, **Accounting/BPO**, **Opala Local Accelerators**, and **AI/Chat** interfaces.
+- **150 own SVG icons** — consistent `24x24` tree-shakeable icons (`Icon`, `createAmetistaIcon`, `ametistaIconCatalog`) covering core UI, Brazilian payments (`PixIcon`, `WhatsAppIcon`, `BoletoIcon`), and vertical domains with zero external icon dependency in `src/components/`.
 
 ---
 
@@ -34,7 +35,7 @@ Built on headless [Base UI](https://base-ui.com) primitives, styled with `class-
 | --- | --- |
 | **Semantic HTML** | 26 dedicated primitives (`Region`, `Article`, `Main`, `Aside`, `Nav`, `Heading`, `Text`, `Span`, `List`, `OrderedList`, `ListItem`, `DescriptionList`, `Time`) with **no polymorphic `as` prop**. |
 | **Accessibility** | Native controls, Base UI headless ARIA patterns, `Field` wiring (`aria-invalid`, `aria-describedby`), `aria-live` announcements, `prefers-reduced-motion`, `eslint-plugin-jsx-a11y`, `axe-core`, and `@storybook/addon-a11y`. |
-| **Performance** | Zero runtime CSS-in-JS overhead (pure CSS variables + Tailwind v4), tree-shakeable ESM/CJS builds, zero-dependency SVG charts, and CLS prevention (`aspect-*`, `loading="lazy"`, `decoding="async"`). |
+| **Performance** | Zero runtime CSS-in-JS overhead (pure CSS variables + Tailwind v4), tree-shakeable ESM/CJS builds, zero-dependency SVG charts & 150 own SVG icons, and CLS prevention (`aspect-*`, `loading="lazy"`, `decoding="async"`). |
 | **Multi-Brand Theming** | 9 light/dark/high-contrast skins via `data-skin`, 2 densities via `data-density`, industry `brand` presets, `font` presets, and inline white-label `tokens` overrides. |
 | **Responsiveness** | Mobile-first `{ mobile, tablet, desktop }` props (`375px`, `768px`, `1024px`) backed by static CSS generation (`@source inline`), with `useBreakpoint()` for behavioral shifts. |
 
@@ -64,10 +65,10 @@ styles/ & theme/   ──▶  CSS custom properties, 9 skins, brand/font presets
 | --- | --- |
 | `src/styles/` & `src/theme/` | CSS variables (`tokens.css`), `ThemeProvider`, `skinTokenRegistry`, and JSON/CSS/Figma token exporters. |
 | `src/primitives/` | Strict HTML boundary (`Box`, `Container`, `Region`, `Article`, `Main`, `Aside`, `Nav`, `Heading`, `Text`, `Span`, `Time`, lists). |
-| `src/components/` | Accessible form controls, overlays, data visualization (`Chart`, `DataTable`, `Timeline`), and media carousels. |
+| `src/components/` | Accessible form controls, overlays, `Icon` + 150 custom SVGs, data visualization (`Chart`, `DataTable`, `Timeline`), and media carousels. |
 | `src/hooks/` | Shared stateful logic (`useClipboard`, `useControllableState`, `useDisclosure`, `useDismiss`, `useBreakpoint`). |
 | `src/providers/` | Optional contexts (`AmetistaProvider`, `ThemeProvider`, `BankingPrivacyProvider`, `CartProvider`, `ToastProvider`). |
-| `src/sections/` & `src/domains/` | Composite layouts and domain packages (`BankingDomain`, `PharmacyDomain`, `SnackBarDomain`, `RestaurantDomain`, `PizzeriaDomain`, `AcaiDomain`, `WineCellarDomain`, `AiDomain`, `ChatDomain`). |
+| `src/sections/` & `src/domains/` | Composite layouts and vertical kits (`Banking`, `Pharmacy`, `Ecommerce`, `Food` & `WineCellar`, `Hospitality`, `Beauty`, `Legal`, `Education`, `Health`, `Accounting`, `Opala`, `Ai`, `Chat`). |
 
 > [!NOTE]
 > Structural and typographic HTML tags stay isolated inside `src/primitives/`. Components and sections compose Ametista primitives rather than raw structural markup.
@@ -156,6 +157,19 @@ import { Box, Grid, Stack } from '@opala/ametista'
 </Stack>
 ```
 
+### 5. Use Custom Ametista Icons
+
+```tsx
+import { Icon, PixIcon, SearchIcon, WhatsAppIcon } from '@opala/ametista'
+
+// Decorative icon (automatically sets aria-hidden="true")
+<Icon icon={SearchIcon} size="sm" tone="muted" />
+
+// Semantic standalone icon (sets role="img" + aria-label)
+<Icon icon={PixIcon} size="lg" tone="primary" label="Pay with Pix" />
+<Icon icon={WhatsAppIcon} size="lg" tone="success" label="Contact on WhatsApp" />
+```
+
 ---
 
 ## Theming & Multi-Brand Support
@@ -184,8 +198,9 @@ import { Box, Grid, Stack } from '@opala/ametista'
 </details>
 
 <details>
-<summary><strong>Core UI Components (`src/components`)</strong> — forms, overlays, navigation, charts, tables, and carousels</summary>
+<summary><strong>Core UI Components & Icons (`src/components`)</strong> — forms, overlays, navigation, 150 custom icons, charts, tables, and carousels</summary>
 
+- **Icons (`150` custom SVGs)**: `Icon`, `createAmetistaIcon`, `ametistaIconCatalog` across 7 categories (`Core UI`, `Core Controls`, `Commerce & Payments`, `Media & Files`, `Communication & Time`, `Domains`, `Data & Niches`) including `PixIcon`, `WhatsAppIcon`, `BoletoIcon`, `PrescriptionIcon`, `LashIcon`, `JusticeScaleIcon`, `ConstructionHelmetIcon`
 - **Forms & Inputs**: `Button`, `ButtonLink`, `IconButton`, `ButtonLayout`, `Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `MaskedInput`, `CurrencyInput`, `Combobox`, `DatePicker`, `DateRangePicker`, `FileUpload`, `OtpInput`, `TagInput`, `Rating`
 - **Overlays & Feedback**: `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`, `Menu`, `CommandPalette`, `Alert`, `Snackbar`, `Skeleton`, `Progress`, `Pagination`, `Stepper`, `EmptyState`, `CopyButton`, `CartButton`, `NotificationButton`
 - **Data & Media**: `Badge`, `Card`, `Avatar`, `Divider`, `Tabs`, `Accordion`, `Table`, `DataTable`, `Chart` (24 chart types), `Timeline`, `StepTracker`, `Carousel`, `StoryCarousel`, `MediaGallery`, `ParallaxCarousel`
@@ -200,8 +215,9 @@ import { Box, Grid, Stack } from '@opala/ametista'
 - **AI & Chat**: `AiStatus`, `PromptSuggestions`, `Citation`, `DiffViewer`, `ModelSelector`, `ChatThread`, `ChatInput`, `FloatingChatWidget`
 - **Banking (`BankingDomain`)**: `BankCard`, `BankCard3D`, `BalanceCard`, `CreditLimitCard`, `QuickActionsGrid`, `TransactionList`, `PixKeyCard`, `PixTransferFlow`
 - **Pharmacy (`PharmacyDomain`)**: `MedicationCard`, `PrescriptionBadge`, `DosageSchedule`, `PickupVsDeliverySelector`, `OrderSummaryCard`, `PharmacyAlert`, `CartDrawer`, `PharmacyCheckoutFlow`
-- **E-commerce**: `FacetedFilterSidebar`, `ProductComparator`, `ProductQuickViewModal`
-- **Food & Beverage (`SnackBarDomain`, `RestaurantDomain`, `PizzeriaDomain`, `AcaiDomain`, `WineCellarDomain`)**: `WebMenuCatalog`, `MenuItemCard`, `ComboModifierCard`, `TableReservationCard`, `PizzaBuilder`, `AcaiBuilder`
+- **E-commerce**: `FacetedFilterSidebar`, `ProductComparator`, `ProductQuickViewModal`, `StorefrontShowcase`, `ProductDetailPanel`, `CheckoutFlow`, `OrderHistoryPanel`, `B2BCorporatePortal`, `MarketplaceAndSubscriptions`, `NicheConfiguratorsPanel`
+- **Food & Beverage (`SnackBarDomain`, `RestaurantDomain`, `PizzeriaDomain`, `AcaiDomain`, `WineCellarDomain`)**: `WebMenuCatalog`, `StoreHeader`, `MenuItemModal`, `OrderBagPanel`, `TableOrderPanel`, `KdsOrderCard`, `MenuItemCard`, `ComboModifierCard`, `TableReservationCard`, `PizzaBuilder`, `AcaiBuilder`
+- **Vertical & Consulting Kits**: **Hospitality** (`StaySearchBar`, `AccommodationCard`, `BookingCalculator`, `BookingCheckout`, `HostUnitBoard`), **Beauty & Aesthetics** (`SalonHeader`, `ServiceCatalog`, `ProfessionalSelector`, `AppointmentSlotPicker`, `AestheticsClinical`, `SalonAgendaBoard`), **LegalTech** (`CaseList`, `DeadlineCalculator`, `ContractLifecyclePanel`, `LgpdPrivacyCenter`), **Education/LMS** (`CourseCatalog`, `CoursePlayerLayout`, `QuizEngine`, `CertificateViewer`), **Health** (`DoctorDirectory`, `ClinicAppointmentFlow`, `PatientPortal`), **Accounting/BPO** (`TaxObligationsCalendar`, `MonthlyDocumentDropzone`, `CompanyOpeningTracker`), and **Opala Accelerators** (`QuoteListCatalog`, `ExternalShowcaseTemplate`, `LocalStoreAdmin`, `OpalaCrmWorkspace`, `AgencyLandingKit`)
 
 </details>
 
