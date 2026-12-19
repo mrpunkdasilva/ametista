@@ -26,7 +26,10 @@ export interface TransactionListProps {
   className?: string
 }
 
-const statusConfig: Record<TransactionStatus, { label: string; tone: 'success' | 'warning' | 'neutral' }> = {
+const statusConfig: Record<
+  TransactionStatus,
+  { label: string; tone: 'success' | 'warning' | 'neutral' }
+> = {
   approved: { label: 'Aprovada', tone: 'success' },
   pending: { label: 'Pendente', tone: 'warning' },
   refunded: { label: 'Estornada', tone: 'neutral' },

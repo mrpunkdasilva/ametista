@@ -40,10 +40,7 @@ export const quoteCategoryMeta: Record<QuoteItemCategory, { label: string }> = {
   labor: { label: 'Mão de obra' },
 }
 
-export const serviceBayStageMeta: Record<
-  ServiceBayStage,
-  { label: string; order: number }
-> = {
+export const serviceBayStageMeta: Record<ServiceBayStage, { label: string; order: number }> = {
   checkin: { label: 'Check-in', order: 1 },
   diagnostics: { label: 'Diagnóstico', order: 2 },
   'awaiting-approval': { label: 'Aguardando aprovação', order: 3 },

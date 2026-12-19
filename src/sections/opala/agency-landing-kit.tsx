@@ -108,14 +108,15 @@ export function AgencyLandingKit({
 
   const segmentOptions = useMemo(
     () =>
-      segments
-        .filter((s) => s !== 'Todos')
-        .map((segment) => ({ value: segment, label: segment })),
+      segments.filter((s) => s !== 'Todos').map((segment) => ({ value: segment, label: segment })),
     [segments],
   )
 
   return (
-    <Region aria-label="Landing institucional de consultoria local Opala" className={cn('w-full', className)}>
+    <Region
+      aria-label="Landing institucional de consultoria local Opala"
+      className={cn('w-full', className)}
+    >
       <Stack space={8}>
         {/* Hero Banner */}
         <Box className="rounded-am-lg border border-am-border bg-am-surface p-6 shadow-am-sm">
@@ -172,7 +173,11 @@ export function AgencyLandingKit({
                   </Text>
                 </Stack>
                 <Box className="mt-4 border-t border-am-border pt-3">
-                  <Inline space={1.5} align="center" className="text-xs font-semibold text-am-success">
+                  <Inline
+                    space={1.5}
+                    align="center"
+                    className="text-xs font-semibold text-am-success"
+                  >
                     <TrendingUp aria-hidden="true" className="size-3.5" />
                     <Span>{item.outcomeMetric}</Span>
                   </Inline>
@@ -223,8 +228,14 @@ export function AgencyLandingKit({
 
                     <List className="space-y-2 pt-1">
                       {tier.features.map((feature) => (
-                        <ListItem key={feature} className="flex items-start gap-2 text-sm text-am-foreground">
-                          <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-am-success" />
+                        <ListItem
+                          key={feature}
+                          className="flex items-start gap-2 text-sm text-am-foreground"
+                        >
+                          <CheckCircle2
+                            aria-hidden="true"
+                            className="mt-0.5 size-4 shrink-0 text-am-success"
+                          />
                           <Span>{feature}</Span>
                         </ListItem>
                       ))}
@@ -237,7 +248,9 @@ export function AgencyLandingKit({
                     className="w-full"
                     onClick={() => setSelectedTier(tier.name)}
                   >
-                    {selectedTier === tier.name ? 'Selecionado na qualificação' : `Escolher ${tier.name}`}
+                    {selectedTier === tier.name
+                      ? 'Selecionado na qualificação'
+                      : `Escolher ${tier.name}`}
                   </Button>
                 </Card.Content>
               </Card>

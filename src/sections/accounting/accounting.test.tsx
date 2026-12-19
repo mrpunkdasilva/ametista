@@ -2,10 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
-import {
-  CompanyOpeningTracker,
-  FinancialSnapshot,
-} from './company-and-financials'
+import { CompanyOpeningTracker, FinancialSnapshot } from './company-and-financials'
 import { MonthlyDocumentDropzone } from './monthly-documents'
 import { TaxObligationsCalendar, type TaxObligationItem } from './tax-obligations'
 
@@ -50,13 +47,13 @@ describe('Accounting Section', () => {
       />,
     )
 
-    expect(
-      screen.getByRole('region', { name: 'Tax Obligations Calendar' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Tax Obligations Calendar' })).toBeInTheDocument()
     expect(screen.getByText('Simples Nacional — DAS')).toBeInTheDocument()
     expect(screen.getByText('INSS Patronal')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Download PDF for Simples Nacional — DAS' }))
+    await user.click(
+      screen.getByRole('button', { name: 'Download PDF for Simples Nacional — DAS' }),
+    )
     expect(onDownloadPdf).toHaveBeenCalledWith('das-1')
 
     await user.click(screen.getByRole('button', { name: 'Mark as paid' }))

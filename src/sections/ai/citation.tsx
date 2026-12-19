@@ -44,9 +44,7 @@ export function CitationBadge({
       >
         {index}
       </Span>
-      <Span className="truncate text-xs font-medium text-inherit">
-        {label}
-      </Span>
+      <Span className="truncate text-xs font-medium text-inherit">{label}</Span>
     </>
   )
 
@@ -95,14 +93,7 @@ export interface SourceCardProps {
 /**
  * Compact card displaying a referenced AI source with optional domain, excerpt, and link.
  */
-export function SourceCard({
-  title,
-  domain,
-  excerpt,
-  href,
-  index,
-  className,
-}: SourceCardProps) {
+export function SourceCard({ title, domain, excerpt, href, index, className }: SourceCardProps) {
   return (
     <Article
       background="surface"
@@ -130,9 +121,7 @@ export function SourceCard({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-am-foreground underline-offset-4 hover:text-am-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus"
             >
-              <Span className="truncate text-sm font-semibold text-inherit">
-                {title}
-              </Span>
+              <Span className="truncate text-sm font-semibold text-inherit">{title}</Span>
               <ExternalLink className="size-3.5 shrink-0 text-am-muted" aria-hidden="true" />
             </a>
           ) : (
@@ -146,9 +135,7 @@ export function SourceCard({
       {domain ? (
         <Inline space={1.5} wrap={false} className="text-xs text-am-muted">
           <Globe className="size-3.5 shrink-0" aria-hidden="true" />
-          <Span className="truncate text-xs text-am-muted">
-            {domain}
-          </Span>
+          <Span className="truncate text-xs text-am-muted">{domain}</Span>
         </Inline>
       ) : null}
 

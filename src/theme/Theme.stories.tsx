@@ -133,9 +133,17 @@ export const MultiBrandStorefronts: Story = {
 
 const fontExamples: Array<{ font: FontPreset; title: string; sample: string }> = [
   { font: 'inter', title: 'Inter (Default)', sample: 'Balanced UI & dashboard readability.' },
-  { font: 'plus-jakarta', title: 'Plus Jakarta Sans', sample: 'Friendly modern storefront & food delivery.' },
+  {
+    font: 'plus-jakarta',
+    title: 'Plus Jakarta Sans',
+    sample: 'Friendly modern storefront & food delivery.',
+  },
   { font: 'dm-sans', title: 'DM Sans', sample: 'Crisp clinical & healthcare typography.' },
-  { font: 'editorial', title: 'Editorial (Playfair + Inter)', sample: 'High-contrast serif display headings.' },
+  {
+    font: 'editorial',
+    title: 'Editorial (Playfair + Inter)',
+    sample: 'High-contrast serif display headings.',
+  },
   { font: 'system', title: 'System UI', sample: 'Zero-webfont native OS typography.' },
   { font: 'mono', title: 'JetBrains Mono', sample: 'Technical AI, developer & code interfaces.' },
 ]

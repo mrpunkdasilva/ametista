@@ -92,7 +92,9 @@ export function SidebarNavigation({
       <>
         {item.icon ? <Span className="inline-flex shrink-0">{item.icon}</Span> : null}
         {!collapsed ? <Span className="min-w-0 flex-1 truncate">{item.label}</Span> : null}
-        {!collapsed && item.badge ? <Span className="inline-flex shrink-0">{item.badge}</Span> : null}
+        {!collapsed && item.badge ? (
+          <Span className="inline-flex shrink-0">{item.badge}</Span>
+        ) : null}
       </>
     )
 

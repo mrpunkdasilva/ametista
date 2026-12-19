@@ -22,7 +22,9 @@ describe('Layouts avançados', () => {
       </SidebarLayout>,
     )
 
-    expect(screen.getByRole('main')).toContainElement(screen.getByRole('heading', { name: 'Painel' }))
+    expect(screen.getByRole('main')).toContainElement(
+      screen.getByRole('heading', { name: 'Painel' }),
+    )
     const toggle = screen.getByRole('button', { name: 'Recolher barra lateral' })
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
 
@@ -178,7 +180,9 @@ describe('Layouts avançados', () => {
     )
 
     expect(screen.getByLabelText('Navegação da documentação')).toHaveTextContent('Menu docs')
-    expect(screen.getByRole('main')).toContainElement(screen.getByRole('heading', { name: 'Documentação' }))
+    expect(screen.getByRole('main')).toContainElement(
+      screen.getByRole('heading', { name: 'Documentação' }),
+    )
     expect(screen.getByRole('link', { name: 'Introdução' })).toHaveAttribute('href', '#intro')
     expect(screen.getByRole('link', { name: 'Uso' })).toHaveAttribute('href', '#uso')
   })

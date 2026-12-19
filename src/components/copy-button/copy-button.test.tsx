@@ -19,7 +19,9 @@ describe('CopyButton', () => {
       configurable: true,
     })
 
-    render(<CopyButton value="ametista-token-123" label="Copiar token" copiedLabel="Token copiado" />)
+    render(
+      <CopyButton value="ametista-token-123" label="Copiar token" copiedLabel="Token copiado" />,
+    )
 
     const button = screen.getByRole('button', { name: 'Copiar token' })
     expect(screen.getByRole('status')).toHaveTextContent('')

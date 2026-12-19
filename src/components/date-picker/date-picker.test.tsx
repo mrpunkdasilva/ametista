@@ -9,13 +9,7 @@ describe('DatePicker', () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
 
-    render(
-      <DatePicker
-        label="Data de início"
-        defaultValue="2026-12-10"
-        onChange={onChange}
-      />,
-    )
+    render(<DatePicker label="Data de início" defaultValue="2026-12-10" onChange={onChange} />)
 
     const trigger = screen.getByRole('button', { name: 'Data de início' })
     expect(trigger).toHaveTextContent('10/12/2026')
@@ -69,11 +63,7 @@ describe('DatePicker', () => {
   it('não possui violações de acessibilidade (axe-core)', async () => {
     const user = userEvent.setup()
     const { container } = render(
-      <DatePicker
-        label="Data do evento"
-        hint="Escolha uma data útil"
-        defaultValue="2026-12-16"
-      />,
+      <DatePicker label="Data do evento" hint="Escolha uma data útil" defaultValue="2026-12-16" />,
     )
 
     await expectNoA11yViolations(container)
@@ -88,12 +78,7 @@ describe('DateRangePicker', () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
 
-    render(
-      <DateRangePicker
-        label="Período do relatório"
-        onChange={onChange}
-      />,
-    )
+    render(<DateRangePicker label="Período do relatório" onChange={onChange} />)
 
     const trigger = screen.getByRole('button', { name: 'Período do relatório' })
     await user.click(trigger)
@@ -113,11 +98,7 @@ describe('DateRangePicker', () => {
     const onChange = vi.fn()
 
     render(
-      <DateRangePicker
-        label="Período personalizado"
-        minDate="2026-12-01"
-        onChange={onChange}
-      />,
+      <DateRangePicker label="Período personalizado" minDate="2026-12-01" onChange={onChange} />,
     )
 
     const trigger = screen.getByRole('button', { name: 'Período personalizado' })

@@ -175,12 +175,7 @@ export function RestTimer({
             </Stack>
           </Box>
 
-          <Progress
-            value={elapsed}
-            max={duration}
-            label="Rest timer progress"
-            showValue={false}
-          />
+          <Progress value={elapsed} max={duration} label="Rest timer progress" showValue={false} />
 
           <Inline space={2} wrap>
             <Button
@@ -301,7 +296,12 @@ export function WorkoutPlanSheet({
         <Stack space={4}>
           <Card variant="outlined" className="p-4">
             <Stack space={3}>
-              <Stack direction={{ mobile: 'column', tablet: 'row' }} align="start" justify="between" space={3}>
+              <Stack
+                direction={{ mobile: 'column', tablet: 'row' }}
+                align="start"
+                justify="between"
+                space={3}
+              >
                 <Stack space={1}>
                   <Heading level={3} variant="title-3">
                     {split.title}
@@ -351,7 +351,8 @@ export function WorkoutPlanSheet({
                             <Inline align="center" space={2} wrap>
                               <Badge tone="neutral">{exercise.muscleGroup}</Badge>
                               <Text variant="caption" color="muted">
-                                {exercise.sets} sets × {exercise.reps} reps • {exercise.restSeconds}s rest
+                                {exercise.sets} sets × {exercise.reps} reps • {exercise.restSeconds}
+                                s rest
                               </Text>
                             </Inline>
                           </Stack>
@@ -426,7 +427,12 @@ export function WorkoutPlanSheet({
                         </Box>
                       ) : null}
 
-                      <Inline space={3} verticalSpace={2} wrap aria-label={`Sets for ${exercise.name}`}>
+                      <Inline
+                        space={3}
+                        verticalSpace={2}
+                        wrap
+                        aria-label={`Sets for ${exercise.name}`}
+                      >
                         {setStates.map((checked, idx) => (
                           <Box key={`${exercise.id}-set-${idx + 1}`}>
                             <Checkbox

@@ -15,17 +15,7 @@ import {
 import { OtpInput } from '../../components/otp-input/otp-input'
 import { Switch } from '../../components/switch/switch'
 import { cn } from '../../lib/cn'
-import {
-  Article,
-  Box,
-  Grid,
-  Heading,
-  Inline,
-  Region,
-  Span,
-  Stack,
-  Text,
-} from '../../primitives'
+import { Article, Box, Grid, Heading, Inline, Region, Span, Stack, Text } from '../../primitives'
 
 export type QuoteItemCategory = 'parts' | 'labor'
 
@@ -140,8 +130,7 @@ export function InteractiveServiceQuote({
   const [priorityFilter, setPriorityFilter] = useState<'all' | QuoteItemPriority>('all')
   const [otpCode, setOtpCode] = useState('')
   const [validationError, setValidationError] = useState<string | null>(null)
-  const [approvedSubmission, setApprovedSubmission] =
-    useState<QuoteApprovalSubmission | null>(null)
+  const [approvedSubmission, setApprovedSubmission] = useState<QuoteApprovalSubmission | null>(null)
 
   const handleToggle = (itemId: string) => {
     setItems((current) =>
@@ -157,9 +146,7 @@ export function InteractiveServiceQuote({
 
   const filteredItems = useMemo(
     () =>
-      priorityFilter === 'all'
-        ? items
-        : items.filter((item) => item.priority === priorityFilter),
+      priorityFilter === 'all' ? items : items.filter((item) => item.priority === priorityFilter),
     [items, priorityFilter],
   )
 
@@ -205,9 +192,7 @@ export function InteractiveServiceQuote({
     }
 
     if (requireOtp && otpCode.trim().length < otpLength) {
-      setValidationError(
-        `Digite o código OTP de ${otpLength} dígitos para assinar a aprovação.`,
-      )
+      setValidationError(`Digite o código OTP de ${otpLength} dígitos para assinar a aprovação.`)
       return
     }
 
@@ -349,9 +334,7 @@ export function InteractiveServiceQuote({
                 <Text variant="caption" color="muted">
                   Total Peças
                 </Text>
-                <Text className="text-lg font-bold">
-                  {formatCurrencyBrl(partsTotal)}
-                </Text>
+                <Text className="text-lg font-bold">{formatCurrencyBrl(partsTotal)}</Text>
               </Stack>
             </Box>
             <Box className="rounded-am-md border border-am-border bg-am-surface-muted/40 p-3.5">
@@ -359,9 +342,7 @@ export function InteractiveServiceQuote({
                 <Text variant="caption" color="muted">
                   Total Mão de obra
                 </Text>
-                <Text className="text-lg font-bold">
-                  {formatCurrencyBrl(laborTotal)}
-                </Text>
+                <Text className="text-lg font-bold">{formatCurrencyBrl(laborTotal)}</Text>
               </Stack>
             </Box>
             <Box className="rounded-am-md border border-am-primary/40 bg-am-secondary/40 p-3.5">

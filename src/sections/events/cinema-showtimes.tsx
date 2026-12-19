@@ -25,17 +25,7 @@ import {
   VideoIcon,
 } from '../../components/icon'
 import { cn } from '../../lib/cn'
-import {
-  Article,
-  Box,
-  Grid,
-  Heading,
-  Inline,
-  Region,
-  Span,
-  Stack,
-  Text,
-} from '../../primitives'
+import { Article, Box, Grid, Heading, Inline, Region, Span, Stack, Text } from '../../primitives'
 
 export type CinemaFormat = '2D' | '3D' | 'IMAX' | 'VIP'
 
@@ -189,11 +179,7 @@ function resolveSeatPrice(seat: CinemaSeat, basePrice: number, vipPrice: number)
 
 function getSeatAriaLabel(seat: CinemaSeat, isSelected: boolean): string {
   const categoryLabel = SEAT_CATEGORY_LABELS[seat.category]
-  const stateLabel = seat.occupied
-    ? 'Ocupado'
-    : isSelected
-      ? 'Selecionado'
-      : 'Disponível'
+  const stateLabel = seat.occupied ? 'Ocupado' : isSelected ? 'Selecionado' : 'Disponível'
   return `Fileira ${seat.row}, Assento ${seat.number}, ${categoryLabel}, ${stateLabel}`
 }
 
@@ -284,7 +270,8 @@ export function CinemaShowtimeSelector({
                       Sessão selecionada
                     </Text>
                     <Text variant="body-small" className="font-semibold text-am-foreground">
-                      {selectedShowtime.cinemaName} · {selectedShowtime.time} ({selectedShowtime.format})
+                      {selectedShowtime.cinemaName} · {selectedShowtime.time} (
+                      {selectedShowtime.format})
                     </Text>
                   </Stack>
                 </Box>
@@ -406,7 +393,10 @@ export function CinemaShowtimeSelector({
 
                               <Inline align="center" space={2} className="justify-between">
                                 <Stack space={0}>
-                                  <Text variant="body" className="text-lg font-bold text-am-foreground">
+                                  <Text
+                                    variant="body"
+                                    className="text-lg font-bold text-am-foreground"
+                                  >
                                     {session.time}
                                   </Text>
                                   <Text variant="caption" color="muted">
@@ -416,7 +406,10 @@ export function CinemaShowtimeSelector({
                                   </Text>
                                 </Stack>
                                 <Stack space={1} className="items-end">
-                                  <Text variant="body-small" className="font-semibold text-am-primary">
+                                  <Text
+                                    variant="body-small"
+                                    className="font-semibold text-am-primary"
+                                  >
                                     {formatCurrencyBrl(session.price)}
                                   </Text>
                                   <Button
@@ -466,9 +459,9 @@ export function SeatMapSelector({
   onSelectionChange,
   className,
 }: SeatMapSelectorProps) {
-  const [internalSelectedIds, setInternalSelectedIds] = useState<string[]>(
-    () => [...defaultSelectedSeatIds],
-  )
+  const [internalSelectedIds, setInternalSelectedIds] = useState<string[]>(() => [
+    ...defaultSelectedSeatIds,
+  ])
   const [limitNotice, setLimitNotice] = useState<string | null>(null)
   const gridRef = useRef<HTMLDivElement | null>(null)
 
@@ -496,11 +489,7 @@ export function SeatMapSelector({
   )
 
   const ticketsSubtotal = useMemo(
-    () =>
-      selectedSeats.reduce(
-        (sum, seat) => sum + resolveSeatPrice(seat, basePrice, vipPrice),
-        0,
-      ),
+    () => selectedSeats.reduce((sum, seat) => sum + resolveSeatPrice(seat, basePrice, vipPrice), 0),
     [selectedSeats, basePrice, vipPrice],
   )
 
@@ -803,11 +792,7 @@ export function ConcessionComboBuilder({
   )
 
   const concessionsSubtotal = useMemo(
-    () =>
-      selectedConcessions.reduce(
-        (sum, item) => sum + item.combo.price * item.quantity,
-        0,
-      ),
+    () => selectedConcessions.reduce((sum, item) => sum + item.combo.price * item.quantity, 0),
     [selectedConcessions],
   )
 
@@ -841,7 +826,10 @@ export function ConcessionComboBuilder({
   }
 
   return (
-    <Region aria-label="Bomboniere e resumo do pedido de cinema" className={cn('w-full', className)}>
+    <Region
+      aria-label="Bomboniere e resumo do pedido de cinema"
+      className={cn('w-full', className)}
+    >
       <Grid columns={{ mobile: 1, desktop: 3 }} space={6}>
         <Box className="desktop:col-span-2">
           <Stack space={4}>
@@ -1029,7 +1017,8 @@ export function ConcessionComboBuilder({
                   <Inline space={2} align="center">
                     <CheckCircleIcon className="h-4 w-4" aria-hidden="true" />
                     <Span>
-                      Total de {formatCurrencyBrl(confirmedOrder.totalAmount)} pronto para pagamento.
+                      Total de {formatCurrencyBrl(confirmedOrder.totalAmount)} pronto para
+                      pagamento.
                     </Span>
                   </Inline>
                 </Alert>

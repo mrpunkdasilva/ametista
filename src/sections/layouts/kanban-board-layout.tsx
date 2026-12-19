@@ -103,8 +103,7 @@ export function KanbanBoardLayout({ columns, onMoveCard, className }: KanbanBoar
       {columns.map((column) => {
         const headingId = `kanban-col-${column.id}`
         const otherColumns = columns.filter((target) => target.id !== column.id)
-        const isDropTarget =
-          dragOverColumnId === column.id && dragging?.fromColumnId !== column.id
+        const isDropTarget = dragOverColumnId === column.id && dragging?.fromColumnId !== column.id
 
         return (
           <Region
@@ -121,7 +120,13 @@ export function KanbanBoardLayout({ columns, onMoveCard, className }: KanbanBoar
             )}
           >
             <LandmarkHeader className="mb-3 flex items-center justify-between gap-2 px-1">
-              <Heading level={2} id={headingId} variant="body-small" color="foreground" className="font-semibold">
+              <Heading
+                level={2}
+                id={headingId}
+                variant="body-small"
+                color="foreground"
+                className="font-semibold"
+              >
                 {column.title}
               </Heading>
               <Badge tone="neutral">{column.cards.length}</Badge>
@@ -144,7 +149,8 @@ export function KanbanBoardLayout({ columns, onMoveCard, className }: KanbanBoar
                       onDragEnd={handleDragEnd}
                       className={cn(
                         'rounded-am-md border border-am-border bg-am-surface p-3.5 shadow-am-sm transition-[opacity,transform,box-shadow]',
-                        Boolean(onMoveCard) && 'cursor-grab active:cursor-grabbing hover:shadow-am-md',
+                        Boolean(onMoveCard) &&
+                          'cursor-grab active:cursor-grabbing hover:shadow-am-md',
                         isDragging && 'scale-[0.98] opacity-50',
                       )}
                     >
@@ -156,7 +162,12 @@ export function KanbanBoardLayout({ columns, onMoveCard, className }: KanbanBoar
                               className="mt-0.5 size-4 shrink-0 text-am-muted"
                             />
                           ) : null}
-                          <Heading level={3} variant="body-small" color="foreground" className="font-semibold">
+                          <Heading
+                            level={3}
+                            variant="body-small"
+                            color="foreground"
+                            className="font-semibold"
+                          >
                             {card.title}
                           </Heading>
                         </Box>
@@ -189,9 +200,7 @@ export function KanbanBoardLayout({ columns, onMoveCard, className }: KanbanBoar
                           <Inline space={2} wrap={false}>
                             {card.tag}
                             {card.meta ? (
-                              <Span className="text-xs leading-4 text-am-muted">
-                                {card.meta}
-                              </Span>
+                              <Span className="text-xs leading-4 text-am-muted">{card.meta}</Span>
                             ) : null}
                           </Inline>
                           {card.assignee ? <Box>{card.assignee}</Box> : null}

@@ -18,8 +18,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component:
-          'Semantic `<section>` landmark primitive for grouping thematic content.',
+        component: 'Semantic `<section>` landmark primitive for grouping thematic content.',
       },
     },
   },

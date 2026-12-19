@@ -21,8 +21,14 @@ describe('Footer', () => {
 
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Produto' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Componentes' })).toHaveAttribute('href', '#componentes')
-    expect(screen.getByRole('link', { name: 'Privacidade' })).toHaveAttribute('href', '#privacidade')
+    expect(screen.getByRole('link', { name: 'Componentes' })).toHaveAttribute(
+      'href',
+      '#componentes',
+    )
+    expect(screen.getByRole('link', { name: 'Privacidade' })).toHaveAttribute(
+      'href',
+      '#privacidade',
+    )
     expect(screen.getByText('© 2026 Opala')).toBeInTheDocument()
   })
 })

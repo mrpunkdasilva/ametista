@@ -223,10 +223,7 @@ export interface HospitalityDomainProps {
  * search, split map+list explorer, stay calculator, Brazilian checkout/web check-in,
  * guest booking portal, and host unit management board.
  */
-export function HospitalityDomain({
-  defaultTab = 'explore',
-  className,
-}: HospitalityDomainProps) {
+export function HospitalityDomain({ defaultTab = 'explore', className }: HospitalityDomainProps) {
   const [activeTab, setActiveTab] = useState<string>(defaultTab)
   const [selectedCategories, setSelectedCategories] = useState<StayCategoryId[]>(['oceanfront'])
   const [units, setUnits] = useState<HostUnit[]>([...INITIAL_UNITS])
@@ -243,9 +240,7 @@ export function HospitalityDomain({
   }
 
   const handleCompleteMovement = (movementId: string) => {
-    setMovements((prev) =>
-      prev.map((m) => (m.id === movementId ? { ...m, completed: true } : m)),
-    )
+    setMovements((prev) => prev.map((m) => (m.id === movementId ? { ...m, completed: true } : m)))
   }
 
   const tabs: TabItem[] = [
@@ -352,8 +347,8 @@ export function HospitalityDomain({
             Hospitality, Pousadas &amp; Beach Rentals
           </Heading>
           <Text variant="body-small" color="muted">
-            End-to-end reservation engine, Brazilian Pix split checkout, guest portal, and host
-            unit operations.
+            End-to-end reservation engine, Brazilian Pix split checkout, guest portal, and host unit
+            operations.
           </Text>
         </Stack>
 

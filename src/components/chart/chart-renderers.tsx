@@ -59,13 +59,7 @@ function renderHorizontalGrid(
           strokeDasharray="3 3"
           strokeWidth={1}
         />
-        <text
-          x={leftPad - 8}
-          y={y + 4}
-          textAnchor="end"
-          fontSize={11}
-          fill="var(--am-color-muted)"
-        >
+        <text x={leftPad - 8} y={y + 4} textAnchor="end" fontSize={11} fill="var(--am-color-muted)">
           {formatValue(Math.round(val))}
         </text>
       </g>
@@ -329,8 +323,7 @@ export function renderWaterfallChart(props: RendererProps) {
         const isActive = activeInspection?.index === i
         const isDimmed = activeInspection !== null && !isActive
         const color =
-          s.datum.color ??
-          (s.step >= 0 ? 'var(--am-color-success)' : 'var(--am-color-danger)')
+          s.datum.color ?? (s.step >= 0 ? 'var(--am-color-success)' : 'var(--am-color-danger)')
 
         return (
           <g key={`${s.datum.label}-${i}`}>
@@ -435,8 +428,7 @@ export function renderMultiSeriesChart(props: RendererProps) {
             const endY = yFor(running)
             const top = Math.min(startY, endY)
             const barH = Math.max(2, Math.abs(endY - startY))
-            const isActive =
-              activeInspection?.index === i && activeInspection?.seriesIndex === sIdx
+            const isActive = activeInspection?.index === i && activeInspection?.seriesIndex === sIdx
             const isDimmed = activeInspection !== null && !isActive
 
             return (
@@ -472,8 +464,7 @@ export function renderMultiSeriesChart(props: RendererProps) {
             const y = yFor(val)
             const top = Math.min(y, baselineY)
             const barH = Math.max(2, Math.abs(baselineY - y))
-            const isActive =
-              activeInspection?.index === i && activeInspection?.seriesIndex === sIdx
+            const isActive = activeInspection?.index === i && activeInspection?.seriesIndex === sIdx
             const isDimmed = activeInspection !== null && !isActive
 
             return (
@@ -615,8 +606,7 @@ export function renderHorizontalBarOrBullet(props: RendererProps) {
   const allVals = data.flatMap((d) => (d.target !== undefined ? [d.value, d.target] : [d.value]))
   const effectiveMax = max ?? Math.max(...allVals, 1)
   const { minVal, maxVal } = computeScale([0, effectiveMax], true)
-  const xFor = (val: number) =>
-    PAD_LEFT_WIDE + ((val - minVal) / (maxVal - minVal)) * plotWidth
+  const xFor = (val: number) => PAD_LEFT_WIDE + ((val - minVal) / (maxVal - minVal)) * plotWidth
 
   const rowH = plotHeight / Math.max(data.length, 1)
   const barH = Math.max(8, Math.min(28, rowH * 0.56))
@@ -820,8 +810,7 @@ export function renderPolarPieOrDonut(props: RendererProps) {
     }
   })
 
-  const activeSlice =
-    activeInspection !== null ? data[activeInspection.index] ?? null : null
+  const activeSlice = activeInspection !== null ? (data[activeInspection.index] ?? null) : null
   const centerLabel = activeSlice ? activeSlice.label : 'Total'
   const centerValue = activeSlice ? formatValue(activeSlice.value) : formatValue(total)
 
@@ -888,13 +877,7 @@ export function renderPolarPieOrDonut(props: RendererProps) {
           >
             {centerValue}
           </text>
-          <text
-            x={cx}
-            y={cy + 14}
-            textAnchor="middle"
-            fontSize={11}
-            fill="var(--am-color-muted)"
-          >
+          <text x={cx} y={cy + 14} textAnchor="middle" fontSize={11} fill="var(--am-color-muted)">
             {centerLabel}
           </text>
         </>
@@ -904,8 +887,17 @@ export function renderPolarPieOrDonut(props: RendererProps) {
 }
 
 export function renderRadarChart(props: RendererProps) {
-  const { data, series, max, safeHeight, showGrid, title, formatValue, activeInspection, onInspect } =
-    props
+  const {
+    data,
+    series,
+    max,
+    safeHeight,
+    showGrid,
+    title,
+    formatValue,
+    activeInspection,
+    onInspect,
+  } = props
   const cx = VIEWBOX_WIDTH / 2
   const cy = safeHeight / 2
   const radius = Math.max(40, Math.min(VIEWBOX_WIDTH, safeHeight) / 2 - 36)
@@ -1066,11 +1058,7 @@ export function renderRadialBarChart(props: RendererProps) {
               fill={color}
               opacity={isDimmed ? 0.55 : 1}
               className="cursor-pointer transition-opacity focus:outline-none focus-visible:stroke-am-focus focus-visible:stroke-2"
-              {...getInteractiveProps(
-                `${datum.label}: ${formatValue(datum.value)}`,
-                i,
-                onInspect,
-              )}
+              {...getInteractiveProps(`${datum.label}: ${formatValue(datum.value)}`, i, onInspect)}
             />
           </g>
         )
@@ -1109,7 +1097,14 @@ export function renderGaugeChart(props: RendererProps) {
         aria-hidden="true"
       />
       <path
-        d={describeDonutArc(cx, cy, outerRadius, innerRadius, startAngle, Math.max(startAngle + 0.01, endAngle))}
+        d={describeDonutArc(
+          cx,
+          cy,
+          outerRadius,
+          innerRadius,
+          startAngle,
+          Math.max(startAngle + 0.01, endAngle),
+        )}
         fill={color}
         className="cursor-pointer transition-opacity focus:outline-none focus-visible:stroke-am-focus focus-visible:stroke-2"
         {...getInteractiveProps(
@@ -1139,13 +1134,7 @@ export function renderGaugeChart(props: RendererProps) {
       >
         {formatValue(datum.value)}
       </text>
-      <text
-        x={cx}
-        y={cy + 20}
-        textAnchor="middle"
-        fontSize={12}
-        fill="var(--am-color-muted)"
-      >
+      <text x={cx} y={cy + 20} textAnchor="middle" fontSize={12} fill="var(--am-color-muted)">
         {datum.label}
       </text>
     </svg>
@@ -1194,11 +1183,7 @@ export function renderFunnelChart(props: RendererProps) {
               fill={getDatumColor(datum, i)}
               opacity={isDimmed ? 0.55 : 0.9}
               className="cursor-pointer transition-opacity focus:outline-none focus-visible:stroke-am-focus focus-visible:stroke-2"
-              {...getInteractiveProps(
-                `${datum.label}: ${formatValue(datum.value)}`,
-                i,
-                onInspect,
-              )}
+              {...getInteractiveProps(`${datum.label}: ${formatValue(datum.value)}`, i, onInspect)}
             />
             <text
               x={cx}
@@ -1281,8 +1266,11 @@ export function renderHeatmapChart(props: RendererProps) {
   const plotWidth = VIEWBOX_WIDTH - plotLeft - PAD_RIGHT
   const plotHeight = safeHeight - PAD_TOP - PAD_BOTTOM
 
-  const rows = hasSeries && series ? series : [{ id: 'row-0', label: '', values: data.map((d) => d.value) }]
-  const cols = hasSeries ? data.length : Math.min(data.length, Math.max(3, Math.ceil(Math.sqrt(data.length))))
+  const rows =
+    hasSeries && series ? series : [{ id: 'row-0', label: '', values: data.map((d) => d.value) }]
+  const cols = hasSeries
+    ? data.length
+    : Math.min(data.length, Math.max(3, Math.ceil(Math.sqrt(data.length))))
   const rowCount = hasSeries ? rows.length : Math.ceil(data.length / cols)
 
   const allValues = hasSeries ? rows.flatMap((r) => r.values) : data.map((d) => d.value)

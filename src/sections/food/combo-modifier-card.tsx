@@ -257,9 +257,7 @@ export function ComboModifierCard({
                       </Text>
                       <Inline space={1.5} align="center">
                         {group.maxSelections ? (
-                          <Span className="text-xs text-am-muted">
-                            Até {group.maxSelections}
-                          </Span>
+                          <Span className="text-xs text-am-muted">Até {group.maxSelections}</Span>
                         ) : null}
                         <Badge tone={group.required ? 'primary' : 'neutral'}>
                           {group.required ? 'Obrigatório' : 'Opcional'}

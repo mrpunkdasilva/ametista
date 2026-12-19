@@ -45,7 +45,13 @@ function FullAssistantDemo() {
   const handleSend = (text: string) => {
     setMessages((prev) => [
       ...prev,
-      { id: String(Date.now()), sender: 'user', authorName: 'You', timestamp: 'Now', content: text },
+      {
+        id: String(Date.now()),
+        sender: 'user',
+        authorName: 'You',
+        timestamp: 'Now',
+        content: text,
+      },
       {
         id: String(Date.now() + 1),
         sender: 'assistant',
@@ -63,7 +69,12 @@ function FullAssistantDemo() {
         onChange={setModel}
         options={[
           { id: 'ametista-fast', name: 'Fast Mode', description: 'Short and immediate answers.' },
-          { id: 'ametista-pro', name: 'Precise Mode', description: 'Structured reasoning.', badge: 'Recommended' },
+          {
+            id: 'ametista-pro',
+            name: 'Precise Mode',
+            description: 'Structured reasoning.',
+            badge: 'Recommended',
+          },
           { id: 'ametista-creative', name: 'Creative Mode', description: 'More text variation.' },
         ]}
       />
@@ -129,7 +140,8 @@ function SplitViewCanvasDemo() {
     {
       id: '2',
       sender: 'assistant',
-      content: 'I updated the artifact on the right by replacing the element with `<button type="button">`.',
+      content:
+        'I updated the artifact on the right by replacing the element with `<button type="button">`.',
     },
   ])
 

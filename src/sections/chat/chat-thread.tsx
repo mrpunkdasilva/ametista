@@ -64,11 +64,7 @@ export function MessageBubble({
   return (
     <Article
       aria-label={`Mensagem de ${resolvedAuthor}`}
-      className={cn(
-        'flex w-full gap-3',
-        isUser ? 'flex-row-reverse' : 'flex-row',
-        className,
-      )}
+      className={cn('flex w-full gap-3', isUser ? 'flex-row-reverse' : 'flex-row', className)}
     >
       <Avatar
         alt={resolvedAuthor}
@@ -80,20 +76,14 @@ export function MessageBubble({
         )}
       />
 
-      <Stack
-        space={1.5}
-        align={isUser ? 'end' : 'start'}
-        className="max-w-[85%] sm:max-w-[75%]"
-      >
+      <Stack space={1.5} align={isUser ? 'end' : 'start'} className="max-w-[85%] sm:max-w-[75%]">
         <Box
           className={cn(
             'flex items-center gap-2 text-xs text-am-muted',
             isUser ? 'flex-row-reverse' : 'flex-row',
           )}
         >
-          <Span className="text-xs font-semibold text-am-foreground">
-            {resolvedAuthor}
-          </Span>
+          <Span className="text-xs font-semibold text-am-foreground">{resolvedAuthor}</Span>
           {timestamp ? <Time>{timestamp}</Time> : null}
         </Box>
 
@@ -119,9 +109,7 @@ export function MessageBubble({
                 <Span className="size-1.5 animate-pulse rounded-am-full bg-current [animation-delay:150ms]" />
                 <Span className="size-1.5 animate-pulse rounded-am-full bg-current [animation-delay:300ms]" />
               </Span>
-              <Span className="text-xs text-am-muted">
-                Gerando resposta...
-              </Span>
+              <Span className="text-xs text-am-muted">Gerando resposta...</Span>
             </Box>
           ) : null}
         </Box>

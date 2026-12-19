@@ -25,7 +25,10 @@ function InteractiveHeader({
   withSearch = false,
   withAnnouncement = false,
   ...headerProps
-}: Omit<HeaderProps, 'brand' | 'navigation' | 'actions' | 'mobileMenu' | 'search' | 'announcement'> & {
+}: Omit<
+  HeaderProps,
+  'brand' | 'navigation' | 'actions' | 'mobileMenu' | 'search' | 'announcement'
+> & {
   navVariant?: 'underline' | 'pill' | 'minimal'
   withSearch?: boolean
   withAnnouncement?: boolean
@@ -46,9 +49,7 @@ function InteractiveHeader({
       navigation={<TopNavigation items={items} variant={navVariant} />}
       announcement={
         withAnnouncement ? (
-          <AnnouncementBar dismissible>
-            New Design System version available.
-          </AnnouncementBar>
+          <AnnouncementBar dismissible>New Design System version available.</AnnouncementBar>
         ) : undefined
       }
       search={
@@ -72,9 +73,26 @@ function InteractiveHeader({
           <AvatarMenu
             user={{ name: 'Ana Clara', email: 'ana@opala.dev', initials: 'AC' }}
             items={[
-              { id: 'profile', label: 'Profile', icon: <User aria-hidden="true" className="size-4" />, onSelect: fn() },
-              { id: 'settings', label: 'Settings', icon: <Settings aria-hidden="true" className="size-4" />, onSelect: fn() },
-              { id: 'logout', label: 'Sign out', icon: <LogOut aria-hidden="true" className="size-4" />, danger: true, separatorBefore: true, onSelect: fn() },
+              {
+                id: 'profile',
+                label: 'Profile',
+                icon: <User aria-hidden="true" className="size-4" />,
+                onSelect: fn(),
+              },
+              {
+                id: 'settings',
+                label: 'Settings',
+                icon: <Settings aria-hidden="true" className="size-4" />,
+                onSelect: fn(),
+              },
+              {
+                id: 'logout',
+                label: 'Sign out',
+                icon: <LogOut aria-hidden="true" className="size-4" />,
+                danger: true,
+                separatorBefore: true,
+                onSelect: fn(),
+              },
             ]}
           />
         </>
@@ -135,8 +153,19 @@ function InteractiveDashboardHeader() {
           <AvatarMenu
             user={{ name: 'Ana Clara', email: 'ana@opala.dev', initials: 'AC' }}
             items={[
-              { id: 'profile', label: 'Profile', icon: <User aria-hidden="true" className="size-4" />, onSelect: fn() },
-              { id: 'logout', label: 'Sign out', icon: <LogOut aria-hidden="true" className="size-4" />, danger: true, onSelect: fn() },
+              {
+                id: 'profile',
+                label: 'Profile',
+                icon: <User aria-hidden="true" className="size-4" />,
+                onSelect: fn(),
+              },
+              {
+                id: 'logout',
+                label: 'Sign out',
+                icon: <LogOut aria-hidden="true" className="size-4" />,
+                danger: true,
+                onSelect: fn(),
+              },
             ]}
           />
         }
@@ -170,7 +199,10 @@ function InteractiveDashboardHeader() {
           </aside>
         ) : null}
         <div className="flex-1 rounded-am-lg border border-am-border bg-am-surface-muted p-6 text-sm text-am-muted">
-          Active section: <strong className="text-am-foreground">{sidebarItems.find((i) => i.id === activeNav)?.label}</strong>
+          Active section:{' '}
+          <strong className="text-am-foreground">
+            {sidebarItems.find((i) => i.id === activeNav)?.label}
+          </strong>
         </div>
       </div>
     </div>

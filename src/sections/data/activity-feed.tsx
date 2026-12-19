@@ -60,9 +60,7 @@ export function ActivityFeed({
                     </>
                   ) : null}
                 </Text>
-                <Time className="shrink-0 text-xs leading-4 text-am-muted">
-                  {item.time}
-                </Time>
+                <Time className="shrink-0 text-xs leading-4 text-am-muted">{item.time}</Time>
               </Box>
             </ListItem>
           ))}

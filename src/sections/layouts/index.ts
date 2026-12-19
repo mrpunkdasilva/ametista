@@ -1,9 +1,5 @@
 export { AuthLayout, type AuthLayoutProps } from './auth-layout'
-export {
-  BentoGrid,
-  type BentoGridItemProps,
-  type BentoGridProps,
-} from './bento-grid'
+export { BentoGrid, type BentoGridItemProps, type BentoGridProps } from './bento-grid'
 export {
   DocsLayout,
   type DocsLayoutProps,
@@ -31,14 +27,6 @@ export {
   type SettingsLayoutProps,
   type SettingsSectionItem,
 } from './settings-layout'
-export {
-  SidebarLayout,
-  type SidebarLayoutProps,
-  type SidebarNavItem,
-} from './sidebar-layout'
+export { SidebarLayout, type SidebarLayoutProps, type SidebarNavItem } from './sidebar-layout'
 export { SplitLayout, type SplitLayoutProps } from './split-layout'
-export {
-  WizardLayout,
-  type WizardLayoutProps,
-  type WizardStep,
-} from './wizard-layout'
+export { WizardLayout, type WizardLayoutProps, type WizardStep } from './wizard-layout'

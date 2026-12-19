@@ -39,7 +39,10 @@ export function CreditLimitCard({
       background="surface"
       radius="lg"
       border
-      className={cn('flex flex-col justify-between gap-5 text-am-foreground shadow-am-sm', className)}
+      className={cn(
+        'flex flex-col justify-between gap-5 text-am-foreground shadow-am-sm',
+        className,
+      )}
     >
       <Stack direction="row" align="start" justify="between" space={4}>
         <Box>
@@ -52,12 +55,8 @@ export function CreditLimitCard({
         </Box>
         {currentInvoice ? (
           <Box className="text-right">
-            <Text variant="caption">
-              Fatura atual
-            </Text>
-            <Text className="text-base font-semibold text-am-foreground">
-              {currentInvoice}
-            </Text>
+            <Text variant="caption">Fatura atual</Text>
+            <Text className="text-base font-semibold text-am-foreground">{currentInvoice}</Text>
           </Box>
         ) : null}
       </Stack>
@@ -69,10 +68,15 @@ export function CreditLimitCard({
         showValue
       />
 
-      <Stack direction="row" align="center" justify="between" wrap space={2} className="text-xs text-am-muted">
-        <Span className="text-xs leading-4 text-am-muted">
-          Utilizado: {formatCurrency(used)}
-        </Span>
+      <Stack
+        direction="row"
+        align="center"
+        justify="between"
+        wrap
+        space={2}
+        className="text-xs text-am-muted"
+      >
+        <Span className="text-xs leading-4 text-am-muted">Utilizado: {formatCurrency(used)}</Span>
         <Span className="text-xs leading-4 text-am-muted">
           Limite total: {formatCurrency(limit)}
         </Span>

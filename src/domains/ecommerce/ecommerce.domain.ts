@@ -1,10 +1,5 @@
 export type EcommerceOrderStatus =
-  | 'approved'
-  | 'invoiced'
-  | 'in_transit'
-  | 'out_for_delivery'
-  | 'delivered'
-  | 'returned'
+  'approved' | 'invoiced' | 'in_transit' | 'out_for_delivery' | 'delivered' | 'returned'
 
 export const ecommerceOrderStatusMeta: Record<
   EcommerceOrderStatus,

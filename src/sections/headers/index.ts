@@ -1,7 +1,4 @@
-export {
-  DashboardHeader,
-  type DashboardHeaderProps,
-} from './dashboard-header'
+export { DashboardHeader, type DashboardHeaderProps } from './dashboard-header'
 export {
   AnnouncementBar,
   Header,

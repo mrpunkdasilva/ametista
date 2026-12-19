@@ -71,10 +71,7 @@ export function CTABanner({
             ) : null}
           </Stack>
 
-          <Inline
-            space={3}
-            className={align === 'center' ? 'justify-center' : 'shrink-0'}
-          >
+          <Inline space={3} className={align === 'center' ? 'justify-center' : 'shrink-0'}>
             {primaryAction}
             {secondaryAction}
           </Inline>

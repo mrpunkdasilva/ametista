@@ -31,8 +31,7 @@ const containerClasses = {
 } as const
 
 export interface SectionProps
-  extends Omit<HTMLAttributes<HTMLElement>, 'title'>,
-    VariantProps<typeof sectionVariants> {
+  extends Omit<HTMLAttributes<HTMLElement>, 'title'>, VariantProps<typeof sectionVariants> {
   eyebrow?: ReactNode
   title?: ReactNode
   description?: ReactNode
@@ -74,7 +73,11 @@ export function Section({
               </Span>
             ) : null}
             {title ? (
-              <Heading level={2} variant="title-2" className="text-inherit text-2xl font-bold tracking-tight sm:text-3xl">
+              <Heading
+                level={2}
+                variant="title-2"
+                className="text-inherit text-2xl font-bold tracking-tight sm:text-3xl"
+              >
                 {title}
               </Heading>
             ) : null}

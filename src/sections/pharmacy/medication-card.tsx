@@ -82,11 +82,7 @@ export function MedicationCard({
             <Heading level={3} className="text-base leading-snug font-semibold text-am-foreground">
               {name}
             </Heading>
-            {activeIngredient ? (
-              <Text variant="caption">
-                {activeIngredient}
-              </Text>
-            ) : null}
+            {activeIngredient ? <Text variant="caption">{activeIngredient}</Text> : null}
             {dosage ? (
               <Text variant="caption" className="font-medium">
                 {dosage}
@@ -102,9 +98,7 @@ export function MedicationCard({
                 {originalPrice}
               </Span>
             ) : null}
-            <Span className="whitespace-nowrap text-lg font-bold text-am-foreground">
-              {price}
-            </Span>
+            <Span className="whitespace-nowrap text-lg font-bold text-am-foreground">{price}</Span>
           </Stack>
 
           <Button

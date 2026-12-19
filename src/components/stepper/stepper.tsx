@@ -49,9 +49,7 @@ export function Stepper({
                 'flex size-8 shrink-0 items-center justify-center rounded-am-full border text-xs font-semibold transition-colors',
                 isCompleted && 'border-am-primary bg-am-primary text-am-primary-fg',
                 isCurrent && 'border-2 border-am-primary bg-am-surface text-am-primary',
-                !isCompleted &&
-                  !isCurrent &&
-                  'border-am-border bg-am-surface-muted text-am-muted',
+                !isCompleted && !isCurrent && 'border-am-border bg-am-surface-muted text-am-muted',
               )}
             >
               {isCompleted ? (
@@ -75,9 +73,7 @@ export function Stepper({
                 {step.title}
               </Span>
               {step.description ? (
-                <Span className="mt-0.5 text-xs text-am-muted">
-                  {step.description}
-                </Span>
+                <Span className="mt-0.5 text-xs text-am-muted">{step.description}</Span>
               ) : null}
             </Span>
           )

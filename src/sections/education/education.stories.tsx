@@ -1,18 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Section } from '../layouts/section'
-import {
-  AssignmentSubmission,
-  CertificateViewer,
-  QuizEngine,
-} from './assessments-and-certificates'
+import { AssignmentSubmission, CertificateViewer, QuizEngine } from './assessments-and-certificates'
 import { CourseCatalog, SyllabusLanding } from './course-catalog'
 import { CoursePlayerLayout, LessonQnA } from './course-player'
-import {
-  InstructorStudio,
-  LiveCohorts,
-  StudentProgressDashboard,
-} from './dashboards-and-cohorts'
+import { InstructorStudio, LiveCohorts, StudentProgressDashboard } from './dashboards-and-cohorts'
 
 const meta: Meta = {
   title: 'Solutions/Education/LMS & Courses',
@@ -134,8 +126,18 @@ export const SyllabusDetail: Story = {
             description: 'Structuring surfaces, typography, and spacing without raw HTML.',
             durationLabel: '1h 45m',
             lessons: [
-              { id: 'l1', title: 'Why semantic landmarks matter', durationLabel: '12:30', isFreePreview: true },
-              { id: 'l2', title: 'Designing token-driven surfaces', durationLabel: '18:10', isFreePreview: true },
+              {
+                id: 'l1',
+                title: 'Why semantic landmarks matter',
+                durationLabel: '12:30',
+                isFreePreview: true,
+              },
+              {
+                id: 'l2',
+                title: 'Designing token-driven surfaces',
+                durationLabel: '18:10',
+                isFreePreview: true,
+              },
               { id: 'l3', title: 'Keyboard focus management', durationLabel: '22:00' },
             ],
           },
@@ -168,7 +170,12 @@ function ClassroomPlayerDemo() {
       title: 'Foundations',
       lessons: [
         { id: 'l1', title: 'Semantic Landmarks', durationLabel: '12:30', completed: true },
-        { id: 'l2', title: 'Focus & Keyboard Navigation', durationLabel: '18:10', completed: false },
+        {
+          id: 'l2',
+          title: 'Focus & Keyboard Navigation',
+          durationLabel: '18:10',
+          completed: false,
+        },
       ],
     },
   ])
@@ -186,8 +193,18 @@ function ClassroomPlayerDemo() {
           { id: 'c2', title: 'Region vs Article', timestampSeconds: 185, timestampLabel: '03:05' },
         ]}
         transcript={[
-          { id: 't1', timestampSeconds: 0, timestampLabel: '00:00', text: 'Welcome to semantic landmarks in React.' },
-          { id: 't2', timestampSeconds: 185, timestampLabel: '03:05', text: 'Use Region with aria-label for major sections.' },
+          {
+            id: 't1',
+            timestampSeconds: 0,
+            timestampLabel: '00:00',
+            text: 'Welcome to semantic landmarks in React.',
+          },
+          {
+            id: 't2',
+            timestampSeconds: 185,
+            timestampLabel: '03:05',
+            text: 'Use Region with aria-label for major sections.',
+          },
         ]}
         modules={modules}
         materials={[
@@ -195,7 +212,12 @@ function ClassroomPlayerDemo() {
           { id: 'mat-2', title: 'Starter Repository', type: 'repo', sizeOrHost: 'GitHub' },
         ]}
         notes={[
-          { id: 'n1', timestampSeconds: 185, timestampLabel: '03:05', content: 'Remember to label every Region landmark.' },
+          {
+            id: 'n1',
+            timestampSeconds: 185,
+            timestampLabel: '03:05',
+            content: 'Remember to label every Region landmark.',
+          },
         ]}
         onSelectLesson={setActiveLessonId}
         onToggleLessonComplete={(lessonId, completed) =>
@@ -281,8 +303,20 @@ export const AssessmentsAndCertificates: Story = {
         dueDateLabel="Dec 24, 2026"
         status="under_review"
         rubric={[
-          { id: 'r1', criterion: 'Semantic HTML & Primitives', maxPoints: 40, awardedPoints: 38, feedback: 'Great landmark usage.' },
-          { id: 'r2', criterion: 'WCAG 2.2 AA & axe-core', maxPoints: 60, awardedPoints: 56, feedback: 'Zero violations.' },
+          {
+            id: 'r1',
+            criterion: 'Semantic HTML & Primitives',
+            maxPoints: 40,
+            awardedPoints: 38,
+            feedback: 'Great landmark usage.',
+          },
+          {
+            id: 'r2',
+            criterion: 'WCAG 2.2 AA & axe-core',
+            maxPoints: 60,
+            awardedPoints: 56,
+            feedback: 'Zero violations.',
+          },
         ]}
         tutorComment="Excellent structure and keyboard support."
       />
@@ -369,8 +403,20 @@ function DashboardsAndCohortsDemo() {
           { id: 'b2', title: 'First 100% Quiz', earnedAt: 'Dec 12' },
         ]}
         gradebook={[
-          { id: 'g1', subject: 'Accessible React Design Systems', scoreLabel: '94%', status: 'approved', progressPercent: 100 },
-          { id: 'g2', subject: 'TypeScript Strict Architecture', scoreLabel: '88%', status: 'in_progress', progressPercent: 55 },
+          {
+            id: 'g1',
+            subject: 'Accessible React Design Systems',
+            scoreLabel: '94%',
+            status: 'approved',
+            progressPercent: 100,
+          },
+          {
+            id: 'g2',
+            subject: 'TypeScript Strict Architecture',
+            scoreLabel: '88%',
+            status: 'in_progress',
+            progressPercent: 55,
+          },
         ]}
       />
 
@@ -383,12 +429,38 @@ function DashboardsAndCohortsDemo() {
           { id: 'r3', label: 'Completion Rate', value: '78%', trend: 'up' },
         ]}
         curriculum={[
-          { id: 'd1', title: 'Module 1: Semantic Primitives', releaseRule: 'Immediate', attachmentsCount: 3, published: true },
-          { id: 'd2', title: 'Module 2: Automated A11y', releaseRule: 'Day 7 after enrollment', attachmentsCount: 2, published: false },
+          {
+            id: 'd1',
+            title: 'Module 1: Semantic Primitives',
+            releaseRule: 'Immediate',
+            attachmentsCount: 3,
+            published: true,
+          },
+          {
+            id: 'd2',
+            title: 'Module 2: Automated A11y',
+            releaseRule: 'Day 7 after enrollment',
+            attachmentsCount: 2,
+            published: false,
+          },
         ]}
         students={[
-          { id: 'st1', name: 'Alex Rivera', email: 'alex@example.com', progressPercent: 85, lastActiveLabel: '2h ago', status: 'active' },
-          { id: 'st2', name: 'Jordan Lee', email: 'jordan@example.com', progressPercent: 18, lastActiveLabel: '9d ago', status: 'at_risk' },
+          {
+            id: 'st1',
+            name: 'Alex Rivera',
+            email: 'alex@example.com',
+            progressPercent: 85,
+            lastActiveLabel: '2h ago',
+            status: 'active',
+          },
+          {
+            id: 'st2',
+            name: 'Jordan Lee',
+            email: 'jordan@example.com',
+            progressPercent: 18,
+            lastActiveLabel: '9d ago',
+            status: 'at_risk',
+          },
         ]}
         retentionData={[
           { label: 'L1', value: 100 },

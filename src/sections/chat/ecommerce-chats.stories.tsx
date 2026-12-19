@@ -59,7 +59,10 @@ function OrderTrackingChatDemo() {
       <ChatInput
         placeholder="Check another order..."
         onSend={(text) =>
-          setMessages((prev) => [...prev, { id: String(Date.now()), sender: 'user', content: text }])
+          setMessages((prev) => [
+            ...prev,
+            { id: String(Date.now()), sender: 'user', content: text },
+          ])
         }
       />
     </div>
@@ -162,7 +165,9 @@ export const PixPaymentSupport: Story = {
               <div className="space-y-2">
                 <p>Sure! Here is your new Pix code valid for 30 minutes:</p>
                 <div className="flex items-center justify-between gap-2 rounded-am-md border border-am-border bg-am-surface p-2.5 text-xs">
-                  <span className="truncate font-mono">00020126580014br.gov.bcb.pix0136ametista</span>
+                  <span className="truncate font-mono">
+                    00020126580014br.gov.bcb.pix0136ametista
+                  </span>
                   <CopyButton value="00020126580014br.gov.bcb.pix0136ametista" size="sm" />
                 </div>
               </div>
@@ -188,9 +193,24 @@ export const CommercialMessagingStyle: Story = {
       <ChatThread
         label="Quick sales"
         messages={[
-          { id: '1', sender: 'assistant', timestamp: '11:02', content: 'Hi! We offer free shipping today over $49.' },
-          { id: '2', sender: 'user', timestamp: '11:03', content: 'Do you offer same-day delivery?' },
-          { id: '3', sender: 'assistant', timestamp: '11:03', content: 'Yes, for orders confirmed before 3:00 PM!' },
+          {
+            id: '1',
+            sender: 'assistant',
+            timestamp: '11:02',
+            content: 'Hi! We offer free shipping today over $49.',
+          },
+          {
+            id: '2',
+            sender: 'user',
+            timestamp: '11:03',
+            content: 'Do you offer same-day delivery?',
+          },
+          {
+            id: '3',
+            sender: 'assistant',
+            timestamp: '11:03',
+            content: 'Yes, for orders confirmed before 3:00 PM!',
+          },
         ]}
       />
       <ChatInput placeholder="Message..." onSend={() => {}} />
@@ -205,9 +225,21 @@ export const CheckoutAssistant: Story = {
         <ChatThread
           label="Checkout questions"
           messages={[
-            { id: '1', sender: 'assistant', content: 'Can I help apply a coupon or calculate shipping?' },
-            { id: '2', sender: 'user', content: 'Is there an active coupon for first-time buyers?' },
-            { id: '3', sender: 'assistant', content: 'Use code WELCOME10 in the summary on the right for $10 off.' },
+            {
+              id: '1',
+              sender: 'assistant',
+              content: 'Can I help apply a coupon or calculate shipping?',
+            },
+            {
+              id: '2',
+              sender: 'user',
+              content: 'Is there an active coupon for first-time buyers?',
+            },
+            {
+              id: '3',
+              sender: 'assistant',
+              content: 'Use code WELCOME10 in the summary on the right for $10 off.',
+            },
           ]}
         />
         <ChatInput placeholder="Ask about delivery..." onSend={() => {}} />
@@ -251,7 +283,11 @@ export const PharmacistSupport: Story = {
           },
         ]}
       />
-      <ChatInput allowAttachments placeholder="Send prescription or question..." onSend={() => {}} />
+      <ChatInput
+        allowAttachments
+        placeholder="Send prescription or question..."
+        onSend={() => {}}
+      />
     </div>
   ),
 }
@@ -292,7 +328,11 @@ export const ProductComparator: Story = {
       <ChatThread
         label="Smart comparator"
         messages={[
-          { id: '1', sender: 'user', content: 'What is the difference between Generic and Brand-name Dipyrone?' },
+          {
+            id: '1',
+            sender: 'user',
+            content: 'What is the difference between Generic and Brand-name Dipyrone?',
+          },
           {
             id: '2',
             sender: 'assistant',
@@ -323,7 +363,9 @@ export const FloatingStoreWidget: Story = {
     <div className="mx-auto flex max-w-4xl items-end justify-between gap-6 p-6 sm:p-8">
       <div className="space-y-2">
         <h2 className="text-lg font-bold">Ametista Online Store</h2>
-        <p className="text-sm text-am-muted">Example of the floating widget in the corner of the store.</p>
+        <p className="text-sm text-am-muted">
+          Example of the floating widget in the corner of the store.
+        </p>
         <Button variant="secondary" size="sm">
           Continue shopping
         </Button>
@@ -333,7 +375,11 @@ export const FloatingStoreWidget: Story = {
         title="Store Help"
         subtitle="Automated support"
         messages={[
-          { id: '1', sender: 'assistant', content: 'Hello! Need help with shipping, coupons, or tracking?' },
+          {
+            id: '1',
+            sender: 'assistant',
+            content: 'Hello! Need help with shipping, coupons, or tracking?',
+          },
         ]}
         onSendMessage={() => {}}
       />

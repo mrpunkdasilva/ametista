@@ -245,9 +245,7 @@ describe('Fitness Section & Domain', () => {
     const user = userEvent.setup()
     const onSetToggle = vi.fn()
 
-    const { container } = render(
-      <WorkoutPlanSheet splits={splits} onSetToggle={onSetToggle} />,
-    )
+    const { container } = render(<WorkoutPlanSheet splits={splits} onSetToggle={onSetToggle} />)
 
     expect(screen.getByText('Upper Body Push')).toBeInTheDocument()
     expect(screen.getByText('Barbell Bench Press')).toBeInTheDocument()

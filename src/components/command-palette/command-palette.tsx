@@ -105,10 +105,7 @@ export function CommandPalette({
       .filter((group) => group.items.length > 0)
   }, [groups, query])
 
-  const flatItems = useMemo(
-    () => filteredGroups.flatMap((group) => group.items),
-    [filteredGroups],
-  )
+  const flatItems = useMemo(() => filteredGroups.flatMap((group) => group.items), [filteredGroups])
 
   const clampedIndex =
     flatItems.length === 0 ? -1 : Math.min(Math.max(activeIndex, 0), flatItems.length - 1)

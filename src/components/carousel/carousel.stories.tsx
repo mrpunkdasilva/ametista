@@ -192,7 +192,12 @@ export const CrossFadeWithBars: Story = {
 export const EditorialWithProgress: Story = {
   render: () => (
     <div className="mx-auto max-w-4xl py-6">
-      <ParallaxCarousel variant="minimal" indicators="progress" defaultIndex={1} items={demoCards} />
+      <ParallaxCarousel
+        variant="minimal"
+        indicators="progress"
+        defaultIndex={1}
+        items={demoCards}
+      />
     </div>
   ),
 }

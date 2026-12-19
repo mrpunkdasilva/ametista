@@ -39,7 +39,7 @@ export function ComparisonTable({
   return (
     <Region className={cn('w-full py-12', className)}>
       <Stack space={6} className="mx-auto max-w-6xl px-4 sm:px-6">
-        {(title || description) ? (
+        {title || description ? (
           <Stack space={2}>
             {title ? (
               <Heading
@@ -57,12 +57,7 @@ export function ComparisonTable({
           </Stack>
         ) : null}
 
-        <Box
-          background="surface"
-          radius="lg"
-          border
-          className="overflow-x-auto shadow-am-sm"
-        >
+        <Box background="surface" radius="lg" border className="overflow-x-auto shadow-am-sm">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-am-border bg-am-surface-muted">

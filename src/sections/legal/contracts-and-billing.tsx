@@ -133,11 +133,7 @@ export function ContractLifecyclePanel({
                     SHA-256: {documentHash}
                   </Text>
                 </Inline>
-                <CopyButton
-                  value={documentHash}
-                  label="Copiar hash"
-                  copiedLabel="Hash copiado"
-                />
+                <CopyButton value={documentHash} label="Copiar hash" copiedLabel="Hash copiado" />
               </Box>
 
               <Grid columns={2} space={4}>
@@ -222,10 +218,7 @@ export function ContractLifecyclePanel({
                 <Heading level={3} className="text-sm font-semibold">
                   Trilha de Auditoria
                 </Heading>
-                <ActivityFeed
-                  items={feedItems}
-                  label="Trilha de auditoria do contrato"
-                />
+                <ActivityFeed items={feedItems} label="Trilha de auditoria do contrato" />
               </Stack>
             </Stack>
           </CardContent>
@@ -253,16 +246,9 @@ export interface ClauseDiffViewerProps {
  * Contract clause version comparator and redline reviewer reusing `DiffViewer`
  * from `src/sections/ai/`.
  */
-export function ClauseDiffViewer({
-  clauses,
-  onDecision,
-  className,
-}: ClauseDiffViewerProps) {
+export function ClauseDiffViewer({ clauses, onDecision, className }: ClauseDiffViewerProps) {
   const [statuses, setStatuses] = useState<Record<string, 'pending' | 'accepted' | 'rejected'>>(
-    () =>
-      Object.fromEntries(
-        clauses.map((clause) => [clause.id, clause.status ?? 'pending']),
-      ),
+    () => Object.fromEntries(clauses.map((clause) => [clause.id, clause.status ?? 'pending'])),
   )
 
   const handleDecision = (clauseId: string, decision: 'accepted' | 'rejected') => {
@@ -364,11 +350,7 @@ export function FeeAndTimeBillingPanel({
       cell: (row) => (
         <Badge
           tone={
-            row.status === 'Pago'
-              ? 'success'
-              : row.status === 'Atrasado'
-                ? 'danger'
-                : 'warning'
+            row.status === 'Pago' ? 'success' : row.status === 'Atrasado' ? 'danger' : 'warning'
           }
         >
           {row.status}
@@ -398,16 +380,31 @@ export function FeeAndTimeBillingPanel({
   }
 
   return (
-    <Region aria-label="Honorários, timesheet e prestação de contas" className={cn('w-full', className)}>
+    <Region
+      aria-label="Honorários, timesheet e prestação de contas"
+      className={cn('w-full', className)}
+    >
       <Stack space={5}>
         <MetricStrip
           label="Indicadores financeiros do escritório"
           columns={4}
           items={[
-            { id: 'billed', label: 'Honorários recebidos', value: formatLegalCurrency(totalBilled) },
+            {
+              id: 'billed',
+              label: 'Honorários recebidos',
+              value: formatLegalCurrency(totalBilled),
+            },
             { id: 'hours', label: 'Horas apontadas', value: `${totalHours.toFixed(1)}h` },
-            { id: 'escrow', label: 'Alvarás / Depósitos', value: formatLegalCurrency(escrowBalance) },
-            { id: 'costs', label: 'Custas processuais', value: formatLegalCurrency(courtCostsTotal) },
+            {
+              id: 'escrow',
+              label: 'Alvarás / Depósitos',
+              value: formatLegalCurrency(escrowBalance),
+            },
+            {
+              id: 'costs',
+              label: 'Custas processuais',
+              value: formatLegalCurrency(courtCostsTotal),
+            },
           ]}
         />
 
@@ -468,9 +465,7 @@ export function FeeAndTimeBillingPanel({
                         className="flex items-center justify-between text-xs text-am-muted"
                       >
                         <Span className="truncate">{entry.activity}</Span>
-                        <Badge tone="neutral">
-                          {entry.hours}h
-                        </Badge>
+                        <Badge tone="neutral">{entry.hours}h</Badge>
                       </ListItem>
                     ))}
                   </List>

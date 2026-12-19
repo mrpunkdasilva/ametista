@@ -44,11 +44,7 @@ function PreferencesPanelDemo() {
         onChange={(event) => setCitations(event.target.checked)}
       />
       <Switch label="Daily email digest" />
-      <Switch
-        label="Maintenance mode"
-        hint="Managed by the administrator."
-        disabled
-      />
+      <Switch label="Maintenance mode" hint="Managed by the administrator." disabled />
     </div>
   )
 }

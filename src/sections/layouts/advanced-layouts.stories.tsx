@@ -126,8 +126,8 @@ export const AuthSignUp: Story = {
       aside={
         <blockquote className="space-y-4">
           <p className="text-lg font-medium text-am-foreground">
-            “Adopting Ametista reduced our delivery time for complex screens while maintaining
-            full WCAG 2.2 AA compliance.”
+            “Adopting Ametista reduced our delivery time for complex screens while maintaining full
+            WCAG 2.2 AA compliance.”
           </p>
           <footer className="text-sm text-am-muted">
             Mariana Costa — Engineering Lead, Opala Consultoria
@@ -156,7 +156,11 @@ export const AuthResetPassword: Story = {
       brand={<Logo name="Ametista" />}
       title="Reset your password"
       description="Enter the 6-digit code sent to your email and choose a new password."
-      footer={<a href="#signin" className="text-am-primary hover:underline">Back to sign in</a>}
+      footer={
+        <a href="#signin" className="text-am-primary hover:underline">
+          Back to sign in
+        </a>
+      }
     >
       <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
         <OtpInput label="Verification code" length={6} />
@@ -303,70 +307,70 @@ export const Wizard: Story = {
 
 function KanbanDemo() {
   const [columns, setColumns] = useState<KanbanColumn[]>([
-      {
-        id: 'todo',
-        title: 'To do',
-        cards: [
-          {
-            id: 'c1',
-            title: 'Define contrast tokens',
-            description: 'Validate 4.5:1 ratio in light and dark mode.',
-            tag: <Badge tone="primary">Design</Badge>,
-            assignee: <Avatar alt="Ana" initials="AN" size="sm" />,
-          },
-          {
-            id: 'c2',
-            title: 'Review keyboard navigation',
-            tag: <Badge tone="warning">Accessibility</Badge>,
-          },
-        ],
-      },
-      {
-        id: 'doing',
-        title: 'In progress',
-        cards: [
-          {
-            id: 'c3',
-            title: 'Implement SidebarLayout',
-            description: 'Include collapsed mode and mobile Drawer.',
-            tag: <Badge tone="success">Frontend</Badge>,
-            assignee: <Avatar alt="Bruno" initials="BR" size="sm" />,
-          },
-        ],
-      },
-      {
-        id: 'done',
-        title: 'Done',
-        cards: [
-          {
-            id: 'c4',
-            title: 'Publish base package',
-            meta: 'Yesterday',
-          },
-        ],
-      },
-    ])
+    {
+      id: 'todo',
+      title: 'To do',
+      cards: [
+        {
+          id: 'c1',
+          title: 'Define contrast tokens',
+          description: 'Validate 4.5:1 ratio in light and dark mode.',
+          tag: <Badge tone="primary">Design</Badge>,
+          assignee: <Avatar alt="Ana" initials="AN" size="sm" />,
+        },
+        {
+          id: 'c2',
+          title: 'Review keyboard navigation',
+          tag: <Badge tone="warning">Accessibility</Badge>,
+        },
+      ],
+    },
+    {
+      id: 'doing',
+      title: 'In progress',
+      cards: [
+        {
+          id: 'c3',
+          title: 'Implement SidebarLayout',
+          description: 'Include collapsed mode and mobile Drawer.',
+          tag: <Badge tone="success">Frontend</Badge>,
+          assignee: <Avatar alt="Bruno" initials="BR" size="sm" />,
+        },
+      ],
+    },
+    {
+      id: 'done',
+      title: 'Done',
+      cards: [
+        {
+          id: 'c4',
+          title: 'Publish base package',
+          meta: 'Yesterday',
+        },
+      ],
+    },
+  ])
 
-    const handleMoveCard = (cardId: string, toColumnId: string) => {
-      setColumns((prev) => {
-        let movedCard: KanbanColumn['cards'][number] | undefined
-        const withoutCard = prev.map((col) => {
-          const found = col.cards.find((c) => c.id === cardId)
-          if (found) movedCard = found
-          return { ...col, cards: col.cards.filter((c) => c.id !== cardId) }
-        })
-        if (!movedCard) return prev
-        return withoutCard.map((col) =>
-          col.id === toColumnId ? { ...col, cards: [...col.cards, movedCard!] } : col,
-        )
+  const handleMoveCard = (cardId: string, toColumnId: string) => {
+    setColumns((prev) => {
+      let movedCard: KanbanColumn['cards'][number] | undefined
+      const withoutCard = prev.map((col) => {
+        const found = col.cards.find((c) => c.id === cardId)
+        if (found) movedCard = found
+        return { ...col, cards: col.cards.filter((c) => c.id !== cardId) }
       })
-    }
+      if (!movedCard) return prev
+      return withoutCard.map((col) =>
+        col.id === toColumnId ? { ...col, cards: [...col.cards, movedCard!] } : col,
+      )
+    })
+  }
 
-    return (
-      <div className="p-6">
-        <KanbanBoardLayout columns={columns} onMoveCard={handleMoveCard} />
-      </div>
-    )
+  return (
+    <div className="p-6">
+      <KanbanBoardLayout columns={columns} onMoveCard={handleMoveCard} />
+    </div>
+  )
 }
 
 export const KanbanBoard: Story = {

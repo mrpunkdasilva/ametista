@@ -8,17 +8,9 @@ import {
   MarketplaceAndSubscriptions,
   NicheConfiguratorsPanel,
 } from './b2b-and-marketplace'
-import {
-  CheckoutFlow,
-  OrderHistoryPanel,
-  ProductReviewsAndQA,
-} from './checkout-and-orders'
+import { CheckoutFlow, OrderHistoryPanel, ProductReviewsAndQA } from './checkout-and-orders'
 import { ProductDetailPanel } from './product-detail-panel'
-import {
-  StorefrontHeader,
-  StorefrontShowcase,
-  type StorefrontProduct,
-} from './storefront-showcase'
+import { StorefrontHeader, StorefrontShowcase, type StorefrontProduct } from './storefront-showcase'
 
 const productsFixture: StorefrontProduct[] = [
   {
@@ -51,7 +43,9 @@ describe('E-commerce Pro Sections', () => {
         <StorefrontHeader
           brandName="Ametista Store"
           departments={[{ id: 'audio', label: 'Áudio', subcategories: ['Fones', 'Caixas'] }]}
-          searchSuggestions={[{ id: 'p-anc', label: 'Fone Studio ANC', kind: 'product', price: 'R$ 800,00' }]}
+          searchSuggestions={[
+            { id: 'p-anc', label: 'Fone Studio ANC', kind: 'product', price: 'R$ 800,00' },
+          ]}
         />
         <StorefrontShowcase
           products={productsFixture}
@@ -93,7 +87,13 @@ describe('E-commerce Pro Sections', () => {
             pixPrice: 1000,
             installmentPrice: 1100,
             stockCount: 3,
-            images: [{ id: 'caf-1', src: 'https://placehold.co/600x450?text=Cafeteira', alt: 'Cafeteira Pro' }],
+            images: [
+              {
+                id: 'caf-1',
+                src: 'https://placehold.co/600x450?text=Cafeteira',
+                alt: 'Cafeteira Pro',
+              },
+            ],
             colors: [
               { id: 'inox', label: 'Inox' },
               { id: 'matte', label: 'Preto Fosco', outOfStock: true },
@@ -121,7 +121,10 @@ describe('E-commerce Pro Sections', () => {
     const notifyInput = screen.getByLabelText('E-mail ou WhatsApp')
     await user.type(notifyInput, 'cliente@teste.com')
     await user.click(screen.getByRole('button', { name: 'Avise-me' }))
-    expect(onNotifyRequest).toHaveBeenCalledWith('cliente@teste.com', expect.stringContaining('matte'))
+    expect(onNotifyRequest).toHaveBeenCalledWith(
+      'cliente@teste.com',
+      expect.stringContaining('matte'),
+    )
 
     // Calculate CEP shipping
     const cepInput = screen.getByLabelText('CEP de entrega')
@@ -173,7 +176,9 @@ describe('E-commerce Pro Sections', () => {
               helpfulCount: 5,
             },
           ]}
-          questions={[{ id: 'q1', question: 'Tem garantia?', answer: 'Sim, 12 meses.', askedAt: 'Ontem' }]}
+          questions={[
+            { id: 'q1', question: 'Tem garantia?', answer: 'Sim, 12 meses.', askedAt: 'Ontem' },
+          ]}
         />
       </>,
     )
@@ -187,7 +192,10 @@ describe('E-commerce Pro Sections', () => {
     // Helpful vote toggle
     const helpfulBtn = screen.getByRole('button', { name: /Útil \(5\)/i })
     await user.click(helpfulBtn)
-    expect(screen.getByRole('button', { name: /Útil \(6\)/i })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: /Útil \(6\)/i })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
 
     await expectNoA11yViolations(container)
   })

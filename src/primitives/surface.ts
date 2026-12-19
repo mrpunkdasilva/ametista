@@ -124,6 +124,8 @@ export function resolveSurfaceProps({
       className,
     }),
     style: resolvedStyle,
-    overlayClassName: overlayClass ? cn('pointer-events-none absolute inset-0', overlayClass) : null,
+    overlayClassName: overlayClass
+      ? cn('pointer-events-none absolute inset-0', overlayClass)
+      : null,
   }
 }

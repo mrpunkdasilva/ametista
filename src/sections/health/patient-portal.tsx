@@ -1,13 +1,4 @@
-import {
-  Calendar,
-  Download,
-  FileText,
-  Mic,
-  MicOff,
-  Send,
-  Video,
-  VideoOff,
-} from 'lucide-react'
+import { Calendar, Download, FileText, Mic, MicOff, Send, Video, VideoOff } from 'lucide-react'
 import { useState } from 'react'
 import { Badge } from '../../components/badge/badge'
 import { Button } from '../../components/button/button'
@@ -127,15 +118,15 @@ export function PatientPortal({
                             </Heading>
                             <Badge tone={status.tone}>{status.label}</Badge>
                             <Badge tone="neutral">
-                              {item.modality === 'telehealth' ? 'Teleconsulta' : (item.unit ?? 'Presencial')}
+                              {item.modality === 'telehealth'
+                                ? 'Teleconsulta'
+                                : (item.unit ?? 'Presencial')}
                             </Badge>
                           </Inline>
                           <Text variant="caption" color="muted">
                             {item.date}
                           </Text>
-                          {item.summary ? (
-                            <Text variant="body-small">{item.summary}</Text>
-                          ) : null}
+                          {item.summary ? <Text variant="body-small">{item.summary}</Text> : null}
                         </Stack>
                       </Inline>
                     </Card.Content>
@@ -227,11 +218,7 @@ export function PatientPortal({
               </Text>
             </Stack>
 
-            <Tabs
-              label="Seções do portal do paciente"
-              items={tabs}
-              defaultValue="history"
-            />
+            <Tabs label="Seções do portal do paciente" items={tabs} defaultValue="history" />
           </Stack>
         </Card.Content>
       </Card>
@@ -509,9 +496,7 @@ export function ClinicalRecord({
     const currentIndex = TOOTH_STATUS_ORDER.indexOf(tooth.status)
     const nextStatus = TOOTH_STATUS_ORDER[(currentIndex + 1) % TOOTH_STATUS_ORDER.length]
     setTeethState((prev) =>
-      prev.map((item) =>
-        item.number === tooth.number ? { ...item, status: nextStatus } : item,
-      ),
+      prev.map((item) => (item.number === tooth.number ? { ...item, status: nextStatus } : item)),
     )
     onToothStatusChange?.(tooth.number, nextStatus)
   }
@@ -637,11 +622,7 @@ export function ClinicalRecord({
                   Registrar retorno
                 </Heading>
                 <Grid columns={{ mobile: 1, tablet: 2 }} space={4}>
-                  <DatePicker
-                    label="Data do retorno"
-                    value={returnDate}
-                    onChange={setReturnDate}
-                  />
+                  <DatePicker label="Data do retorno" value={returnDate} onChange={setReturnDate} />
                   <Textarea
                     label="Observações do retorno"
                     placeholder="Conduta, exames a revisar ou orientações..."

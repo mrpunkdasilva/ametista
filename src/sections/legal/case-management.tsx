@@ -192,33 +192,25 @@ export function ProcessSearchToolbar({
             label="Tribunal"
             options={TRIBUNAL_OPTIONS}
             value={filters.tribunal || 'all'}
-            onValueChange={(value) =>
-              onFiltersChange({ ...filters, tribunal: value ?? 'all' })
-            }
+            onValueChange={(value) => onFiltersChange({ ...filters, tribunal: value ?? 'all' })}
           />
           <Select
             label="Área"
             options={AREA_OPTIONS}
             value={filters.area || 'all'}
-            onValueChange={(value) =>
-              onFiltersChange({ ...filters, area: value ?? 'all' })
-            }
+            onValueChange={(value) => onFiltersChange({ ...filters, area: value ?? 'all' })}
           />
           <Select
             label="Fase"
             options={PHASE_OPTIONS}
             value={filters.phase || 'all'}
-            onValueChange={(value) =>
-              onFiltersChange({ ...filters, phase: value ?? 'all' })
-            }
+            onValueChange={(value) => onFiltersChange({ ...filters, phase: value ?? 'all' })}
           />
           <Select
             label="Status"
             options={STATUS_OPTIONS}
             value={filters.status || 'all'}
-            onValueChange={(value) =>
-              onFiltersChange({ ...filters, status: value ?? 'all' })
-            }
+            onValueChange={(value) => onFiltersChange({ ...filters, status: value ?? 'all' })}
           />
         </Grid>
       </Stack>
@@ -264,9 +256,7 @@ export function CaseList({
       sortable: true,
       cell: (row) => (
         <Stack space={1}>
-          <Span className="font-mono text-xs font-semibold text-am-foreground">
-            {row.cnj}
-          </Span>
+          <Span className="font-mono text-xs font-semibold text-am-foreground">{row.cnj}</Span>
           <Text variant="caption" className="text-am-muted">
             {row.title}
           </Text>
@@ -279,12 +269,8 @@ export function CaseList({
       sortable: true,
       cell: (row) => (
         <Inline space={1}>
-          <Badge tone="neutral">
-            {row.tribunal}
-          </Badge>
-          <Badge tone="primary">
-            {row.area}
-          </Badge>
+          <Badge tone="neutral">{row.tribunal}</Badge>
+          <Badge tone="primary">{row.area}</Badge>
         </Inline>
       ),
     },
@@ -294,11 +280,7 @@ export function CaseList({
       sortable: true,
       cell: (row) => {
         const meta = legalCaseStatusMeta[row.status]
-        return (
-          <Badge tone={meta.tone}>
-            {meta.label}
-          </Badge>
-        )
+        return <Badge tone={meta.tone}>{meta.label}</Badge>
       },
     },
     {
@@ -312,9 +294,7 @@ export function CaseList({
         const urgent = row.daysToDeadline !== undefined && row.daysToDeadline <= 3
         return (
           <Inline space={1}>
-            {urgent ? (
-              <AlertTriangle className="size-4 text-am-danger" aria-hidden="true" />
-            ) : null}
+            {urgent ? <AlertTriangle className="size-4 text-am-danger" aria-hidden="true" /> : null}
             <Badge tone={urgent ? 'danger' : 'warning'}>
               {row.fatalDeadline}
               {row.daysToDeadline !== undefined ? ` (${row.daysToDeadline}d)` : ''}
@@ -332,9 +312,7 @@ export function CaseList({
             {row.lastMovement}
           </Text>
           {row.lastSyncSource ? (
-            <Span className="text-[11px] font-medium text-am-muted">
-              Via {row.lastSyncSource}
-            </Span>
+            <Span className="text-[11px] font-medium text-am-muted">Via {row.lastSyncSource}</Span>
           ) : null}
         </Stack>
       ),
@@ -375,11 +353,7 @@ export function CaseList({
         batchActions={
           onBatchExport
             ? (selectedIds) => (
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => onBatchExport(selectedIds)}
-                >
+                <Button size="sm" variant="secondary" onClick={() => onBatchExport(selectedIds)}>
                   Exportar selecionados ({selectedIds.length})
                 </Button>
               )
@@ -521,11 +495,7 @@ export function CaseDetailHeader({
           </Inline>
         </Box>
 
-        <KeyValueList
-          items={metadataItems}
-          columns={3}
-          label="Metadados processuais"
-        />
+        <KeyValueList items={metadataItems} columns={3} label="Metadados processuais" />
 
         <Grid columns={2} space={4}>
           <Card variant="outlined">
@@ -646,18 +616,14 @@ export function ProceduralTimeline({
     status: movement.status ?? 'completed',
     meta: (
       <Inline space={2}>
-        <Badge tone="neutral">
-          {movement.category}
-        </Badge>
+        <Badge tone="neutral">{movement.category}</Badge>
         {movement.precedentCitation ? (
           <CitationBadge
             index={movement.precedentCitation.index}
             label={movement.precedentCitation.label}
             href={movement.precedentCitation.href}
             onClick={
-              movement.precedentCitation.href
-                ? undefined
-                : () => onSelectPrecedent?.(movement)
+              movement.precedentCitation.href ? undefined : () => onSelectPrecedent?.(movement)
             }
           />
         ) : null}
@@ -687,11 +653,7 @@ export function ProceduralTimeline({
           </Inline>
         </Box>
 
-        <Timeline
-          items={timelineItems}
-          ariaLabel="Movimentações processuais"
-          variant="cards"
-        />
+        <Timeline items={timelineItems} ariaLabel="Movimentações processuais" variant="cards" />
       </Stack>
     </Region>
   )

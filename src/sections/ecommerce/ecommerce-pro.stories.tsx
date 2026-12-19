@@ -7,17 +7,9 @@ import {
   MarketplaceAndSubscriptions,
   NicheConfiguratorsPanel,
 } from './b2b-and-marketplace'
-import {
-  CheckoutFlow,
-  OrderHistoryPanel,
-  ProductReviewsAndQA,
-} from './checkout-and-orders'
+import { CheckoutFlow, OrderHistoryPanel, ProductReviewsAndQA } from './checkout-and-orders'
 import { ProductDetailPanel } from './product-detail-panel'
-import {
-  StorefrontHeader,
-  StorefrontShowcase,
-  type StorefrontProduct,
-} from './storefront-showcase'
+import { StorefrontHeader, StorefrontShowcase, type StorefrontProduct } from './storefront-showcase'
 
 const meta: Meta = {
   title: 'Solutions/Ecommerce/ProSuite',
@@ -106,7 +98,12 @@ export const StorefrontHeaderAndCatalog: Story = {
               { id: 'b2b', label: 'Corporate B2B' },
             ]}
             searchSuggestions={[
-              { id: 'studio-anc', label: 'Amethyst Studio ANC', kind: 'product', price: 'R$ 899,00' },
+              {
+                id: 'studio-anc',
+                label: 'Amethyst Studio ANC',
+                kind: 'product',
+                price: 'R$ 899,00',
+              },
               { id: 'audio', label: 'Audio & Headphones', kind: 'category' },
               { id: 'mech-kb', label: 'mechanical keyboard', kind: 'recent' },
             ]}

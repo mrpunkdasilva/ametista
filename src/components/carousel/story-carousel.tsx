@@ -59,7 +59,9 @@ export function StoryCarousel({
                   <Box
                     className={cn(
                       'flex size-18 items-center justify-center overflow-hidden rounded-am-full border-2 bg-am-surface-muted p-0.5 transition-transform group-hover:scale-105',
-                      item.active ? 'border-am-primary ring-2 ring-am-primary/30' : 'border-am-border',
+                      item.active
+                        ? 'border-am-primary ring-2 ring-am-primary/30'
+                        : 'border-am-border',
                     )}
                   >
                     {item.image ? (
@@ -93,9 +95,7 @@ export function StoryCarousel({
                     {item.title}
                   </Span>
                   {item.subtitle ? (
-                    <Span className="truncate text-[11px] text-am-muted">
-                      {item.subtitle}
-                    </Span>
+                    <Span className="truncate text-[11px] text-am-muted">{item.subtitle}</Span>
                   ) : null}
                 </Box>
               </button>

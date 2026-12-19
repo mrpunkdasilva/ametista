@@ -15,17 +15,7 @@ import {
 } from '../../components/icon'
 import { Input } from '../../components/input/input'
 import { cn } from '../../lib/cn'
-import {
-  Article,
-  Box,
-  Grid,
-  Heading,
-  Inline,
-  Region,
-  Span,
-  Stack,
-  Text,
-} from '../../primitives'
+import { Article, Box, Grid, Heading, Inline, Region, Span, Stack, Text } from '../../primitives'
 import {
   buildDarfBarcode,
   buildDarfPixPayload,

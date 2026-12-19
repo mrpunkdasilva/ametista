@@ -10,7 +10,8 @@ export const logoVariants = cva('inline-flex items-center select-none', {
       mark: 'flex-row',
       wordmark: 'flex-row',
       stacked: 'flex-col gap-1.5 text-center',
-      badge: 'flex-row gap-2 rounded-am-full border border-am-border bg-am-surface px-3 py-1.5 shadow-am-sm',
+      badge:
+        'flex-row gap-2 rounded-am-full border border-am-border bg-am-surface px-3 py-1.5 shadow-am-sm',
       tile: 'flex-row gap-2.5 rounded-am-md border border-am-border bg-am-surface-muted px-3 py-2',
     },
     size: {
@@ -44,7 +45,12 @@ function PresetMark({ preset, className }: { preset: LogoPreset; className?: str
   switch (preset) {
     case 'prism':
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={cn('shrink-0', className)}>
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          className={cn('shrink-0', className)}
+        >
           <path
             d="M16 4L28 25H4L16 4Z"
             className="fill-current opacity-15 stroke-current"
@@ -56,7 +62,12 @@ function PresetMark({ preset, className }: { preset: LogoPreset; className?: str
       )
     case 'orbital':
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={cn('shrink-0', className)}>
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          className={cn('shrink-0', className)}
+        >
           <circle cx="16" cy="16" r="5" className="fill-current" />
           <ellipse
             cx="16"
@@ -80,7 +91,12 @@ function PresetMark({ preset, className }: { preset: LogoPreset; className?: str
       )
     case 'monogram':
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={cn('shrink-0', className)}>
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          className={cn('shrink-0', className)}
+        >
           <rect
             x="4"
             y="4"
@@ -101,7 +117,12 @@ function PresetMark({ preset, className }: { preset: LogoPreset; className?: str
       )
     case 'spark':
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={cn('shrink-0', className)}>
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          className={cn('shrink-0', className)}
+        >
           <path
             d="M16 3L19.5 12.5L29 16L19.5 19.5L16 29L12.5 19.5L3 16L12.5 12.5L16 3Z"
             className="fill-current opacity-20 stroke-current"
@@ -112,7 +133,12 @@ function PresetMark({ preset, className }: { preset: LogoPreset; className?: str
       )
     case 'shield':
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={cn('shrink-0', className)}>
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          className={cn('shrink-0', className)}
+        >
           <path
             d="M16 3L26 7V15C26 21.5 21.5 26.5 16 29C10.5 26.5 6 21.5 6 15V7L16 3Z"
             className="fill-current opacity-15 stroke-current"
@@ -131,7 +157,12 @@ function PresetMark({ preset, className }: { preset: LogoPreset; className?: str
     case 'ametista':
     default:
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={cn('shrink-0', className)}>
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          className={cn('shrink-0', className)}
+        >
           <path
             d="M16 3L28 11.5L23.5 27.5H8.5L4 11.5L16 3Z"
             className="fill-current opacity-15 stroke-current"
@@ -144,7 +175,12 @@ function PresetMark({ preset, className }: { preset: LogoPreset; className?: str
             strokeWidth="1.75"
             strokeLinejoin="round"
           />
-          <path d="M4 11.5H28" className="stroke-current" strokeWidth="1.75" strokeLinecap="round" />
+          <path
+            d="M4 11.5H28"
+            className="stroke-current"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          />
         </svg>
       )
   }
@@ -179,16 +215,14 @@ export function Logo({
 
   const content = (
     <>
-      {showMark ? mark ?? <PresetMark preset={preset} className={markSizes[resolvedSize]} /> : null}
+      {showMark
+        ? (mark ?? <PresetMark preset={preset} className={markSizes[resolvedSize]} />)
+        : null}
       {showWordmark ? (
         <Span className="flex flex-col leading-tight">
-          <Span className="font-bold tracking-tight">
-            {name}
-          </Span>
+          <Span className="font-bold tracking-tight">{name}</Span>
           {tagline ? (
-            <Span className="text-[0.7em] font-medium text-am-muted">
-              {tagline}
-            </Span>
+            <Span className="text-[0.7em] font-medium text-am-muted">{tagline}</Span>
           ) : null}
         </Span>
       ) : null}

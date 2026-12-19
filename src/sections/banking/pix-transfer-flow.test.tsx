@@ -133,10 +133,7 @@ describe('PixTransferFlow', () => {
     expect(screen.queryByText('R$ 50,00')).not.toBeInTheDocument()
 
     for (let index = 0; index < 4; index += 1) {
-      await user.type(
-        screen.getByLabelText(`Código de confirmação, dígito ${index + 1} de 4`),
-        '9',
-      )
+      await user.type(screen.getByLabelText(`Código de confirmação, dígito ${index + 1} de 4`), '9')
     }
 
     await user.click(screen.getByRole('button', { name: 'Confirmar Pix' }))

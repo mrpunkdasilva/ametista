@@ -21,17 +21,7 @@ import {
 } from '../../components/icon'
 import { Input } from '../../components/input/input'
 import { cn } from '../../lib/cn'
-import {
-  Article,
-  Box,
-  Grid,
-  Heading,
-  Inline,
-  Region,
-  Span,
-  Stack,
-  Text,
-} from '../../primitives'
+import { Article, Box, Grid, Heading, Inline, Region, Span, Stack, Text } from '../../primitives'
 
 export type TicketSector = 'floor' | 'vip' | 'half-price' | 'combo'
 
@@ -138,7 +128,10 @@ function computeCountdown(targetIso: string): CountdownParts {
 }
 
 function generateVoucherCode(tierId: string, buyerName: string): string {
-  const prefix = tierId.slice(0, 4).toUpperCase().replace(/[^A-Z0-9]/g, 'X')
+  const prefix = tierId
+    .slice(0, 4)
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, 'X')
   const initials = buyerName
     .trim()
     .slice(0, 3)
@@ -324,7 +317,10 @@ export function TicketTierSelector({
                               {tier.name}
                             </Heading>
 
-                            <Text variant="body" className="text-lg font-semibold text-am-foreground">
+                            <Text
+                              variant="body"
+                              className="text-lg font-semibold text-am-foreground"
+                            >
                               {formatCurrencyBrl(tier.price)}
                             </Text>
 

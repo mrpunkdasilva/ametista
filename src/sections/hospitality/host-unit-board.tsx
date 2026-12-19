@@ -17,7 +17,18 @@ import { Select } from '../../components/select/select'
 import { Switch } from '../../components/switch/switch'
 import { Tabs, type TabItem } from '../../components/tabs/tabs'
 import { cn } from '../../lib/cn'
-import { Box, Grid, Heading, Inline, List, ListItem, Region, Span, Stack, Text } from '../../primitives'
+import {
+  Box,
+  Grid,
+  Heading,
+  Inline,
+  List,
+  ListItem,
+  Region,
+  Span,
+  Stack,
+  Text,
+} from '../../primitives'
 import { AccommodationCard, type AccommodationCardProps } from './accommodation-card'
 
 export type UnitOperationalStatus = 'available' | 'occupied' | 'cleaning' | 'maintenance'
@@ -134,7 +145,9 @@ export function HostUnitBoard({
               disabled={item.completed}
               onClick={() => onCompleteMovement?.(item.id)}
               startIcon={
-                item.completed ? <CheckCircle2 aria-hidden="true" className="size-3.5" /> : undefined
+                item.completed ? (
+                  <CheckCircle2 aria-hidden="true" className="size-3.5" />
+                ) : undefined
               }
             >
               {item.completed
@@ -371,11 +384,7 @@ export function MapListingView({
 
           <Box className="relative h-80 w-full overflow-hidden rounded-am-md border border-am-border bg-am-surface-muted/60">
             <Box className="absolute inset-x-0 bottom-0 h-20 bg-am-primary/10" />
-            <Text
-              variant="caption"
-              color="muted"
-              className="absolute bottom-2 left-3 font-medium"
-            >
+            <Text variant="caption" color="muted" className="absolute bottom-2 left-3 font-medium">
               Atlantic Coastline • Interactive Pin View
             </Text>
 
@@ -412,27 +421,27 @@ export function MapListingView({
             })}
           </Box>
 
-          {activeId ? (
-            (() => {
-              const active = listings.find((l) => l.id === activeId)
-              if (!active) return null
-              return (
-                <Box className="flex items-center justify-between gap-2 rounded-am-md border border-am-border bg-am-surface-muted/30 p-3">
-                  <Stack space={0}>
-                    <Text variant="body-small" className="font-semibold text-am-foreground">
-                      {active.card.title}
-                    </Text>
-                    <Text variant="caption" color="muted">
-                      {active.card.location} • {formatCurrency(active.card.nightlyRate)} / night
-                    </Text>
-                  </Stack>
-                  <Button size="sm" onClick={() => onSelectListing?.(active.id)}>
-                    View stay
-                  </Button>
-                </Box>
-              )
-            })()
-          ) : null}
+          {activeId
+            ? (() => {
+                const active = listings.find((l) => l.id === activeId)
+                if (!active) return null
+                return (
+                  <Box className="flex items-center justify-between gap-2 rounded-am-md border border-am-border bg-am-surface-muted/30 p-3">
+                    <Stack space={0}>
+                      <Text variant="body-small" className="font-semibold text-am-foreground">
+                        {active.card.title}
+                      </Text>
+                      <Text variant="caption" color="muted">
+                        {active.card.location} • {formatCurrency(active.card.nightlyRate)} / night
+                      </Text>
+                    </Stack>
+                    <Button size="sm" onClick={() => onSelectListing?.(active.id)}>
+                      View stay
+                    </Button>
+                  </Box>
+                )
+              })()
+            : null}
         </Stack>
       </Region>
     </Grid>

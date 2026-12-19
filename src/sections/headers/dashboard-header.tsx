@@ -50,9 +50,7 @@ export function DashboardHeader({
           ) : null}
           {brand}
           {title ? (
-            <Span
-              className="hidden whitespace-nowrap border-l border-am-border pl-3 text-sm font-semibold text-am-muted sm:inline-block"
-            >
+            <Span className="hidden whitespace-nowrap border-l border-am-border pl-3 text-sm font-semibold text-am-muted sm:inline-block">
               {title}
             </Span>
           ) : null}

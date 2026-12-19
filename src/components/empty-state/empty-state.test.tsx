@@ -16,7 +16,9 @@ describe('EmptyState', () => {
       />,
     )
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Nenhum item encontrado' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Nenhum item encontrado' }),
+    ).toBeInTheDocument()
     expect(screen.getByText('Adicione um item para começar.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Adicionar' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Saiba mais' })).toBeInTheDocument()

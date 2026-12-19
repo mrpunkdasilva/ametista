@@ -70,12 +70,7 @@ describe('Seção Bancária', () => {
 
   it('exibe limite utilizado, disponível e barra de progresso no CreditLimitCard', () => {
     render(
-      <CreditLimitCard
-        used={2500}
-        limit={10000}
-        currentInvoice="R$ 1.200,00"
-        dueDate="10/06"
-      />,
+      <CreditLimitCard used={2500} limit={10000} currentInvoice="R$ 1.200,00" dueDate="10/06" />,
     )
 
     expect(screen.getByRole('progressbar', { name: 'Uso do limite de crédito' })).toHaveAttribute(

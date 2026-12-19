@@ -5,7 +5,4 @@ export {
   type ChatThreadProps,
   type MessageBubbleProps,
 } from './chat-thread'
-export {
-  FloatingChatWidget,
-  type FloatingChatWidgetProps,
-} from './floating-chat-widget'
+export { FloatingChatWidget, type FloatingChatWidgetProps } from './floating-chat-widget'

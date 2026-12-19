@@ -108,10 +108,7 @@ export function BankCard3D({
             ? 'rotateY(180deg)'
             : `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
         }}
-        className={cn(
-          bankCard3dVariants({ variant }),
-          isBlocked && 'opacity-75',
-        )}
+        className={cn(bankCard3dVariants({ variant }), isBlocked && 'opacity-75')}
       >
         {/* Front Face */}
         <Box
@@ -177,22 +174,22 @@ export function BankCard3D({
             </Inline>
           </Stack>
 
-          <Stack direction="row" align="end" justify="between" space={4} className="relative text-xs">
+          <Stack
+            direction="row"
+            align="end"
+            justify="between"
+            space={4}
+            className="relative text-xs"
+          >
             <Box className="min-w-0">
-              <Text className="text-xs uppercase text-inherit opacity-70">
-                Titular
-              </Text>
+              <Text className="text-xs uppercase text-inherit opacity-70">Titular</Text>
               <Text truncate className="text-sm font-semibold text-inherit">
                 {holderName}
               </Text>
             </Box>
             <Box>
-              <Text className="text-xs uppercase text-inherit opacity-70">
-                Validade
-              </Text>
-              <Text className="text-sm font-semibold text-inherit">
-                {expiry}
-              </Text>
+              <Text className="text-xs uppercase text-inherit opacity-70">Validade</Text>
+              <Text className="text-sm font-semibold text-inherit">{expiry}</Text>
             </Box>
             <button
               type="button"
@@ -241,9 +238,7 @@ export function BankCard3D({
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-am-sm px-2.5 py-1.5 font-medium transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus"
             >
               <RotateCw aria-hidden="true" className="size-3.5" />
-              <Span className="text-xs font-medium text-inherit">
-                Frente
-              </Span>
+              <Span className="text-xs font-medium text-inherit">Frente</Span>
             </button>
           </Stack>
         </Box>

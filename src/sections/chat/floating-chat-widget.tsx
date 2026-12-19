@@ -50,9 +50,7 @@ export function FloatingChatWidget({
               <Heading level={2} className="text-sm font-semibold text-inherit">
                 {title}
               </Heading>
-              <Text className="text-xs text-inherit opacity-85">
-                {subtitle}
-              </Text>
+              <Text className="text-xs text-inherit opacity-85">{subtitle}</Text>
             </Box>
             <IconButton
               label="Fechar chat"

@@ -9,7 +9,19 @@ import { Input } from '../../components/input/input'
 import { Link } from '../../components/link/link'
 import { Select } from '../../components/select/select'
 import { cn } from '../../lib/cn'
-import { Article, Box, Grid, Heading, Inline, List, ListItem, Region, Span, Stack, Text } from '../../primitives'
+import {
+  Article,
+  Box,
+  Grid,
+  Heading,
+  Inline,
+  List,
+  ListItem,
+  Region,
+  Span,
+  Stack,
+  Text,
+} from '../../primitives'
 
 export type MaterialUnit = 'unidade' | 'm2' | 'saco' | 'caixa' | 'metro'
 
@@ -180,7 +192,10 @@ export function QuoteListCatalog({
   )
 
   return (
-    <Region aria-label="Catálogo de orçamento para materiais de construção" className={cn('w-full', className)}>
+    <Region
+      aria-label="Catálogo de orçamento para materiais de construção"
+      className={cn('w-full', className)}
+    >
       <Stack space={6}>
         {/* Top Store / Branch Selector */}
         <Card>
@@ -201,10 +216,15 @@ export function QuoteListCatalog({
               </Box>
               {activeStore ? (
                 <Box className="lg:col-span-7">
-                  <Stack space={1.5} className="rounded-am-md border border-am-border bg-am-surface-muted p-3.5">
+                  <Stack
+                    space={1.5}
+                    className="rounded-am-md border border-am-border bg-am-surface-muted p-3.5"
+                  >
                     <Inline space={2} align="center" wrap>
                       <Store aria-hidden="true" className="size-4 text-am-primary" />
-                      <Text className="text-sm font-semibold text-am-foreground">{activeStore.name}</Text>
+                      <Text className="text-sm font-semibold text-am-foreground">
+                        {activeStore.name}
+                      </Text>
                       {activeStore.distanceLabel ? (
                         <Badge tone="primary">{activeStore.distanceLabel}</Badge>
                       ) : null}
@@ -307,11 +327,17 @@ export function QuoteListCatalog({
                         </Stack>
 
                         {material.coveragePerUnit ? (
-                          <Stack space={2} className="rounded-am-md border border-am-border bg-am-surface-muted p-3">
+                          <Stack
+                            space={2}
+                            className="rounded-am-md border border-am-border bg-am-surface-muted p-3"
+                          >
                             <Inline space={1.5} align="center">
                               <Calculator aria-hidden="true" className="size-3.5 text-am-primary" />
                               <Text variant="caption" className="font-semibold text-am-foreground">
-                                Calculadora ({material.coverageLabel ?? `${material.coveragePerUnit} por ${material.unitLabel}`})
+                                Calculadora (
+                                {material.coverageLabel ??
+                                  `${material.coveragePerUnit} por ${material.unitLabel}`}
+                                )
                               </Text>
                             </Inline>
                             <Input
@@ -319,7 +345,10 @@ export function QuoteListCatalog({
                               placeholder="Ex.: 24"
                               value={rawInput}
                               onChange={(e) =>
-                                setCalcInputs((prev) => ({ ...prev, [material.id]: e.target.value }))
+                                setCalcInputs((prev) => ({
+                                  ...prev,
+                                  [material.id]: e.target.value,
+                                }))
                               }
                             />
                             {suggestedUnits !== null ? (
@@ -377,7 +406,8 @@ export function QuoteListCatalog({
                                 {entry.material.name}
                               </Text>
                               <Text variant="caption" className="text-am-muted">
-                                {formatBrl(entry.material.price)} × {entry.quantity} {entry.material.unitLabel}
+                                {formatBrl(entry.material.price)} × {entry.quantity}{' '}
+                                {entry.material.unitLabel}
                               </Text>
                             </Stack>
                             <Text className="text-sm font-semibold text-am-foreground">
@@ -391,7 +421,9 @@ export function QuoteListCatalog({
                                 variant="secondary"
                                 size="sm"
                                 aria-label={`Diminuir quantidade de ${entry.material.name}`}
-                                onClick={() => updateItemQuantity(entry.material.id, entry.quantity - 1)}
+                                onClick={() =>
+                                  updateItemQuantity(entry.material.id, entry.quantity - 1)
+                                }
                               >
                                 <Minus aria-hidden="true" className="size-3.5" />
                               </Button>
@@ -402,7 +434,9 @@ export function QuoteListCatalog({
                                 variant="secondary"
                                 size="sm"
                                 aria-label={`Aumentar quantidade de ${entry.material.name}`}
-                                onClick={() => updateItemQuantity(entry.material.id, entry.quantity + 1)}
+                                onClick={() =>
+                                  updateItemQuantity(entry.material.id, entry.quantity + 1)
+                                }
                               >
                                 <Plus aria-hidden="true" className="size-3.5" />
                               </Button>

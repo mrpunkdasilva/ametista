@@ -93,10 +93,10 @@ export function Chart({
   const resolvedSeries = series && series.length > 0 ? series : resolveChartSeries(data, series)
   const hasExplicitSeries = Boolean(series && series.length > 0)
 
-  const activeDatum = activeInspection !== null ? data[activeInspection.index] ?? null : null
+  const activeDatum = activeInspection !== null ? (data[activeInspection.index] ?? null) : null
   const activeSeries =
     activeInspection?.seriesIndex !== undefined
-      ? resolvedSeries[activeInspection.seriesIndex] ?? null
+      ? (resolvedSeries[activeInspection.seriesIndex] ?? null)
       : null
 
   const inspectedValue = activeSeries
@@ -185,9 +185,7 @@ export function Chart({
                     className="inline-block size-2.5 rounded-am-full shrink-0"
                     style={{ backgroundColor: inspectedColor }}
                   />
-                  <Span className="text-xs font-medium text-am-foreground">
-                    {inspectedLabel}
-                  </Span>
+                  <Span className="text-xs font-medium text-am-foreground">{inspectedLabel}</Span>
                   <Span className="text-xs font-semibold text-am-foreground">
                     {formatValue(inspectedValue)}
                   </Span>
@@ -203,7 +201,10 @@ export function Chart({
               <List className="flex flex-wrap gap-x-4 gap-y-1.5 list-none m-0 p-0">
                 {hasExplicitSeries && series
                   ? series.map((item, index) => (
-                      <ListItem key={`${item.id}-${index}`} className="flex items-center gap-1.5 text-xs">
+                      <ListItem
+                        key={`${item.id}-${index}`}
+                        className="flex items-center gap-1.5 text-xs"
+                      >
                         <Span
                           aria-hidden="true"
                           className="inline-block size-2.5 rounded-am-full shrink-0"
@@ -213,7 +214,10 @@ export function Chart({
                       </ListItem>
                     ))
                   : data.map((datum, index) => (
-                      <ListItem key={`${datum.label}-${index}`} className="flex items-center gap-1.5 text-xs">
+                      <ListItem
+                        key={`${datum.label}-${index}`}
+                        className="flex items-center gap-1.5 text-xs"
+                      >
                         <Span
                           aria-hidden="true"
                           className="inline-block size-2.5 rounded-am-full shrink-0"

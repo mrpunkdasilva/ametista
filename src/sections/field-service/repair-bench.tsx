@@ -35,11 +35,7 @@ import {
 } from '../../primitives'
 
 export type BenchStageStatus =
-  | 'received'
-  | 'diagnostics'
-  | 'awaiting-approval'
-  | 'in-repair'
-  | 'completed'
+  'received' | 'diagnostics' | 'awaiting-approval' | 'in-repair' | 'completed'
 
 export interface QuoteLineItem {
   id: string

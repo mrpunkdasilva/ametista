@@ -10,7 +10,8 @@ export const inputVariants = cva(
     variants: {
       variant: {
         default: 'border-am-border bg-am-surface hover:border-am-muted',
-        filled: 'border-transparent bg-am-surface-muted hover:border-am-border focus-visible:bg-am-surface',
+        filled:
+          'border-transparent bg-am-surface-muted hover:border-am-border focus-visible:bg-am-surface',
       },
       size: {
         sm: 'h-9 px-3 py-1.5 text-xs',
@@ -67,7 +68,14 @@ export function Input({
   const hasEndSlot = Boolean(suffix) || isPassword
 
   return (
-    <Field label={label} hideLabel={hideLabel} hint={hint} error={error} required={required} id={id}>
+    <Field
+      label={label}
+      hideLabel={hideLabel}
+      hint={hint}
+      error={error}
+      required={required}
+      id={id}
+    >
       {({ id: inputId, describedBy, invalid, required: isRequired }) => (
         <div className={cn('relative w-full', containerClassName)}>
           {prefix ? (

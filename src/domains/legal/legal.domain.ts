@@ -1,33 +1,15 @@
 export type LegalTribunal = 'TJSP' | 'TRT-2' | 'TRF-3' | 'STJ'
 
-export type LegalArea =
-  | 'Cível'
-  | 'Trabalhista'
-  | 'Tributário'
-  | 'Família'
-  | 'Empresarial'
+export type LegalArea = 'Cível' | 'Trabalhista' | 'Tributário' | 'Família' | 'Empresarial'
 
 export type LegalCaseStatus = 'Ativo' | 'Suspenso' | 'Arquivado' | 'Em recurso'
 
-export type LegalMovementCategory =
-  | 'Intimações'
-  | 'Despachos'
-  | 'Sentenças'
-  | 'Petições'
+export type LegalMovementCategory = 'Intimações' | 'Despachos' | 'Sentenças' | 'Petições'
 
 export type ContractLifecycleStage =
-  | 'Rascunho'
-  | 'Em revisão'
-  | 'Aguardando assinaturas'
-  | 'Assinado'
-  | 'Vigente'
-  | 'Encerrado'
+  'Rascunho' | 'Em revisão' | 'Aguardando assinaturas' | 'Assinado' | 'Vigente' | 'Encerrado'
 
-export type FeeModel =
-  | 'Fixo'
-  | 'Êxito / Ad exitum'
-  | 'Recorrente / Partido'
-  | 'Por hora'
+export type FeeModel = 'Fixo' | 'Êxito / Ad exitum' | 'Recorrente / Partido' | 'Por hora'
 
 export type DeadlineRule = 'cpc-business-days' | 'calendar-days'
 
@@ -119,11 +101,7 @@ function isJudicialRecess(date: Date): boolean {
   return (month === 12 && day >= 20) || (month === 1 && day <= 20)
 }
 
-function isNonWorkingDay(
-  date: Date,
-  holidays: Set<string>,
-  skipJudicialRecess: boolean,
-): boolean {
+function isNonWorkingDay(date: Date, holidays: Set<string>, skipJudicialRecess: boolean): boolean {
   const dayOfWeek = date.getUTCDay()
   if (dayOfWeek === 0 || dayOfWeek === 6) return true
   if (holidays.has(toIsoDate(date))) return true

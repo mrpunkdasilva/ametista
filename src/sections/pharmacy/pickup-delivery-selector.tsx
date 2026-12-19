@@ -102,9 +102,7 @@ export function PickupVsDeliverySelector({
           </Span>
           <Badge tone="primary">{deliveryInfo.fee}</Badge>
         </Stack>
-        <Text variant="caption">
-          Previsão de entrega: {deliveryInfo.eta}
-        </Text>
+        <Text variant="caption">Previsão de entrega: {deliveryInfo.eta}</Text>
       </button>
     </Box>
   )

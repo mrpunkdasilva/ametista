@@ -59,7 +59,7 @@ export function PricingSection({
   return (
     <Region className={cn('w-full py-12', className)}>
       <Stack space={8} className="mx-auto max-w-6xl px-4 sm:px-6">
-        {(title || description || hasYearlyToggle) ? (
+        {title || description || hasYearlyToggle ? (
           <Stack space={4} align="center" className="text-center">
             {title ? (
               <Heading level={2} className="text-3xl font-bold tracking-tight text-am-foreground">
@@ -142,9 +142,7 @@ export function PricingSection({
                   </Stack>
 
                   <Inline align="baseline" space={1} wrap={false}>
-                    <Span className="text-3xl font-bold text-am-foreground">
-                      {activePrice}
-                    </Span>
+                    <Span className="text-3xl font-bold text-am-foreground">{activePrice}</Span>
                     <Span className="text-sm leading-5 text-am-muted">
                       /{billing === 'yearly' && plan.yearlyPrice ? 'ano' : 'mês'}
                     </Span>
@@ -157,9 +155,7 @@ export function PricingSection({
                           aria-hidden="true"
                           className="mt-0.5 size-4 shrink-0 text-am-success"
                         />
-                        <Span className="text-sm leading-5">
-                          {feature}
-                        </Span>
+                        <Span className="text-sm leading-5">{feature}</Span>
                       </ListItem>
                     ))}
                   </List>

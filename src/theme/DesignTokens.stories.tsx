@@ -58,13 +58,7 @@ const SPACING_SCALE = [
   { token: '16', px: '64px', rem: '4rem', widthClass: 'w-16' },
 ] as const
 
-function CodeExportBlock({
-  code,
-  copyLabel,
-}: {
-  code: string
-  copyLabel: string
-}) {
+function CodeExportBlock({ code, copyLabel }: { code: string; copyLabel: string }) {
   return (
     <Stack space={3}>
       <Inline space={2} align="center" className="justify-between">

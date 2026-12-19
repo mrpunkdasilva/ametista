@@ -94,8 +94,7 @@ function CaseManagementWorkspaceDemo() {
           item.title.toLowerCase().includes(filters.query.toLowerCase()) ||
           item.responsibleLawyer.toLowerCase().includes(filters.query.toLowerCase())
         const matchesCnj = !filters.cnj || item.cnj.includes(filters.cnj)
-        const matchesTribunal =
-          filters.tribunal === 'all' || item.tribunal === filters.tribunal
+        const matchesTribunal = filters.tribunal === 'all' || item.tribunal === filters.tribunal
         const matchesArea = filters.area === 'all' || item.area === filters.area
         const matchesPhase = filters.phase === 'all' || item.phase === filters.phase
         const matchesStatus = filters.status === 'all' || item.status === filters.status

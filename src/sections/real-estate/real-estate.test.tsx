@@ -152,9 +152,7 @@ describe('Real Estate section and domain', () => {
     expect(screen.queryByText('Studio Vila Madalena')).not.toBeInTheDocument()
     expect(screen.getByText('Apartamento Jardim Europa')).toBeInTheDocument()
 
-    await user.click(
-      screen.getAllByRole('button', { name: /Ver detalhes do imóvel/i })[0],
-    )
+    await user.click(screen.getAllByRole('button', { name: /Ver detalhes do imóvel/i })[0])
     expect(onSelectProperty).toHaveBeenCalledWith(sampleListings[0])
 
     await expectNoA11yViolations(container)

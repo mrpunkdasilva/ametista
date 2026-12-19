@@ -13,7 +13,9 @@ describe('Layouts', () => {
       </PageShell>,
     )
 
-    expect(screen.getByRole('main')).toContainElement(screen.getByRole('heading', { name: 'Painel' }))
+    expect(screen.getByRole('main')).toContainElement(
+      screen.getByRole('heading', { name: 'Painel' }),
+    )
     expect(screen.getByText('Menu lateral')).toBeInTheDocument()
     expect(screen.getByText('Resumo')).toBeInTheDocument()
   })

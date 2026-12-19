@@ -6,11 +6,7 @@ import { CartProvider, ThemeProvider } from '../../providers'
 import { MenuItemModal } from './menu-item-modal'
 import { OrderBagPanel } from './order-bag-panel'
 import { StoreHeader, type StoreOrderMode } from './store-header'
-import {
-  KdsOrderCard,
-  type KdsOrderStatus,
-  TableOrderPanel,
-} from './table-order-panel'
+import { KdsOrderCard, type KdsOrderStatus, TableOrderPanel } from './table-order-panel'
 
 const meta: Meta = {
   title: 'Solutions/Food/Web Menu Experience',

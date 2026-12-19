@@ -1,9 +1,6 @@
 import type { CouncilType, DigitalDocumentType, ToothStatus } from '../../sections/health'
 
-export const councilRegistryMeta: Record<
-  CouncilType,
-  { label: string; profession: string }
-> = {
+export const councilRegistryMeta: Record<CouncilType, { label: string; profession: string }> = {
   CRM: { label: 'CRM', profession: 'Medicina' },
   CRO: { label: 'CRO', profession: 'Odontologia' },
   CRP: { label: 'CRP', profession: 'Psicologia' },

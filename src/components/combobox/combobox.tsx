@@ -13,8 +13,7 @@ export type ComboboxOption = {
   disabled?: boolean
 }
 
-export interface ComboboxProps
-  extends Omit<FieldProps, 'children'> {
+export interface ComboboxProps extends Omit<FieldProps, 'children'> {
   options: ComboboxOption[]
   value?: string
   defaultValue?: string
@@ -345,7 +344,10 @@ export function Combobox({
           {isOpen ? (
             <Box className="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-am-md border border-am-border bg-am-surface p-1 shadow-am-md">
               {loading ? (
-                <Box role="status" className="flex items-center gap-2 px-3 py-2.5 text-sm text-am-muted">
+                <Box
+                  role="status"
+                  className="flex items-center gap-2 px-3 py-2.5 text-sm text-am-muted"
+                >
                   <LoaderIcon aria-hidden="true" className="size-4 animate-spin text-am-primary" />
                   <Text variant="body-small" color="muted">
                     Loading options...
@@ -407,7 +409,10 @@ export function Combobox({
                             ) : null}
                           </Box>
                           {selected ? (
-                            <CheckIcon aria-hidden="true" className="size-4 shrink-0 text-am-primary" />
+                            <CheckIcon
+                              aria-hidden="true"
+                              className="size-4 shrink-0 text-am-primary"
+                            />
                           ) : null}
                         </ListItem>
                       )

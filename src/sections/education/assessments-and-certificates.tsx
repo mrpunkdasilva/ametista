@@ -135,8 +135,7 @@ export function QuizEngine({
   const resultSummary = useMemo<QuizResultSummary>(() => {
     const correctCount = questions.filter((q) => isQuestionCorrect(q, answers[q.id])).length
     const totalQuestions = questions.length
-    const scorePercent =
-      totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0
+    const scorePercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0
     return {
       scorePercent,
       correctCount,
@@ -383,11 +382,7 @@ export function QuizEngine({
 }
 
 export type AssignmentStatus =
-  | 'not_submitted'
-  | 'submitted'
-  | 'under_review'
-  | 'approved'
-  | 'needs_revision'
+  'not_submitted' | 'submitted' | 'under_review' | 'approved' | 'needs_revision'
 
 export interface RubricCriterion {
   id: string
@@ -404,11 +399,7 @@ export interface AssignmentSubmissionProps {
   status: AssignmentStatus
   rubric: readonly RubricCriterion[]
   tutorComment?: string
-  onSubmit?: (payload: {
-    files: UploadedFileItem[]
-    externalUrl: string
-    notes: string
-  }) => void
+  onSubmit?: (payload: { files: UploadedFileItem[]; externalUrl: string; notes: string }) => void
   ariaLabel?: string
   className?: string
 }
@@ -478,7 +469,15 @@ export function AssignmentSubmission({
                 <Heading level={2} className="text-xl font-bold text-am-foreground">
                   {title}
                 </Heading>
-                <Badge tone={status === 'approved' ? 'success' : status === 'needs_revision' ? 'danger' : 'primary'}>
+                <Badge
+                  tone={
+                    status === 'approved'
+                      ? 'success'
+                      : status === 'needs_revision'
+                        ? 'danger'
+                        : 'primary'
+                  }
+                >
                   Due: {dueDateLabel}
                 </Badge>
               </Inline>
@@ -659,9 +658,7 @@ export function CertificateViewer({
                 <Heading level={2} className="text-2xl font-bold text-am-foreground">
                   {certificate.studentName}
                 </Heading>
-                <Text color="muted">
-                  has successfully completed the course
-                </Text>
+                <Text color="muted">has successfully completed the course</Text>
                 <Heading level={3} className="text-xl font-semibold text-am-primary">
                   {certificate.courseTitle}
                 </Heading>

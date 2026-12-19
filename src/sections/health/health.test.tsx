@@ -65,11 +65,7 @@ describe('Seção e Domínio de Saúde', () => {
     const onSelectDoctor = vi.fn()
 
     const { container } = render(
-      <DoctorDirectory
-        doctors={doctors}
-        insurancePlans={plans}
-        onSelectDoctor={onSelectDoctor}
-      />,
+      <DoctorDirectory doctors={doctors} insurancePlans={plans} onSelectDoctor={onSelectDoctor} />,
     )
 
     expect(screen.getByText('Dra. Camila Nogueira')).toBeInTheDocument()

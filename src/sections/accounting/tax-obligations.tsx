@@ -80,8 +80,7 @@ export function GuiaCard({
   className,
 }: GuiaCardProps) {
   const statusInfo = taxObligationStatusMeta[status]
-  const formattedAmount =
-    typeof amount === 'number' ? formatAccountingCurrency(amount) : amount
+  const formattedAmount = typeof amount === 'number' ? formatAccountingCurrency(amount) : amount
 
   return (
     <Article className={cn('h-full min-w-0', className)}>
@@ -111,9 +110,7 @@ export function GuiaCard({
               <Text variant="caption" className="text-am-muted">
                 Amount due
               </Text>
-              <Text className="text-xl font-bold text-am-foreground">
-                {formattedAmount}
-              </Text>
+              <Text className="text-xl font-bold text-am-foreground">{formattedAmount}</Text>
             </Box>
 
             {barcode || pixCode ? (
@@ -297,7 +294,12 @@ export function TaxObligationsCalendar({
             ) : null}
           </Stack>
 
-          <Inline space={2} verticalSpace={2} role="group" aria-label="Filter obligations by status">
+          <Inline
+            space={2}
+            verticalSpace={2}
+            role="group"
+            aria-label="Filter obligations by status"
+          >
             {FILTER_OPTIONS.map((option) => {
               const isPressed = activeFilter === option.value
               return (

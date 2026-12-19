@@ -4,10 +4,7 @@ import { Badge } from '../../components/badge/badge'
 import { Button } from '../../components/button/button'
 import { Card } from '../../components/card/card'
 import { Checkbox } from '../../components/checkbox/checkbox'
-import {
-  FileUpload,
-  type UploadedFileItem,
-} from '../../components/file-upload/file-upload'
+import { FileUpload, type UploadedFileItem } from '../../components/file-upload/file-upload'
 import { Timeline, type TimelineItem } from '../../components/timeline/timeline'
 import { cn } from '../../lib/cn'
 import {
@@ -113,8 +110,7 @@ export function MonthlyDocumentDropzone({
     [resolvedChecklist],
   )
 
-  const allCompleted =
-    resolvedChecklist.length > 0 && completedCount === resolvedChecklist.length
+  const allCompleted = resolvedChecklist.length > 0 && completedCount === resolvedChecklist.length
 
   const handleToggle = (id: string, nextCompleted: boolean) => {
     if (onToggleChecklistItem) {
@@ -187,16 +183,12 @@ export function MonthlyDocumentDropzone({
                                     >
                                       {item.label}
                                     </Span>
-                                    {item.required ? (
-                                      <Badge tone="neutral">Required</Badge>
-                                    ) : null}
+                                    {item.required ? <Badge tone="neutral">Required</Badge> : null}
                                   </Inline>
                                 }
                                 hint={item.description}
                                 checked={item.completed}
-                                onChange={(event) =>
-                                  handleToggle(item.id, event.target.checked)
-                                }
+                                onChange={(event) => handleToggle(item.id, event.target.checked)}
                               />
                             </Box>
                             <Badge tone={categoryInfo.tone}>{categoryInfo.label}</Badge>

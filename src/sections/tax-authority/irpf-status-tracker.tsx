@@ -182,8 +182,8 @@ export function IrpfStatusTracker({
 
         {currentStage === 'malha-fina' ? (
           <Alert tone="danger" title="Return held in Malha Fina">
-            Receita Federal detected discrepancies in your return. Review the pending items below and
-            submit supporting documentation or file a rectification.
+            Receita Federal detected discrepancies in your return. Review the pending items below
+            and submit supporting documentation or file a rectification.
           </Alert>
         ) : null}
 
@@ -265,14 +265,20 @@ export function IrpfStatusTracker({
 
                           <Inline space={4} className="text-xs text-am-muted">
                             {refundDate ? <Span>Credit date: {refundDate}</Span> : null}
-                            {refundDestination ? <Span>Destination: {refundDestination}</Span> : null}
+                            {refundDestination ? (
+                              <Span>Destination: {refundDestination}</Span>
+                            ) : null}
                           </Inline>
                         </Stack>
                       </Box>
                     ) : null}
                   </Stack>
 
-                  <Inline space={2} align="center" className="border-t border-am-border pt-3 text-xs text-am-muted">
+                  <Inline
+                    space={2}
+                    align="center"
+                    className="border-t border-am-border pt-3 text-xs text-am-muted"
+                  >
                     <Icon icon={ShieldAlertIcon} size="xs" tone="muted" />
                     <Span>Data synchronized with e-CAC / Receita Federal</Span>
                   </Inline>

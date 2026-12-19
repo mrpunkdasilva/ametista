@@ -6,10 +6,7 @@ import { Checkbox } from '../../components/checkbox/checkbox'
 import { CopyButton } from '../../components/copy-button/copy-button'
 import { Divider } from '../../components/divider/divider'
 import { EmptyState } from '../../components/empty-state/empty-state'
-import {
-  FileUpload,
-  type UploadedFileItem,
-} from '../../components/file-upload/file-upload'
+import { FileUpload, type UploadedFileItem } from '../../components/file-upload/file-upload'
 import {
   CheckCircleIcon,
   DownloadIcon,
@@ -247,9 +244,7 @@ export function MalhaFinaAndCndPanel({
                                   }
                                   hint={item.description}
                                   checked={item.resolved}
-                                  onChange={(event) =>
-                                    handleToggle(item.id, event.target.checked)
-                                  }
+                                  onChange={(event) => handleToggle(item.id, event.target.checked)}
                                 />
                               </Box>
 
@@ -405,9 +400,7 @@ export function MalhaFinaAndCndPanel({
                         Download CND PDF
                       </Button>
                     ) : (
-                      <Span className="text-xs text-am-muted">
-                        Joint RFB / PGFN certificate
-                      </Span>
+                      <Span className="text-xs text-am-muted">Joint RFB / PGFN certificate</Span>
                     )}
 
                     {onIssueCnd ? (

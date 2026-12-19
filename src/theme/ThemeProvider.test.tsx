@@ -56,10 +56,7 @@ describe('ThemeProvider', () => {
 
   it('aplica font presets e overrides de fontDisplay e fontMono', () => {
     render(
-      <ThemeProvider
-        font="editorial"
-        tokens={{ fontMono: "'Fira Code', monospace" }}
-      >
+      <ThemeProvider font="editorial" tokens={{ fontMono: "'Fira Code', monospace" }}>
         <CurrentTheme />
       </ThemeProvider>,
     )

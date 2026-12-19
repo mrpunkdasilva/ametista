@@ -488,9 +488,9 @@ export function SchoolEnrollmentFlow({
                     </Text>
                   </Inline>
                   <Text variant="body-small" color="muted">
-                    Student: {studentName || 'Not provided'} · Grade: {selectedGradeLabel} ·
-                    Shift: {selectedShiftLabel} ({activeClass?.name ?? 'No class'}) · Files
-                    attached: {documents.length}
+                    Student: {studentName || 'Not provided'} · Grade: {selectedGradeLabel} · Shift:{' '}
+                    {selectedShiftLabel} ({activeClass?.name ?? 'No class'}) · Files attached:{' '}
+                    {documents.length}
                   </Text>
                 </Stack>
               </Box>
@@ -879,8 +879,7 @@ export function TuitionPortalCard({
 
   const [internalSelectedId, setInternalSelectedId] = useState(defaultOpen)
   const activeId = selectedInstallmentId ?? internalSelectedId
-  const activeInstallment =
-    installments.find((item) => item.id === activeId) ?? installments[0]
+  const activeInstallment = installments.find((item) => item.id === activeId) ?? installments[0]
 
   const totalSavings = useMemo(
     () => installments.reduce((acc, item) => acc + item.discountAmount, 0),

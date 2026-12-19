@@ -9,12 +9,7 @@ export {
   type FilterNavigationItem,
   type FilterNavigationProps,
 } from './filter-navigation'
-export {
-  MegaMenu,
-  type MegaMenuColumn,
-  type MegaMenuLink,
-  type MegaMenuProps,
-} from './mega-menu'
+export { MegaMenu, type MegaMenuColumn, type MegaMenuLink, type MegaMenuProps } from './mega-menu'
 export {
   NavigationRail,
   type NavigationRailItem,

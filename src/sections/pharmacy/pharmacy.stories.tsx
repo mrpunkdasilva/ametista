@@ -115,9 +115,7 @@ function CatalogDemo() {
     const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory
     const q = search.trim().toLowerCase()
     const matchesQuery =
-      !q ||
-      item.name.toLowerCase().includes(q) ||
-      item.activeIngredient.toLowerCase().includes(q)
+      !q || item.name.toLowerCase().includes(q) || item.activeIngredient.toLowerCase().includes(q)
     return matchesCategory && matchesQuery
   })
 
@@ -172,9 +170,7 @@ function CatalogDemo() {
                     prev.map((c) => (c.id === id ? { ...c, quantity: qty } : c)),
                   )
                 }
-                onRemoveItem={(id) =>
-                  setCartItems((prev) => prev.filter((c) => c.id !== id))
-                }
+                onRemoveItem={(id) => setCartItems((prev) => prev.filter((c) => c.id !== id))}
                 onCheckout={() => {}}
               />
             </div>

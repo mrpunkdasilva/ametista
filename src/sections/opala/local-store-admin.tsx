@@ -1,4 +1,13 @@
-import { MessageCircle, Minus, Package, Plus, ShoppingBag, Sparkles, Store, Trash2 } from 'lucide-react'
+import {
+  MessageCircle,
+  Minus,
+  Package,
+  Plus,
+  ShoppingBag,
+  Sparkles,
+  Store,
+  Trash2,
+} from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Alert } from '../../components/alert/alert'
 import { Badge } from '../../components/badge/badge'
@@ -258,8 +267,7 @@ export function LocalStoreAdmin({
     updateOrders(
       orders.map((order) => {
         if (order.id !== orderId) return order
-        const nextStatus: LocalOrderStatus =
-          order.status === 'recebido' ? 'confirmado' : 'entregue'
+        const nextStatus: LocalOrderStatus = order.status === 'recebido' ? 'confirmado' : 'entregue'
         return { ...order, status: nextStatus }
       }),
     )
@@ -272,9 +280,19 @@ export function LocalStoreAdmin({
     const queueValue = orders.reduce((sum, o) => sum + o.total, 0)
     return [
       { id: 'active', label: 'Produtos ativos', value: activeCount, trend: 'up' as const },
-      { id: 'highlighted', label: 'Em destaque', value: highlightedCount, trend: 'neutral' as const },
+      {
+        id: 'highlighted',
+        label: 'Em destaque',
+        value: highlightedCount,
+        trend: 'neutral' as const,
+      },
       { id: 'pending', label: 'Pedidos na fila', value: pendingCount, trend: 'neutral' as const },
-      { id: 'queue-total', label: 'Volume da fila', value: formatBrl(queueValue), trend: 'up' as const },
+      {
+        id: 'queue-total',
+        label: 'Volume da fila',
+        value: formatBrl(queueValue),
+        trend: 'up' as const,
+      },
     ]
   }, [products, orders])
 
@@ -335,7 +353,8 @@ export function LocalStoreAdmin({
     <Grid columns={1} space={6} className="pt-4 lg:grid-cols-12 lg:items-start">
       <Stack space={4} className="lg:col-span-7">
         <Alert tone="info" title="Compra rápida sem cadastro">
-          Monte sua sacola sem login e envie pelo WhatsApp. A loja confirma estoque, preço e entrega no atendimento.
+          Monte sua sacola sem login e envie pelo WhatsApp. A loja confirma estoque, preço e entrega
+          no atendimento.
         </Alert>
 
         <Input

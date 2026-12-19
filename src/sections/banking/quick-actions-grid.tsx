@@ -38,9 +38,7 @@ export function QuickActionsGrid({ items, className }: QuickActionsGridProps) {
           >
             {item.icon}
           </Span>
-          <Span className="text-xs font-semibold leading-snug text-inherit">
-            {item.label}
-          </Span>
+          <Span className="text-xs font-semibold leading-snug text-inherit">{item.label}</Span>
         </button>
       ))}
     </Box>

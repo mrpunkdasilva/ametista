@@ -80,10 +80,26 @@ export const PartnerCloud: StoryObj<typeof LogoCloud> = {
       variant="cards"
       columns={4}
       logos={[
-        { id: '1', name: 'Opala', logo: <Logo name="Opala" preset="prism" tone="foreground" size="sm" /> },
-        { id: '2', name: 'Ametista', logo: <Logo name="Ametista" preset="ametista" tone="foreground" size="sm" /> },
-        { id: '3', name: 'Orbital', logo: <Logo name="Orbital" preset="orbital" tone="foreground" size="sm" /> },
-        { id: '4', name: 'Guard', logo: <Logo name="Guard" preset="shield" tone="foreground" size="sm" /> },
+        {
+          id: '1',
+          name: 'Opala',
+          logo: <Logo name="Opala" preset="prism" tone="foreground" size="sm" />,
+        },
+        {
+          id: '2',
+          name: 'Ametista',
+          logo: <Logo name="Ametista" preset="ametista" tone="foreground" size="sm" />,
+        },
+        {
+          id: '3',
+          name: 'Orbital',
+          logo: <Logo name="Orbital" preset="orbital" tone="foreground" size="sm" />,
+        },
+        {
+          id: '4',
+          name: 'Guard',
+          logo: <Logo name="Guard" preset="shield" tone="foreground" size="sm" />,
+        },
       ]}
     />
   ),

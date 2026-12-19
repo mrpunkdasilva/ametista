@@ -34,11 +34,7 @@ import type { InsuranceCategory } from './multi-insurer-quote'
 export type PolicyStatus = 'active' | 'pending-renewal' | 'grace-period' | 'cancelled'
 
 export type EndorsementType =
-  | 'vehicle-swap'
-  | 'driver-update'
-  | 'address-change'
-  | 'coverage-increase'
-  | 'beneficiary-update'
+  'vehicle-swap' | 'driver-update' | 'address-change' | 'coverage-increase' | 'beneficiary-update'
 
 export type ClaimStatus = 'opened' | 'docs-review' | 'inspection' | 'approved' | 'paid' | 'denied'
 
@@ -178,9 +174,7 @@ export function PolicyAndEndorsementPanel({
       type: endorsementType,
       notes: endorsementNotes.trim(),
     })
-    setSubmittedNotice(
-      `Solicitação de endosso registrada para a apólice ${policy.policyNumber}.`,
-    )
+    setSubmittedNotice(`Solicitação de endosso registrada para a apólice ${policy.policyNumber}.`)
     setEndorsementNotes('')
     setEndorsementPolicyId(null)
   }
@@ -400,7 +394,10 @@ export function ClaimTracker({
   }
 
   return (
-    <Region aria-label={`Acompanhamento de sinistro ${claimNumber}`} className={cn('w-full', className)}>
+    <Region
+      aria-label={`Acompanhamento de sinistro ${claimNumber}`}
+      className={cn('w-full', className)}
+    >
       <Article background="surface" radius="lg" border padding={5} className="shadow-am-sm">
         <Stack space={5}>
           <Inline space={3} align="center" wrap className="justify-between">
@@ -438,10 +435,7 @@ export function ClaimTracker({
                   Linha do tempo do atendimento
                 </Heading>
               </Inline>
-              <Timeline
-                items={steps}
-                ariaLabel={`Etapas do sinistro ${claimNumber}`}
-              />
+              <Timeline items={steps} ariaLabel={`Etapas do sinistro ${claimNumber}`} />
             </Stack>
 
             <Stack space={4}>

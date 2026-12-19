@@ -38,7 +38,9 @@ export const Default: Story = {
         </DescriptionDetails>
       </Box>
       <Box>
-        <DescriptionTerm className="text-xs font-medium text-am-muted">Billing cycle</DescriptionTerm>
+        <DescriptionTerm className="text-xs font-medium text-am-muted">
+          Billing cycle
+        </DescriptionTerm>
         <DescriptionDetails className="text-sm font-semibold text-am-foreground">
           Monthly
         </DescriptionDetails>

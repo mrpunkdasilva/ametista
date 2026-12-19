@@ -61,7 +61,7 @@ export function FAQSection({
   return (
     <Region className={cn('w-full py-12', className)}>
       <Stack space={6} className="mx-auto max-w-3xl px-4 sm:px-6">
-        {(title || description) ? (
+        {title || description ? (
           <Stack space={2} className="text-center">
             {title ? (
               <Heading level={2} className="text-3xl font-bold tracking-tight text-am-foreground">

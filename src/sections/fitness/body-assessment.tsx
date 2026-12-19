@@ -204,7 +204,12 @@ export function BodyAssessment({
   return (
     <Region aria-label={title} className={cn('w-full', className)}>
       <Stack space={6}>
-        <Stack direction={{ mobile: 'column', tablet: 'row' }} align="start" justify="between" space={4}>
+        <Stack
+          direction={{ mobile: 'column', tablet: 'row' }}
+          align="start"
+          justify="between"
+          space={4}
+        >
           <Stack space={1}>
             <Heading level={2} variant="title-2">
               {title}
@@ -221,7 +226,12 @@ export function BodyAssessment({
 
         <Card variant="outlined" className="p-4">
           <Stack space={4}>
-            <Stack direction={{ mobile: 'column', tablet: 'row' }} align="start" justify="between" space={3}>
+            <Stack
+              direction={{ mobile: 'column', tablet: 'row' }}
+              align="start"
+              justify="between"
+              space={3}
+            >
               <Inline align="center" space={2}>
                 <Icon icon={ActivityIcon} size="md" tone="primary" />
                 <Heading level={3} variant="title-3">
@@ -255,7 +265,9 @@ export function BodyAssessment({
                   : `${activeMetricMeta?.label ?? 'Metric'} Evolution`
               }
               formatValue={(value) =>
-                activeMetricMeta?.unit ? `${value.toFixed(1)} ${activeMetricMeta.unit}` : value.toFixed(1)
+                activeMetricMeta?.unit
+                  ? `${value.toFixed(1)} ${activeMetricMeta.unit}`
+                  : value.toFixed(1)
               }
               height={240}
             />
@@ -329,11 +341,7 @@ export function MembershipPortal({
         : 'neutral'
 
   const statusLabel =
-    membershipStatus === 'active'
-      ? 'Active'
-      : membershipStatus === 'paused'
-        ? 'Paused'
-        : 'Pending'
+    membershipStatus === 'active' ? 'Active' : membershipStatus === 'paused' ? 'Paused' : 'Pending'
 
   const handlePlanChange = (plan: MembershipPlanOption) => {
     setSelectedTier(plan.id)
@@ -381,7 +389,12 @@ export function MembershipPortal({
 
         <Card variant="elevated" className="p-4">
           <Stack space={4}>
-            <Stack direction={{ mobile: 'column', tablet: 'row' }} align="start" justify="between" space={3}>
+            <Stack
+              direction={{ mobile: 'column', tablet: 'row' }}
+              align="start"
+              justify="between"
+              space={3}
+            >
               <Inline align="center" space={2}>
                 <Icon icon={AwardIcon} size="md" tone="primary" />
                 <Stack space={0}>
@@ -396,12 +409,7 @@ export function MembershipPortal({
 
               <Inline align="center" space={2}>
                 <Badge tone={statusTone}>{statusLabel}</Badge>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="tertiary"
-                  onClick={handleTogglePause}
-                >
+                <Button type="button" size="sm" variant="tertiary" onClick={handleTogglePause}>
                   {membershipStatus === 'paused' ? 'Reactivate plan' : 'Freeze membership'}
                 </Button>
               </Inline>
@@ -463,9 +471,7 @@ export function MembershipPortal({
                     <Heading level={3} variant="title-3">
                       {plan.name}
                     </Heading>
-                    <Text className="text-lg font-bold">
-                      {formatUsd(plan.monthlyPrice)}
-                    </Text>
+                    <Text className="text-lg font-bold">{formatUsd(plan.monthlyPrice)}</Text>
                     <Text variant="caption" color="muted">
                       {plan.billingCycle}
                     </Text>

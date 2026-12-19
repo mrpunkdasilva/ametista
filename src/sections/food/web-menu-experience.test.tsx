@@ -160,11 +160,7 @@ describe('Food Web Menu Experience (Section 5)', () => {
     const onSubmitOrder = vi.fn()
 
     const { container } = render(
-      <CartProvider
-        defaultItems={[
-          { id: 'smash', name: 'Smash Duplo', price: 35, quantity: 1 },
-        ]}
-      >
+      <CartProvider defaultItems={[{ id: 'smash', name: 'Smash Duplo', price: 35, quantity: 1 }]}>
         <OrderBagPanel
           storeName="Burger House"
           orderMode="delivery"

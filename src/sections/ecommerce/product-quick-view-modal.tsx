@@ -165,7 +165,9 @@ export function ProductQuickViewModal({
                     onClick={() => setActiveImageIndex(index)}
                     className={cn(
                       'size-14 overflow-hidden rounded-am-sm border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus',
-                      isActive ? 'border-am-primary' : 'border-am-border opacity-75 hover:opacity-100',
+                      isActive
+                        ? 'border-am-primary'
+                        : 'border-am-border opacity-75 hover:opacity-100',
                     )}
                   >
                     <img src={image.src} alt="" className="size-full object-cover" />

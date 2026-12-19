@@ -77,18 +77,14 @@ const articleDetail: BlogArticleDetail = {
     {
       id: 'semantic-intent',
       heading: 'Start with semantic intent',
-      paragraphs: [
-        'Naming tokens after surface and foreground roles keeps themes consistent.',
-      ],
+      paragraphs: ['Naming tokens after surface and foreground roles keeps themes consistent.'],
       quote: 'A design token is a contract between visual intent and implementation.',
     },
     {
       id: 'landmarks-and-focus',
       heading: 'Landmarks and focus visibility',
       level: 3,
-      paragraphs: [
-        'Keyboard navigation depends on clear semantic landmarks and focus indicators.',
-      ],
+      paragraphs: ['Keyboard navigation depends on clear semantic landmarks and focus indicators.'],
     },
   ],
 }
@@ -98,9 +94,7 @@ describe('Blog & Editorial sections and domain', () => {
     const user = userEvent.setup()
     const onReadPost = vi.fn()
 
-    const { container } = render(
-      <EditorialFeaturedHero post={posts[0]} onReadPost={onReadPost} />,
-    )
+    const { container } = render(<EditorialFeaturedHero post={posts[0]} onReadPost={onReadPost} />)
 
     expect(screen.getByText('Designing Accessible Token Systems')).toBeInTheDocument()
     expect(screen.getByText('Clara Mendes')).toBeInTheDocument()
@@ -117,9 +111,7 @@ describe('Blog & Editorial sections and domain', () => {
     const user = userEvent.setup()
     const onSelectPost = vi.fn()
 
-    const { container } = render(
-      <BlogPostGrid posts={posts} onSelectPost={onSelectPost} />,
-    )
+    const { container } = render(<BlogPostGrid posts={posts} onSelectPost={onSelectPost} />)
 
     expect(screen.getByText('Showing 3 of 3 articles')).toBeInTheDocument()
 

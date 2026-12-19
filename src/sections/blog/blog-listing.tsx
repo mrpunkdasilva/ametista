@@ -148,7 +148,12 @@ export function EditorialFeaturedHero({
             ) : null}
           </Stack>
 
-          <Inline space={4} align="center" wrap className="justify-between border-t border-am-border pt-4">
+          <Inline
+            space={4}
+            align="center"
+            wrap
+            className="justify-between border-t border-am-border pt-4"
+          >
             <Inline space={3} align="center">
               <Avatar src={post.author.avatarSrc} alt={post.author.name} size="md" />
               <Stack space={0.5}>
@@ -259,13 +264,7 @@ export function BlogPostGrid({
         return true
       }
 
-      const haystack = [
-        post.title,
-        post.excerpt,
-        post.category,
-        post.author.name,
-        ...post.tags,
-      ]
+      const haystack = [post.title, post.excerpt, post.category, post.author.name, ...post.tags]
         .join(' ')
         .toLowerCase()
 

@@ -161,7 +161,12 @@ export function DocsLayout({
                   </Text>
                 ) : null}
                 {title ? (
-                  <Heading level={1} variant="title-1" color="foreground" className="text-2xl font-bold tracking-tight sm:text-4xl">
+                  <Heading
+                    level={1}
+                    variant="title-1"
+                    color="foreground"
+                    className="text-2xl font-bold tracking-tight sm:text-4xl"
+                  >
                     {title}
                   </Heading>
                 ) : null}
@@ -235,7 +240,12 @@ export function DocsLayout({
         {toc && toc.length > 0 ? (
           <Aside aria-label="On this page" className="hidden w-56 shrink-0 xl:block">
             <Nav aria-label="Page sections" className="sticky top-8 space-y-3">
-              <Heading level={2} variant="caption" color="foreground" className="font-semibold uppercase tracking-wider">
+              <Heading
+                level={2}
+                variant="caption"
+                color="foreground"
+                className="font-semibold uppercase tracking-wider"
+              >
                 On this page
               </Heading>
               {renderTocList()}

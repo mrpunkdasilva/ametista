@@ -25,7 +25,9 @@ describe('Hero', () => {
       </Hero>,
     )
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Design System Ametista' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Design System Ametista' }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Versão 0\.2/i })).toHaveAttribute('href', '#release')
     expect(screen.getByText('35+')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Começar' })).toBeInTheDocument()

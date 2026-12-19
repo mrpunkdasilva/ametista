@@ -118,9 +118,7 @@ export function LgpdPrivacyCenter({
                   Central de Privacidade e Conformidade LGPD
                 </Heading>
               </Inline>
-              <Badge tone="primary">
-                Lei nº 13.709/2018
-              </Badge>
+              <Badge tone="primary">Lei nº 13.709/2018</Badge>
             </Box>
           </CardHeader>
           <CardContent>
@@ -280,7 +278,10 @@ export function JurisprudenceSearch({
   )
 
   return (
-    <Region aria-label="Pesquisa de jurisprudência e revisão assistida" className={cn('w-full', className)}>
+    <Region
+      aria-label="Pesquisa de jurisprudência e revisão assistida"
+      className={cn('w-full', className)}
+    >
       <Stack space={5}>
         <Card variant="outlined">
           <CardHeader>

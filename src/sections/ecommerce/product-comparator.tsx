@@ -8,16 +8,7 @@ import { Rating } from '../../components/rating/rating'
 import { Switch } from '../../components/switch/switch'
 import { useControllableState } from '../../hooks'
 import { cn } from '../../lib/cn'
-import {
-  Box,
-  Heading,
-  Inline,
-  Region,
-  Span,
-  Stack,
-  Text,
-  VisuallyHidden,
-} from '../../primitives'
+import { Box, Heading, Inline, Region, Span, Stack, Text, VisuallyHidden } from '../../primitives'
 
 export interface ComparedProduct {
   /** Unique product identifier. */
@@ -310,7 +301,11 @@ export function ProductComparator({
                           )}
 
                           <Stack space={1.5}>
-                            <Heading level={3} variant="body-small" className="line-clamp-2 font-semibold">
+                            <Heading
+                              level={3}
+                              variant="body-small"
+                              className="line-clamp-2 font-semibold"
+                            >
                               {product.title}
                             </Heading>
                             <Inline space={2} align="baseline">

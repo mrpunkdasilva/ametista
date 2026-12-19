@@ -13,7 +13,18 @@ import { Select, type SelectOption } from '../../components/select/select'
 import { Switch } from '../../components/switch/switch'
 import { Textarea } from '../../components/textarea/textarea'
 import { cn } from '../../lib/cn'
-import { Box, Grid, Heading, Inline, List, ListItem, Region, Span, Stack, Text } from '../../primitives'
+import {
+  Box,
+  Grid,
+  Heading,
+  Inline,
+  List,
+  ListItem,
+  Region,
+  Span,
+  Stack,
+  Text,
+} from '../../primitives'
 
 export interface SubscriptionClubPlan {
   id: string
@@ -111,7 +122,10 @@ export function BeautyRetention({
   const generatedGiftCode = `AMETISTA-${giftPreset.toUpperCase()}-2026`
 
   return (
-    <Region aria-label="Gift cards, loyalty, home care, and reviews" className={cn('w-full', className)}>
+    <Region
+      aria-label="Gift cards, loyalty, home care, and reviews"
+      className={cn('w-full', className)}
+    >
       <Stack space={8}>
         {/* Gift Card & Loyalty */}
         <Grid columns={{ mobile: 1, desktop: 2 }} space={6}>
@@ -255,14 +269,15 @@ export function BeautyRetention({
                         </Badge>
                       ) : null}
                     </Inline>
-                    <Text className="text-2xl font-bold text-am-foreground">
-                      {plan.priceLabel}
-                    </Text>
+                    <Text className="text-2xl font-bold text-am-foreground">{plan.priceLabel}</Text>
                     <Badge tone="neutral">{plan.creditsLabel}</Badge>
                     <List className="space-y-1.5 text-sm">
                       {plan.benefits.map((benefit) => (
                         <ListItem key={benefit} className="flex items-start gap-2">
-                          <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-am-success" />
+                          <Check
+                            aria-hidden="true"
+                            className="mt-0.5 size-4 shrink-0 text-am-success"
+                          />
                           <Span className="text-am-muted">{benefit}</Span>
                         </ListItem>
                       ))}
@@ -317,9 +332,7 @@ export function BeautyRetention({
                         </Stack>
 
                         <Box className="flex items-center justify-between gap-2 border-t border-am-border pt-3">
-                          <Span className="font-bold text-am-foreground">
-                            {product.priceLabel}
-                          </Span>
+                          <Span className="font-bold text-am-foreground">{product.priceLabel}</Span>
                           <Button
                             size="sm"
                             variant={isAdded ? 'secondary' : 'primary'}
@@ -365,22 +378,20 @@ export function BeautyRetention({
                               <Span className="text-sm font-semibold text-am-foreground">
                                 {review.author}
                               </Span>
-                              <Span className="text-xs text-am-muted">
-                                {review.serviceName}
-                              </Span>
+                              <Span className="text-xs text-am-muted">{review.serviceName}</Span>
                             </Stack>
                             <Inline space={1.5}>
                               <Badge tone="success" appearance="soft">
                                 Verified Visit
                               </Badge>
-                              {review.hasPhoto ? (
-                                <Badge tone="neutral">Result Photo</Badge>
-                              ) : null}
+                              {review.hasPhoto ? <Badge tone="neutral">Result Photo</Badge> : null}
                             </Inline>
                           </Inline>
 
                           <Grid columns={{ mobile: 2, tablet: 4 }} space={2} className="text-xs">
-                            <Span className="text-am-muted">Punctuality: {review.punctuality}/5</Span>
+                            <Span className="text-am-muted">
+                              Punctuality: {review.punctuality}/5
+                            </Span>
                             <Span className="text-am-muted">Hygiene: {review.hygiene}/5</Span>
                             <Span className="text-am-muted">Result: {review.result}/5</Span>
                             <Span className="text-am-muted">Service: {review.service}/5</Span>
@@ -450,10 +461,7 @@ export function BeautyRetention({
                       </Button>
 
                       {reviewSubmitted ? (
-                        <Alert
-                          tone="success"
-                          title="Thank you for your feedback"
-                        >
+                        <Alert tone="success" title="Thank you for your feedback">
                           Your multi-criteria review has been recorded.
                         </Alert>
                       ) : null}

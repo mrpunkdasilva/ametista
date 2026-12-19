@@ -139,9 +139,7 @@ function SortableTableDemo() {
   ].sort((a, b) => (sort === 'asc' ? a.stock - b.stock : b.stock - a.stock))
 
   const toggleRow = (id: string) => {
-    setSelected((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    )
+    setSelected((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]))
   }
 
   return (

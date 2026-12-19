@@ -70,9 +70,19 @@ describe('Hospitality Sections', () => {
             name: 'Ocean View Suite',
             capacitySummary: '2 guests',
             rates: [
-              { id: 'room-only', label: 'Room only', description: 'Non-refundable', nightlyRate: 450 },
+              {
+                id: 'room-only',
+                label: 'Room only',
+                description: 'Non-refundable',
+                nightlyRate: 450,
+              },
               { id: 'breakfast', label: 'With breakfast', description: 'Buffet', nightlyRate: 500 },
-              { id: 'refundable', label: 'Refundable', description: 'Free cancel', nightlyRate: 560 },
+              {
+                id: 'refundable',
+                label: 'Refundable',
+                description: 'Free cancel',
+                nightlyRate: 560,
+              },
             ],
           },
         ]}

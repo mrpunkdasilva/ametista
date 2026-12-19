@@ -60,7 +60,8 @@ export function SettingsAvatarPicker({
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (!file) return
-    const previewUrl = typeof URL !== 'undefined' && URL.createObjectURL ? URL.createObjectURL(file) : ''
+    const previewUrl =
+      typeof URL !== 'undefined' && URL.createObjectURL ? URL.createObjectURL(file) : ''
     onFileSelect?.(file, previewUrl)
     event.target.value = ''
   }
@@ -132,7 +133,12 @@ export function SettingsLayout({
   return (
     <Box className={cn('mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:py-8', className)}>
       <LandmarkHeader className="border-b border-am-border pb-5">
-        <Heading level={1} variant="title-2" color="foreground" className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <Heading
+          level={1}
+          variant="title-2"
+          color="foreground"
+          className="text-2xl font-bold tracking-tight sm:text-3xl"
+        >
           {title}
         </Heading>
         {description ? (

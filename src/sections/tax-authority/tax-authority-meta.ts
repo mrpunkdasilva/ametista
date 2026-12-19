@@ -1,11 +1,7 @@
 export type TaxDeclarationType = 'IRPF' | 'IRPJ'
 
 export type IrpfFilingStage =
-  | 'transmitted'
-  | 'processing'
-  | 'refund-queue'
-  | 'malha-fina'
-  | 'processed'
+  'transmitted' | 'processing' | 'refund-queue' | 'malha-fina' | 'processed'
 
 export type DarfRegime = 'carne-leao' | 'gcap' | 'foreign-income'
 
@@ -165,8 +161,7 @@ export function calculateDarfObligation({
   const fineAmount = Number((principalTax * fineRatio).toFixed(2))
 
   // SELIC interest: proportional monthly SELIC + 1% in payment month when overdue
-  const selicRatio =
-    safeDays > 0 ? (safeSelic / 100) * (safeDays / 30) + 0.01 : 0
+  const selicRatio = safeDays > 0 ? (safeSelic / 100) * (safeDays / 30) + 0.01 : 0
   const selicInterest = Number((principalTax * selicRatio).toFixed(2))
 
   const totalAmount = Number((principalTax + fineAmount + selicInterest).toFixed(2))

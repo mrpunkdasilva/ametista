@@ -81,9 +81,7 @@ export function DiffViewer({
           space={1.5}
           className="rounded-am-md border border-am-danger/30 bg-am-danger-surface/50 p-3"
         >
-          <Span className="text-xs font-semibold text-am-danger">
-            {beforeLabel}
-          </Span>
+          <Span className="text-xs font-semibold text-am-danger">{beforeLabel}</Span>
           <del className="no-underline">
             <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-am-foreground">
               {before}
@@ -95,9 +93,7 @@ export function DiffViewer({
           space={1.5}
           className="rounded-am-md border border-am-success/30 bg-am-success-surface/50 p-3"
         >
-          <Span className="text-xs font-semibold text-am-success">
-            {afterLabel}
-          </Span>
+          <Span className="text-xs font-semibold text-am-success">{afterLabel}</Span>
           <ins className="no-underline">
             <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-am-foreground">
               {after}

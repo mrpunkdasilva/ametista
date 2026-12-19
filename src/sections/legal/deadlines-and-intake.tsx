@@ -62,9 +62,7 @@ export function DeadlineCalculator({
   onCalculate,
   className,
 }: DeadlineCalculatorProps) {
-  const [publicationDate, setPublicationDate] = useState<string | undefined>(
-    defaultPublicationDate,
-  )
+  const [publicationDate, setPublicationDate] = useState<string | undefined>(defaultPublicationDate)
   const [days, setDays] = useState(String(defaultDays))
   const [rule, setRule] = useState<DeadlineRule>(defaultRule)
   const [skipRecess, setSkipRecess] = useState(true)
@@ -112,9 +110,7 @@ export function DeadlineCalculator({
               <Select
                 label="Regra de contagem"
                 value={rule}
-                onValueChange={(value) =>
-                  setRule((value as DeadlineRule) ?? 'cpc-business-days')
-                }
+                onValueChange={(value) => setRule((value as DeadlineRule) ?? 'cpc-business-days')}
                 options={[
                   { value: 'cpc-business-days', label: 'Dias úteis (CPC Art. 219)' },
                   { value: 'calendar-days', label: 'Dias corridos' },
@@ -133,8 +129,8 @@ export function DeadlineCalculator({
               title={`Prazo fatal: ${result.fatalDate}`}
             >
               <Text variant="body-small">
-                Início da contagem: <Span className="font-semibold">{result.startDate}</Span>{' '}
-                • Janela total estimada:{' '}
+                Início da contagem: <Span className="font-semibold">{result.startDate}</Span> •
+                Janela total estimada:{' '}
                 <Span className="font-semibold">{result.daysRemaining} dias</Span>
               </Text>
             </Alert>
@@ -355,8 +351,8 @@ export function LegalIntakeFlow({
             {submitted ? (
               <Alert tone="success" title="Triagem registrada com sucesso">
                 <Text variant="body-small">
-                  Os dados e documentos de {clientName || 'cliente'} foram encaminhados para
-                  análise da equipe jurídica.
+                  Os dados e documentos de {clientName || 'cliente'} foram encaminhados para análise
+                  da equipe jurídica.
                 </Text>
               </Alert>
             ) : null}
@@ -648,7 +644,11 @@ export function ClientPortalView({
                 label="Resumo financeiro do cliente"
                 columns={3}
                 items={[
-                  { id: 'agreed', label: 'Honorários contratados', value: financialSummary.totalAgreed },
+                  {
+                    id: 'agreed',
+                    label: 'Honorários contratados',
+                    value: financialSummary.totalAgreed,
+                  },
                   { id: 'paid', label: 'Valor quitado', value: financialSummary.paidAmount },
                   { id: 'next', label: 'Próxima parcela', value: financialSummary.nextInstallment },
                 ]}

@@ -12,7 +12,13 @@ describe('BottomNavigation', () => {
     render(
       <BottomNavigation
         items={[
-          { id: 'home', label: 'Início', href: '#inicio', icon: <Home aria-hidden="true" />, active: true },
+          {
+            id: 'home',
+            label: 'Início',
+            href: '#inicio',
+            icon: <Home aria-hidden="true" />,
+            active: true,
+          },
           { id: 'search', label: 'Buscar', icon: <Search aria-hidden="true" />, onClick: onSearch },
         ]}
       />,

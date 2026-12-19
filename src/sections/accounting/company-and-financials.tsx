@@ -9,15 +9,7 @@ import {
 } from '../../components/chart/chart'
 import { Stepper, type StepperStep } from '../../components/stepper/stepper'
 import { cn } from '../../lib/cn'
-import {
-  Box,
-  Heading,
-  Inline,
-  Region,
-  Span,
-  Stack,
-  Text,
-} from '../../primitives'
+import { Box, Heading, Inline, Region, Span, Stack, Text } from '../../primitives'
 import { MetricStrip } from '../data/metric-strip'
 import type { StatCardProps } from '../data/stat-card'
 import {
@@ -85,7 +77,9 @@ export function CompanyOpeningTracker({
 
               {entityName || protocolNumber ? (
                 <Inline space={3} className="text-xs text-am-muted">
-                  {entityName ? <Span className="font-medium text-am-foreground">{entityName}</Span> : null}
+                  {entityName ? (
+                    <Span className="font-medium text-am-foreground">{entityName}</Span>
+                  ) : null}
                   {protocolNumber ? <Span>Protocol: {protocolNumber}</Span> : null}
                 </Inline>
               ) : null}
@@ -196,11 +190,7 @@ export function FinancialSnapshot({
           </Stack>
         </Inline>
 
-        <MetricStrip
-          items={metrics}
-          columns={metricColumns}
-          label="Financial indicators"
-        />
+        <MetricStrip items={metrics} columns={metricColumns} label="Financial indicators" />
 
         <Card>
           <Card.Content className="p-5">

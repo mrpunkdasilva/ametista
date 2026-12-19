@@ -591,8 +591,8 @@ export function MyBookingsPanel({
                       <Badge tone={statusTone}>{booking.status}</Badge>
                     </Inline>
                     <Text variant="caption" color="muted">
-                      Voucher {booking.code} • {booking.dateRange.start} → {booking.dateRange.end}{' '}
-                      • {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}
+                      Voucher {booking.code} • {booking.dateRange.start} → {booking.dateRange.end} •{' '}
+                      {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}
                     </Text>
                   </Stack>
 
@@ -638,11 +638,7 @@ export function MyBookingsPanel({
                       </Box>
 
                       <Inline space={2} className="justify-end">
-                        <Button
-                          size="sm"
-                          variant="tertiary"
-                          onClick={() => setEditingId(null)}
-                        >
+                        <Button size="sm" variant="tertiary" onClick={() => setEditingId(null)}>
                           Discard
                         </Button>
                         <Button
@@ -669,11 +665,7 @@ export function MyBookingsPanel({
                     <Stack space={2}>
                       <Text variant="caption">{booking.refundPolicy}</Text>
                       <Inline space={2}>
-                        <Button
-                          size="sm"
-                          variant="tertiary"
-                          onClick={() => setCancellingId(null)}
-                        >
+                        <Button size="sm" variant="tertiary" onClick={() => setCancellingId(null)}>
                           Keep booking
                         </Button>
                         <Button
@@ -693,11 +685,7 @@ export function MyBookingsPanel({
 
                 {booking.status === 'active' && !isEditing && !isCancelling ? (
                   <Inline space={2} className="justify-end">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => startEdit(booking)}
-                    >
+                    <Button size="sm" variant="secondary" onClick={() => startEdit(booking)}>
                       Edit dates / guests
                     </Button>
                     <Button

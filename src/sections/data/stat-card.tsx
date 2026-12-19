@@ -49,9 +49,7 @@ export function StatCard({
       className={cn('flex flex-col justify-between gap-3 shadow-am-sm', className)}
     >
       <Box className="flex items-start justify-between gap-3">
-        <Span className="text-sm leading-5 font-medium text-am-muted">
-          {label}
-        </Span>
+        <Span className="text-sm leading-5 font-medium text-am-muted">{label}</Span>
         {icon ? (
           <Span
             aria-hidden="true"
@@ -62,9 +60,7 @@ export function StatCard({
         ) : null}
       </Box>
 
-      <Box className="text-2xl font-bold tracking-tight text-am-foreground">
-        {value}
-      </Box>
+      <Box className="text-2xl font-bold tracking-tight text-am-foreground">{value}</Box>
 
       {change || description ? (
         <Inline space={2}>
@@ -80,9 +76,7 @@ export function StatCard({
             </Span>
           ) : null}
           {description ? (
-            <Span className="text-xs leading-4 text-am-muted">
-              {description}
-            </Span>
+            <Span className="text-xs leading-4 text-am-muted">{description}</Span>
           ) : null}
         </Inline>
       ) : null}

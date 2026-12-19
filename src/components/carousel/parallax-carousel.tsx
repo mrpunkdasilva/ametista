@@ -1,19 +1,19 @@
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '../icon'
-import { type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import { cn } from '../../lib/cn'
 import { Box, Inline, Region, Span } from '../../primitives'
 import { IconButton } from '../icon-button/icon-button'
 import { prefersReducedMotion } from '../motion/presets'
 
 export type ParallaxCarouselVariant =
-  | 'parallax'
-  | 'coverflow'
-  | 'deck'
-  | 'tilt'
-  | 'fade'
-  | 'cards'
-  | 'vertical'
-  | 'minimal'
+  'parallax' | 'coverflow' | 'deck' | 'tilt' | 'fade' | 'cards' | 'vertical' | 'minimal'
 
 export type ParallaxCarouselIndicators = 'dots' | 'bars' | 'numbers' | 'progress' | 'none'
 
@@ -234,65 +234,74 @@ export function ParallaxCarousel({
         />
 
         <Inline space={3} align="center" wrap={false} className="flex-1 justify-center">
+          {indicators === 'dots' ? (
+            <Inline
+              space={2}
+              align="center"
+              wrap={false}
+              role="group"
+              aria-label="Indicadores de slide"
+            >
+              {items.map((_, index) => {
+                const current = index === activeIndex
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    aria-label={`Ir para o item ${index + 1} de ${total}`}
+                    aria-current={current ? 'true' : undefined}
+                    onClick={() => goTo(index)}
+                    className={cn(
+                      'h-2.5 cursor-pointer rounded-am-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus',
+                      current ? 'w-6 bg-am-primary' : 'w-2.5 bg-am-border hover:bg-am-muted',
+                    )}
+                  />
+                )
+              })}
+            </Inline>
+          ) : null}
 
-        {indicators === 'dots' ? (
-          <Inline space={2} align="center" wrap={false} role="group" aria-label="Indicadores de slide">
-            {items.map((_, index) => {
-              const current = index === activeIndex
-              return (
-                <button
-                  key={index}
-                  type="button"
-                  aria-label={`Ir para o item ${index + 1} de ${total}`}
-                  aria-current={current ? 'true' : undefined}
-                  onClick={() => goTo(index)}
-                  className={cn(
-                    'h-2.5 cursor-pointer rounded-am-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus',
-                    current ? 'w-6 bg-am-primary' : 'w-2.5 bg-am-border hover:bg-am-muted',
-                  )}
-                />
-              )
-            })}
-          </Inline>
-        ) : null}
-
-        {indicators === 'bars' ? (
-          <Box className="flex items-center gap-1.5" role="group" aria-label="Indicadores de slide">
-            {items.map((_, index) => {
-              const current = index === activeIndex
-              return (
-                <button
-                  key={index}
-                  type="button"
-                  aria-label={`Ir para o item ${index + 1} de ${total}`}
-                  aria-current={current ? 'true' : undefined}
-                  onClick={() => goTo(index)}
-                  className={cn(
-                    'h-1.5 w-8 cursor-pointer rounded-am-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus',
-                    current ? 'bg-am-primary' : 'bg-am-border hover:bg-am-muted',
-                  )}
-                />
-              )
-            })}
-          </Box>
-        ) : null}
-
-        {indicators === 'numbers' ? (
-          <Span className="min-w-12 text-center text-xs font-semibold text-am-muted">
-            {activeIndex + 1} / {total}
-          </Span>
-        ) : null}
-
-        {indicators === 'progress' ? (
-          <Box background="muted" radius="full" className="h-1.5 w-32 overflow-hidden">
+          {indicators === 'bars' ? (
             <Box
-              background="primary"
-              radius="full"
-              className="h-full transition-all duration-300"
-              style={{ width: `${((activeIndex + 1) / total) * 100}%` }}
-            />
-          </Box>
-        ) : null}
+              className="flex items-center gap-1.5"
+              role="group"
+              aria-label="Indicadores de slide"
+            >
+              {items.map((_, index) => {
+                const current = index === activeIndex
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    aria-label={`Ir para o item ${index + 1} de ${total}`}
+                    aria-current={current ? 'true' : undefined}
+                    onClick={() => goTo(index)}
+                    className={cn(
+                      'h-1.5 w-8 cursor-pointer rounded-am-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus',
+                      current ? 'bg-am-primary' : 'bg-am-border hover:bg-am-muted',
+                    )}
+                  />
+                )
+              })}
+            </Box>
+          ) : null}
+
+          {indicators === 'numbers' ? (
+            <Span className="min-w-12 text-center text-xs font-semibold text-am-muted">
+              {activeIndex + 1} / {total}
+            </Span>
+          ) : null}
+
+          {indicators === 'progress' ? (
+            <Box background="muted" radius="full" className="h-1.5 w-32 overflow-hidden">
+              <Box
+                background="primary"
+                radius="full"
+                className="h-full transition-all duration-300"
+                style={{ width: `${((activeIndex + 1) / total) * 100}%` }}
+              />
+            </Box>
+          ) : null}
         </Inline>
 
         <Inline space={2} align="center" wrap={false}>

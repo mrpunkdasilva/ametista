@@ -102,9 +102,8 @@ describe('Automotive Section & Domain', () => {
     expect(onSubmit.mock.calls[0][0].vehicle.plate).toBe('ABC-1D23')
     expect(onSubmit.mock.calls[0][0].vehicle.fuelLevel).toBe('three-quarters')
     expect(
-      onSubmit.mock.calls[0][0].checklist.find(
-        (item: { id: string }) => item.id === 'zone-front',
-      )?.severity,
+      onSubmit.mock.calls[0][0].checklist.find((item: { id: string }) => item.id === 'zone-front')
+        ?.severity,
     ).toBe('scratch')
 
     await expectNoA11yViolations(container)

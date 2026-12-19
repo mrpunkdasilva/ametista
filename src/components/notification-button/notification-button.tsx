@@ -54,8 +54,7 @@ export function NotificationButton({
   const computedUnread = notifications.filter((item) => !isItemRead(item)).length
   const unreadCount = controlledUnreadCount ?? computedUnread
 
-  const resolvedLabel =
-    label ?? (unreadCount > 0 ? `${title} (${unreadCount} não lidas)` : title)
+  const resolvedLabel = label ?? (unreadCount > 0 ? `${title} (${unreadCount} não lidas)` : title)
 
   const handleSelect = (item: NotificationItem) => {
     if (!onSelectNotification) {

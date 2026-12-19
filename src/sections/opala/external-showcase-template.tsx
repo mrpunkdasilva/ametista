@@ -118,9 +118,19 @@ export function ExternalShowcaseTemplate({
                   className="flex h-72 items-center justify-center bg-am-surface-muted"
                 >
                   {imageSrc ? (
-                    <Card.Media src={imageSrc} alt={title} aspectRatio="auto" className="h-full w-full" />
+                    <Card.Media
+                      src={imageSrc}
+                      alt={title}
+                      aspectRatio="auto"
+                      className="h-full w-full"
+                    />
                   ) : (
-                    <Stack space={2} align="center" justify="center" className="p-6 text-center text-am-muted">
+                    <Stack
+                      space={2}
+                      align="center"
+                      justify="center"
+                      className="p-6 text-center text-am-muted"
+                    >
                       <ShieldCheck aria-hidden="true" className="size-12 text-am-primary" />
                       <Text variant="caption">Oferta verificada</Text>
                     </Stack>
@@ -167,8 +177,14 @@ export function ExternalShowcaseTemplate({
 
               <List className="space-y-2">
                 {highlights.map((item) => (
-                  <ListItem key={item} className="flex items-start gap-2 text-sm text-am-foreground">
-                    <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-am-success" />
+                  <ListItem
+                    key={item}
+                    className="flex items-start gap-2 text-sm text-am-foreground"
+                  >
+                    <CheckCircle2
+                      aria-hidden="true"
+                      className="mt-0.5 size-4 shrink-0 text-am-success"
+                    />
                     <Span>{item}</Span>
                   </ListItem>
                 ))}
@@ -224,7 +240,9 @@ export function ExternalShowcaseTemplate({
                       className="rounded-am-md border border-am-border bg-am-surface-muted p-3"
                     >
                       <Stack space={0.5}>
-                        <Text className="text-sm font-semibold text-am-foreground">{rule.title}</Text>
+                        <Text className="text-sm font-semibold text-am-foreground">
+                          {rule.title}
+                        </Text>
                         <Text variant="caption" className="text-am-muted">
                           {rule.description}
                         </Text>
@@ -260,7 +278,9 @@ export function ExternalShowcaseTemplate({
                             value={review.rating}
                             readOnly
                           />
-                          <Badge tone="primary">{review.verifiedLabel ?? 'Compra verificada'}</Badge>
+                          <Badge tone="primary">
+                            {review.verifiedLabel ?? 'Compra verificada'}
+                          </Badge>
                         </Inline>
                         <Text className="text-sm text-am-foreground">“{review.comment}”</Text>
                         <Text variant="caption" className="font-medium text-am-muted">

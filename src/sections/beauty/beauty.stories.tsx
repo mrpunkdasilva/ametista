@@ -178,7 +178,13 @@ export const ProfessionalsAndBooking: Story = {
       <AppointmentSlotPicker
         selectedDate="2026-12-18"
         slots={[
-          { id: 's1', time: '09:30', period: 'morning', available: true, offPeakDiscountLabel: '10% OFF' },
+          {
+            id: 's1',
+            time: '09:30',
+            period: 'morning',
+            available: true,
+            offPeakDiscountLabel: '10% OFF',
+          },
           { id: 's2', time: '11:00', period: 'morning', available: false },
           { id: 's3', time: '14:30', period: 'afternoon', available: true },
           { id: 's4', time: '19:00', period: 'evening', available: true },
@@ -328,7 +334,13 @@ export const InternalAgendaAndCheckout: Story = {
         },
       ]}
       metrics={[
-        { id: 'occ', label: 'Occupancy Rate', value: '86%', change: '+4% vs last week', trend: 'up' },
+        {
+          id: 'occ',
+          label: 'Occupancy Rate',
+          value: '86%',
+          change: '+4% vs last week',
+          trend: 'up',
+        },
         { id: 'noshow', label: 'No-show Rate', value: '2.1%', change: '-1.2%', trend: 'up' },
         { id: 'ticket', label: 'Average Ticket', value: '$94.50', change: '+$8.00', trend: 'up' },
         { id: 'return', label: 'Client Return', value: '74%', change: '+3%', trend: 'up' },

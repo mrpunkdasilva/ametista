@@ -51,10 +51,7 @@ type Story = StoryObj<typeof PixTransferFlow>
 export const InteractiveTransfer: Story = {
   render: () => (
     <Box className="mx-auto max-w-2xl">
-      <PixTransferFlow
-        recipients={SAMPLE_RECIPIENTS}
-        availableBalance="R$ 8.450,00"
-      />
+      <PixTransferFlow recipients={SAMPLE_RECIPIENTS} availableBalance="R$ 8.450,00" />
     </Box>
   ),
 }
@@ -66,11 +63,7 @@ function PrivacyDemo() {
     <Box className="mx-auto max-w-2xl">
       <Stack space={4}>
         <Box>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => setHidden((prev) => !prev)}
-          >
+          <Button variant="secondary" size="sm" onClick={() => setHidden((prev) => !prev)}>
             {hidden ? 'Show sensitive values' : 'Hide sensitive values'}
           </Button>
         </Box>

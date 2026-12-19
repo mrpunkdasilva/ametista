@@ -72,9 +72,7 @@ describe('School Academic & Secretariat Section', () => {
     const user = userEvent.setup()
     const onSubmitEnrollment = vi.fn()
 
-    const { container } = render(
-      <SchoolEnrollmentFlow onSubmitEnrollment={onSubmitEnrollment} />,
-    )
+    const { container } = render(<SchoolEnrollmentFlow onSubmitEnrollment={onSubmitEnrollment} />)
 
     // Attempt to advance without required fields
     await user.click(screen.getByRole('button', { name: 'Continue' }))

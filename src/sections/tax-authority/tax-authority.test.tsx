@@ -64,9 +64,7 @@ describe('Tax Authority Section', () => {
       />,
     )
 
-    expect(
-      screen.getByRole('region', { name: 'IRPF / IRPJ Return Status' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'IRPF / IRPJ Return Status' })).toBeInTheDocument()
     expect(screen.getByText('Return held in Malha Fina')).toBeInTheDocument()
     expect(screen.getByText('94.18.2204.9910-44')).toBeInTheDocument()
     expect(screen.getByText('2nd Batch — 2026')).toBeInTheDocument()
@@ -94,9 +92,7 @@ describe('Tax Authority Section', () => {
       />,
     )
 
-    expect(
-      screen.getByRole('region', { name: 'DARF & Carnê-Leão Calculator' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'DARF & Carnê-Leão Calculator' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Capital Gains (GCAP)' }))
     expect(screen.getByText('Code 4600')).toBeInTheDocument()
@@ -132,9 +128,7 @@ describe('Tax Authority Section', () => {
       />,
     )
 
-    expect(
-      screen.getByRole('region', { name: 'Malha Fina & Federal CND' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Malha Fina & Federal CND' })).toBeInTheDocument()
     expect(screen.getByText('1 of 2 discrepancies addressed')).toBeInTheDocument()
     expect(screen.getByText('A9F4.881C.2026.RFB7.9912')).toBeInTheDocument()
 

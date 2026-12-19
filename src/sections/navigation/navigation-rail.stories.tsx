@@ -31,9 +31,28 @@ function NavigationRailDemo() {
       <NavigationRail
         header={<Logo name="Ametista" variant="mark" size="sm" />}
         items={[
-          { id: 'home', label: 'Home', icon: <Home aria-hidden="true" className="size-5" />, active: active === 'home', onClick: () => setActive('home') },
-          { id: 'projects', label: 'Projects', icon: <FolderKanban aria-hidden="true" className="size-5" />, active: active === 'projects', onClick: () => setActive('projects') },
-          { id: 'docs', label: 'Guides', icon: <BookOpen aria-hidden="true" className="size-5" />, badge: <Badge>2</Badge>, active: active === 'docs', onClick: () => setActive('docs') },
+          {
+            id: 'home',
+            label: 'Home',
+            icon: <Home aria-hidden="true" className="size-5" />,
+            active: active === 'home',
+            onClick: () => setActive('home'),
+          },
+          {
+            id: 'projects',
+            label: 'Projects',
+            icon: <FolderKanban aria-hidden="true" className="size-5" />,
+            active: active === 'projects',
+            onClick: () => setActive('projects'),
+          },
+          {
+            id: 'docs',
+            label: 'Guides',
+            icon: <BookOpen aria-hidden="true" className="size-5" />,
+            badge: <Badge>2</Badge>,
+            active: active === 'docs',
+            onClick: () => setActive('docs'),
+          },
         ]}
         footer={
           <Button variant="tertiary" size="sm" aria-label="Settings">

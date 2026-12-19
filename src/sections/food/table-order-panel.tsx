@@ -370,7 +370,12 @@ export interface KdsOrderCardProps {
 
 const KDS_STATUS_META: Record<
   KdsOrderStatus,
-  { label: string; nextStatus?: KdsOrderStatus; nextLabel?: string; tone: 'neutral' | 'warning' | 'success' | 'primary' }
+  {
+    label: string
+    nextStatus?: KdsOrderStatus
+    nextLabel?: string
+    tone: 'neutral' | 'warning' | 'success' | 'primary'
+  }
 > = {
   new: {
     label: 'Novo',
@@ -466,9 +471,7 @@ export function KdsOrderCard({
                   {`${item.quantity}x ${item.name}`}
                 </Span>
                 {item.modifiers && item.modifiers.length > 0 ? (
-                  <Span className="pl-4 text-xs text-am-muted">
-                    {item.modifiers.join(' • ')}
-                  </Span>
+                  <Span className="pl-4 text-xs text-am-muted">{item.modifiers.join(' • ')}</Span>
                 ) : null}
                 {item.notes ? (
                   <Box className="pl-4">

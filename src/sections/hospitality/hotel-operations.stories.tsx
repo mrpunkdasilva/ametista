@@ -1,10 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Box } from '../../primitives'
-import {
-  GuestFolioCard,
-  HotelFrontDeskPanel,
-  HousekeepingBoard,
-} from './index'
+import { GuestFolioCard, HotelFrontDeskPanel, HousekeepingBoard } from './index'
 
 const meta: Meta = {
   title: 'Solutions/Hospitality/Hotel PMS Operations',

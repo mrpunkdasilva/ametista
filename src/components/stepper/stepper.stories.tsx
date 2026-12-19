@@ -49,13 +49,7 @@ export const Vertical: Story = {
 
 function InteractiveStepper(args: React.ComponentProps<typeof Stepper>) {
   const [step, setStep] = useState(1)
-  return (
-    <Stepper
-      {...args}
-      currentStep={step}
-      onStepClick={(index) => setStep(index)}
-    />
-  )
+  return <Stepper {...args} currentStep={step} onStepClick={(index) => setStep(index)} />
 }
 
 export const Interactive: Story = {

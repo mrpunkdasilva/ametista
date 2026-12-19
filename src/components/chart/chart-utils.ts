@@ -94,7 +94,12 @@ export function defaultFormatValue(value: number): string {
   return value.toLocaleString()
 }
 
-export function polarToCartesian(cx: number, cy: number, radius: number, angleInRadians: number): Point {
+export function polarToCartesian(
+  cx: number,
+  cy: number,
+  radius: number,
+  angleInRadians: number,
+): Point {
   return {
     x: cx + radius * Math.cos(angleInRadians),
     y: cy + radius * Math.sin(angleInRadians),
@@ -208,8 +213,7 @@ export function getInteractiveProps(
   onInspect: (next: ActiveInspection | null) => void,
   seriesIndex?: number,
 ) {
-  const target: ActiveInspection =
-    seriesIndex !== undefined ? { index, seriesIndex } : { index }
+  const target: ActiveInspection = seriesIndex !== undefined ? { index, seriesIndex } : { index }
 
   return {
     tabIndex: 0,
@@ -247,13 +251,7 @@ export function computeTreemapLayout(
 
   const results: TreemapRect[] = []
 
-  function partition(
-    slice: typeof items,
-    rx: number,
-    ry: number,
-    rw: number,
-    rh: number,
-  ) {
+  function partition(slice: typeof items, rx: number, ry: number, rw: number, rh: number) {
     if (slice.length === 0) return
     if (slice.length === 1) {
       results.push({

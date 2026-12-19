@@ -2,11 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
-import {
-  GuestFolioCard,
-  HotelFrontDeskPanel,
-  HousekeepingBoard,
-} from './index'
+import { GuestFolioCard, HotelFrontDeskPanel, HousekeepingBoard } from './index'
 
 describe('Hospitality PMS Operations', () => {
   it('filters Room Rack by floor, checks in/out, toggles maintenance, and passes axe-core in HotelFrontDeskPanel', async () => {

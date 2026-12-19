@@ -44,19 +44,9 @@ export function PageShell({
           maxWidthClasses[maxWidth],
         )}
       >
-        {sidebar ? (
-          <Aside className="w-full shrink-0 lg:w-64">
-            {sidebar}
-          </Aside>
-        ) : null}
-        <Main className={cn('min-w-0 flex-1', mainClassName)}>
-          {children}
-        </Main>
-        {aside ? (
-          <Aside className="w-full shrink-0 lg:w-72">
-            {aside}
-          </Aside>
-        ) : null}
+        {sidebar ? <Aside className="w-full shrink-0 lg:w-64">{sidebar}</Aside> : null}
+        <Main className={cn('min-w-0 flex-1', mainClassName)}>{children}</Main>
+        {aside ? <Aside className="w-full shrink-0 lg:w-72">{aside}</Aside> : null}
       </Box>
       {footer}
       {bottomNav}

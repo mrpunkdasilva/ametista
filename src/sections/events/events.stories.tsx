@@ -204,10 +204,7 @@ export const EventLandingAndTicketing: Story = {
 export const CheckInAndAttendeeList: Story = {
   name: 'CheckInValidator & AttendeeList',
   render: () => (
-    <CheckInValidator
-      eventTitle="Festival Ametista Live 2026"
-      attendees={sampleAttendees}
-    />
+    <CheckInValidator eventTitle="Festival Ametista Live 2026" attendees={sampleAttendees} />
   ),
 }
 

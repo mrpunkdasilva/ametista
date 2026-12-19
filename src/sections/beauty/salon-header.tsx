@@ -8,7 +8,18 @@ import { Divider } from '../../components/divider/divider'
 import { Rating } from '../../components/rating/rating'
 import { Select, type SelectOption } from '../../components/select/select'
 import { cn } from '../../lib/cn'
-import { Box, Grid, Heading, Inline, List, ListItem, Region, Span, Stack, Text } from '../../primitives'
+import {
+  Box,
+  Grid,
+  Heading,
+  Inline,
+  List,
+  ListItem,
+  Region,
+  Span,
+  Stack,
+  Text,
+} from '../../primitives'
 
 export interface SalonOpeningHour {
   day: string
@@ -71,8 +82,7 @@ export function SalonHeader({
   onBranchChange,
   className,
 }: SalonHeaderProps) {
-  const activeBranch =
-    branches.find((branch) => branch.id === selectedBranchId) ?? branches[0]
+  const activeBranch = branches.find((branch) => branch.id === selectedBranchId) ?? branches[0]
 
   const branchOptions: SelectOption[] = branches.map((branch) => ({
     label: branch.neighborhood ? `${branch.name} — ${branch.neighborhood}` : branch.name,
@@ -86,10 +96,7 @@ export function SalonHeader({
           className="h-48 w-full bg-am-surface-muted sm:h-64"
           topLeft={
             activeBranch ? (
-              <Badge
-                tone={activeBranch.isOpen ? 'success' : 'neutral'}
-                appearance="solid"
-              >
+              <Badge tone={activeBranch.isOpen ? 'success' : 'neutral'} appearance="solid">
                 {activeBranch.isOpen ? 'Open now' : 'Closed'}
                 {activeBranch.nextSlotLabel ? ` • ${activeBranch.nextSlotLabel}` : ''}
               </Badge>
@@ -147,9 +154,7 @@ export function SalonHeader({
                     <Span className="text-sm font-semibold text-am-foreground">
                       {rating.toFixed(1)}
                     </Span>
-                    <Span className="text-sm text-am-muted">
-                      ({reviewCount} reviews)
-                    </Span>
+                    <Span className="text-sm text-am-muted">({reviewCount} reviews)</Span>
                   </Inline>
                   {activeBranch ? (
                     <Inline space={1.5} align="center" className="text-sm text-am-muted">

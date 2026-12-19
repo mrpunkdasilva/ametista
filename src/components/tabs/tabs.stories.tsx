@@ -8,7 +8,11 @@ const meta = {
   args: {
     label: 'Product details',
     items: [
-      { value: 'description', label: 'Description', content: 'Composition and usage instructions.' },
+      {
+        value: 'description',
+        label: 'Description',
+        content: 'Composition and usage instructions.',
+      },
       { value: 'delivery', label: 'Delivery', content: 'Estimated time and delivery methods.' },
       { value: 'reviews', label: 'Reviews', content: 'Feedback from other customers.' },
     ],

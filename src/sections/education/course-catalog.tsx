@@ -138,12 +138,18 @@ export function CourseCatalog({
 
   const categoryOptions = useMemo<SelectOption[]>(() => {
     const unique = Array.from(new Set(courses.map((course) => course.category))).sort()
-    return [{ label: 'All categories', value: 'all' }, ...unique.map((c) => ({ label: c, value: c }))]
+    return [
+      { label: 'All categories', value: 'all' },
+      ...unique.map((c) => ({ label: c, value: c })),
+    ]
   }, [courses])
 
   const languageOptions = useMemo<SelectOption[]>(() => {
     const unique = Array.from(new Set(courses.map((course) => course.language))).sort()
-    return [{ label: 'All languages', value: 'all' }, ...unique.map((l) => ({ label: l, value: l }))]
+    return [
+      { label: 'All languages', value: 'all' },
+      ...unique.map((l) => ({ label: l, value: l })),
+    ]
   }, [courses])
 
   const comboboxOptions = useMemo<ComboboxOption[]>(
@@ -320,9 +326,7 @@ export function CourseCatalog({
                 label="Duration"
                 options={DURATION_OPTIONS}
                 value={selectedDuration}
-                onValueChange={(val) =>
-                  setSelectedDuration((val as CourseDurationBucket) ?? 'all')
-                }
+                onValueChange={(val) => setSelectedDuration((val as CourseDurationBucket) ?? 'all')}
               />
 
               <Select
@@ -370,7 +374,9 @@ export function CourseCatalog({
               <Article key={course.id} className="h-full">
                 <Card className="h-full justify-between">
                   <Card.MediaFrame
-                    topLeft={<Badge tone={LEVEL_TONES[course.level]}>{LEVEL_LABELS[course.level]}</Badge>}
+                    topLeft={
+                      <Badge tone={LEVEL_TONES[course.level]}>{LEVEL_LABELS[course.level]}</Badge>
+                    }
                     topRight={
                       course.hasCertificate ? (
                         <Badge tone="primary" appearance="solid">

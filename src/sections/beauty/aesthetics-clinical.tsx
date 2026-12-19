@@ -220,16 +220,15 @@ export function AestheticsClinical({
                         Digital Anamnesis — {procedureName}
                       </Heading>
                       <Text variant="body-small" color="muted">
-                        Complete your health screening before the session for safe protocol customization.
+                        Complete your health screening before the session for safe protocol
+                        customization.
                       </Text>
                     </Stack>
 
                     {hasContraindication ? (
-                      <Alert
-                        tone="warning"
-                        title="Potential contraindication flagged"
-                      >
-                        One or more clinical factors require specialist review before starting the procedure.
+                      <Alert tone="warning" title="Potential contraindication flagged">
+                        One or more clinical factors require specialist review before starting the
+                        procedure.
                       </Alert>
                     ) : null}
 
@@ -277,10 +276,7 @@ export function AestheticsClinical({
                       hint="Optional: attach dermatology reports or before photos."
                     />
 
-                    <Alert
-                      tone="info"
-                      title="Pre & Post-Procedure Care"
-                    >
+                    <Alert tone="info" title="Pre & Post-Procedure Care">
                       {careInstructions.join(' • ')}
                     </Alert>
 
@@ -314,10 +310,7 @@ export function AestheticsClinical({
                     </Inline>
 
                     {anamnesisSaved ? (
-                      <Alert
-                        tone="success"
-                        title="Anamnesis & consent recorded"
-                      >
+                      <Alert tone="success" title="Anamnesis & consent recorded">
                         Your specialist will review your clinical screening prior to the session.
                       </Alert>
                     ) : null}
@@ -394,19 +387,14 @@ export function AestheticsClinical({
                             : `Exceeds 21-day window (${Number.isNaN(parsedDays) ? 0 : parsedDays} days) — full set recommended.`}
                         </Text>
                       </Stack>
-                      <Badge
-                        tone={maintenanceEligible ? 'success' : 'warning'}
-                        appearance="solid"
-                      >
+                      <Badge tone={maintenanceEligible ? 'success' : 'warning'} appearance="solid">
                         {maintenanceEligible ? 'Maintenance Eligible' : 'Full Set Required'}
                       </Badge>
                     </Box>
 
-                    <Alert
-                      tone="info"
-                      title="Retention Care Guide"
-                    >
-                      Keep lashes dry for the first 24 hours, avoid oil-based or biphasic makeup removers, and brush gently daily.
+                    <Alert tone="info" title="Retention Care Guide">
+                      Keep lashes dry for the first 24 hours, avoid oil-based or biphasic makeup
+                      removers, and brush gently daily.
                     </Alert>
 
                     <Inline className="w-full justify-end">
@@ -429,10 +417,7 @@ export function AestheticsClinical({
                     </Inline>
 
                     {lashSaved ? (
-                      <Alert
-                        tone="success"
-                        title="Mapping sheet saved"
-                      >
+                      <Alert tone="success" title="Mapping sheet saved">
                         {`Curl ${lashCurl} • ${lashThickness} • ${quadrantSizes}`}
                       </Alert>
                     ) : null}
@@ -514,10 +499,7 @@ export function AestheticsClinical({
                     </Inline>
 
                     {tattooSubmitted ? (
-                      <Alert
-                        tone="success"
-                        title="Quote request sent"
-                      >
+                      <Alert tone="success" title="Quote request sent">
                         Our studio artist will reply with an estimate and session duration.
                       </Alert>
                     ) : null}
@@ -546,9 +528,7 @@ export function AestheticsClinical({
                             key={complaint}
                             label={complaint}
                             checked={podologyComplaints.includes(complaint)}
-                            onChange={(e) =>
-                              toggleComplaint(complaint, e.target.checked)
-                            }
+                            onChange={(e) => toggleComplaint(complaint, e.target.checked)}
                           />
                         ))}
                       </Grid>
@@ -561,10 +541,7 @@ export function AestheticsClinical({
                       onChange={(e) => setPodologyNotes(e.target.value)}
                     />
 
-                    <Alert
-                      tone="info"
-                      title="Preventive Monthly Return"
-                    >
+                    <Alert tone="info" title="Preventive Monthly Return">
                       Podology maintenance is recommended every 30 days to prevent recurrence.
                     </Alert>
 
@@ -592,10 +569,7 @@ export function AestheticsClinical({
                     </Inline>
 
                     {podologySaved ? (
-                      <Alert
-                        tone="success"
-                        title="Podology triage recorded"
-                      >
+                      <Alert tone="success" title="Podology triage recorded">
                         {`Selected focus: ${podologyComplaints.join(', ')}`}
                       </Alert>
                     ) : null}

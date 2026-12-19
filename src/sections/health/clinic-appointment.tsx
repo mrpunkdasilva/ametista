@@ -242,12 +242,7 @@ export function ClinicAppointmentFlow({
                 />
 
                 <Grid columns={{ mobile: 1, tablet: 2 }} space={4}>
-                  <DatePicker
-                    label="Data da consulta"
-                    value={date}
-                    onChange={setDate}
-                    required
-                  />
+                  <DatePicker label="Data da consulta" value={date} onChange={setDate} required />
 
                   <Stack space={2}>
                     <Text variant="body-small" className="font-medium">
@@ -275,9 +270,7 @@ export function ClinicAppointmentFlow({
                 </Grid>
 
                 <Inline className="justify-end">
-                  <Button onClick={handleNextFromSchedule}>
-                    Continuar para triagem
-                  </Button>
+                  <Button onClick={handleNextFromSchedule}>Continuar para triagem</Button>
                 </Inline>
               </Stack>
             ) : null}
@@ -328,9 +321,7 @@ export function ClinicAppointmentFlow({
                   <Button variant="secondary" onClick={() => setStep(0)}>
                     Voltar
                   </Button>
-                  <Button onClick={handleNextFromTriage}>
-                    Revisar e confirmar
-                  </Button>
+                  <Button onClick={handleNextFromTriage}>Revisar e confirmar</Button>
                 </Inline>
               </Stack>
             ) : null}
@@ -338,10 +329,7 @@ export function ClinicAppointmentFlow({
             {step === 2 ? (
               <Stack space={5}>
                 {confirmed ? (
-                  <Alert
-                    tone="success"
-                    title="Consulta confirmada"
-                  >
+                  <Alert tone="success" title="Consulta confirmada">
                     {`Agendamento realizado para ${currentSubmission.date} às ${currentSubmission.timeSlot}.`}
                   </Alert>
                 ) : null}
@@ -351,18 +339,14 @@ export function ClinicAppointmentFlow({
                     <Heading level={3} className="text-base font-semibold">
                       Resumo do agendamento
                     </Heading>
-                    <Text variant="body-small">
-                      {`Profissional: ${doctorName} (${specialty})`}
-                    </Text>
+                    <Text variant="body-small">{`Profissional: ${doctorName} (${specialty})`}</Text>
                     <Text variant="body-small">
                       {`Modalidade: ${modality === 'telehealth' ? 'Teleconsulta' : `Presencial — ${unit}`}`}
                     </Text>
                     <Text variant="body-small">
                       {`Data e horário: ${currentSubmission.date} às ${timeSlot}`}
                     </Text>
-                    <Text variant="body-small">
-                      {`Paciente: ${currentSubmission.patientName}`}
-                    </Text>
+                    <Text variant="body-small">{`Paciente: ${currentSubmission.patientName}`}</Text>
                     <Text variant="body-small" color="muted">
                       {`Queixa principal: ${currentSubmission.triage.chiefComplaint}`}
                     </Text>

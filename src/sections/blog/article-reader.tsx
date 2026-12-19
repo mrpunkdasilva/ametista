@@ -175,13 +175,7 @@ export function BlogArticleLayout({
   return (
     <Region aria-label={article.title} className={className}>
       <Stack space={6}>
-        <Box
-          background="surface"
-          border
-          radius="lg"
-          padding={3}
-          className="sticky top-2 z-20"
-        >
+        <Box background="surface" border radius="lg" padding={3} className="sticky top-2 z-20">
           <Inline space={4} align="center" wrap className="justify-between">
             {onBack ? (
               <Button
@@ -421,13 +415,7 @@ export function BlogArticleLayout({
                 </Card.Header>
                 <Card.Content>
                   {newsletterSubscribed ? (
-                    <Box
-                      role="status"
-                      background="muted"
-                      radius="md"
-                      padding={3}
-                      border
-                    >
+                    <Box role="status" background="muted" radius="md" padding={3} border>
                       <Inline space={2} align="center">
                         <CheckCircleIcon
                           aria-hidden="true"

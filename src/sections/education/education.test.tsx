@@ -2,18 +2,10 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
-import {
-  AssignmentSubmission,
-  CertificateViewer,
-  QuizEngine,
-} from './assessments-and-certificates'
+import { AssignmentSubmission, CertificateViewer, QuizEngine } from './assessments-and-certificates'
 import { CourseCatalog, SyllabusLanding } from './course-catalog'
 import { CoursePlayerLayout, LessonQnA } from './course-player'
-import {
-  InstructorStudio,
-  LiveCohorts,
-  StudentProgressDashboard,
-} from './dashboards-and-cohorts'
+import { InstructorStudio, LiveCohorts, StudentProgressDashboard } from './dashboards-and-cohorts'
 
 describe('Education Section', () => {
   it('filters courses by certificate and triggers onSelectCourse in CourseCatalog', async () => {
@@ -93,7 +85,12 @@ describe('Education Section', () => {
             title: 'Type-Level Programming',
             durationLabel: '1h 10m',
             lessons: [
-              { id: 'l1', title: 'Discriminated Unions', durationLabel: '14:00', isFreePreview: true },
+              {
+                id: 'l1',
+                title: 'Discriminated Unions',
+                durationLabel: '14:00',
+                isFreePreview: true,
+              },
               { id: 'l2', title: 'Template Literals', durationLabel: '18:00' },
             ],
           },
@@ -123,7 +120,9 @@ describe('Education Section', () => {
           {
             id: 'm1',
             title: 'Foundations',
-            lessons: [{ id: 'l1', title: 'Semantic Landmarks', durationLabel: '10:00', completed: false }],
+            lessons: [
+              { id: 'l1', title: 'Semantic Landmarks', durationLabel: '10:00', completed: false },
+            ],
           },
         ]}
         onToggleLessonComplete={onToggleLessonComplete}
@@ -132,7 +131,10 @@ describe('Education Section', () => {
     )
 
     await user.click(screen.getByRole('button', { name: 'Play lesson' }))
-    expect(screen.getByRole('button', { name: 'Pause lesson' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Pause lesson' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
 
     await user.click(screen.getByRole('checkbox', { name: 'Mark Semantic Landmarks completed' }))
     expect(onToggleLessonComplete).toHaveBeenCalledWith('l1', true)
@@ -160,7 +162,14 @@ describe('Education Section', () => {
             authorName: 'Ana',
             upvotes: 5,
             replies: [
-              { id: 'r1', authorName: 'Elena', authorRole: 'instructor', body: 'Reply', createdAt: '1h ago', isAccepted: true },
+              {
+                id: 'r1',
+                authorName: 'Elena',
+                authorRole: 'instructor',
+                body: 'Reply',
+                createdAt: '1h ago',
+                isAccepted: true,
+              },
             ],
           },
           {
@@ -250,7 +259,10 @@ describe('Education Section', () => {
       </>,
     )
 
-    await user.type(screen.getByLabelText('External repository or demo URL'), 'https://github.com/acme/repo')
+    await user.type(
+      screen.getByLabelText('External repository or demo URL'),
+      'https://github.com/acme/repo',
+    )
     await user.click(screen.getByRole('button', { name: 'Submit assignment' }))
     expect(onSubmit).toHaveBeenCalledTimes(1)
 
@@ -296,13 +308,38 @@ describe('Education Section', () => {
           metrics={[{ id: 'm1', label: 'Weekly Hours', value: '6h' }]}
           weeklyStudyHours={[{ label: 'Mon', value: 2 }]}
           badges={[{ id: 'b1', title: 'Streak', earnedAt: 'Today' }]}
-          gradebook={[{ id: 'g1', subject: 'React', scoreLabel: '95%', status: 'approved', progressPercent: 100 }]}
+          gradebook={[
+            {
+              id: 'g1',
+              subject: 'React',
+              scoreLabel: '95%',
+              status: 'approved',
+              progressPercent: 100,
+            },
+          ]}
         />
         <InstructorStudio
           courseTitle="React Design Systems"
           revenueMetrics={[{ id: 'r1', label: 'Revenue', value: '$5,000' }]}
-          curriculum={[{ id: 'd1', title: 'Module 1', releaseRule: 'Immediate', attachmentsCount: 2, published: true }]}
-          students={[{ id: 'st1', name: 'Alex', email: 'alex@test.com', progressPercent: 80, lastActiveLabel: '1h ago', status: 'active' }]}
+          curriculum={[
+            {
+              id: 'd1',
+              title: 'Module 1',
+              releaseRule: 'Immediate',
+              attachmentsCount: 2,
+              published: true,
+            },
+          ]}
+          students={[
+            {
+              id: 'st1',
+              name: 'Alex',
+              email: 'alex@test.com',
+              progressPercent: 80,
+              lastActiveLabel: '1h ago',
+              status: 'active',
+            },
+          ]}
           retentionData={[{ label: 'L1', value: 100 }]}
         />
       </>,

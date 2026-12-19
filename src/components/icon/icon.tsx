@@ -86,11 +86,7 @@ export function createAmetistaIcon(
 ): IconComponent {
   const { viewBox = '0 0 24 24', defaultFilled = false } = options
 
-  function AmetistaSvgIcon({
-    className,
-    strokeWidth = 1.75,
-    ...props
-  }: IconComponentProps) {
+  function AmetistaSvgIcon({ className, strokeWidth = 1.75, ...props }: IconComponentProps) {
     return (
       <svg
         xmlns="http://www.w3.org/2000/svg"

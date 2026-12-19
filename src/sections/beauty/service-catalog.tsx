@@ -9,7 +9,18 @@ import { Input } from '../../components/input/input'
 import { Progress } from '../../components/progress/progress'
 import { Select, type SelectOption } from '../../components/select/select'
 import { cn } from '../../lib/cn'
-import { Box, Grid, Heading, Inline, List, ListItem, Region, Span, Stack, Text } from '../../primitives'
+import {
+  Box,
+  Grid,
+  Heading,
+  Inline,
+  List,
+  ListItem,
+  Region,
+  Span,
+  Stack,
+  Text,
+} from '../../primitives'
 
 export type BeautyServiceCategory =
   | 'Hair'
@@ -177,9 +188,7 @@ export function ServiceCard({
 
         <Box className="flex flex-wrap items-center justify-between gap-3 border-t border-am-border pt-4">
           <Stack space={0}>
-            {service.isStartingPrice ? (
-              <Span className="text-xs text-am-muted">From</Span>
-            ) : null}
+            {service.isStartingPrice ? <Span className="text-xs text-am-muted">From</Span> : null}
             <Span className="text-lg font-bold text-am-foreground">
               {formatPrice(effectivePrice)}
             </Span>
@@ -279,7 +288,8 @@ export function ServiceCatalog({
     return services.filter((service) => {
       if (category !== 'All' && service.category !== category) return false
       if (query) {
-        const haystack = `${service.name} ${service.description ?? ''} ${service.category}`.toLowerCase()
+        const haystack =
+          `${service.name} ${service.description ?? ''} ${service.category}`.toLowerCase()
         if (!haystack.includes(query)) return false
       }
       if (durationFilter === '30' && service.durationMinutes > 30) return false

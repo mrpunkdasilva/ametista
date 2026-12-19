@@ -77,9 +77,7 @@ export function DosageSchedule({
                   <Text variant="body-small" className="font-semibold text-am-foreground">
                     {item.period} • {item.time}
                   </Text>
-                  <Text variant="caption">
-                    {item.dose}
-                  </Text>
+                  <Text variant="caption">{item.dose}</Text>
                 </Box>
               </Inline>
 

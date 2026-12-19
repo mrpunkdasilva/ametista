@@ -195,9 +195,7 @@ function ScheduledEventsDemo() {
       onCancel={(id, reason) =>
         setEvents((prev) =>
           prev.map((item) =>
-            item.id === id
-              ? { ...item, status: 'cancelled', cancellationReason: reason }
-              : item,
+            item.id === id ? { ...item, status: 'cancelled', cancellationReason: reason } : item,
           ),
         )
       }

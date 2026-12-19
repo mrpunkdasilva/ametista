@@ -6,18 +6,9 @@ import type { TimelineItem } from '../../components/timeline/timeline'
 import { Stack, Text } from '../../primitives'
 import { Section } from '../layouts/section'
 import { formatAccountingCurrency } from './accounting-meta'
-import {
-  CompanyOpeningTracker,
-  FinancialSnapshot,
-} from './company-and-financials'
-import {
-  MonthlyDocumentDropzone,
-  type DocumentChecklistItem,
-} from './monthly-documents'
-import {
-  TaxObligationsCalendar,
-  type TaxObligationItem,
-} from './tax-obligations'
+import { CompanyOpeningTracker, FinancialSnapshot } from './company-and-financials'
+import { MonthlyDocumentDropzone, type DocumentChecklistItem } from './monthly-documents'
+import { TaxObligationsCalendar, type TaxObligationItem } from './tax-obligations'
 
 const meta: Meta = {
   title: 'Solutions/Accounting/Accounting & BPO Portal',

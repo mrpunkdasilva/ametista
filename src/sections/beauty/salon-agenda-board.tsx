@@ -20,18 +20,25 @@ import { Select, type SelectOption } from '../../components/select/select'
 import { Tabs } from '../../components/tabs/tabs'
 import { Textarea } from '../../components/textarea/textarea'
 import { cn } from '../../lib/cn'
-import { Box, Grid, Heading, Inline, List, ListItem, Region, Span, Stack, Text } from '../../primitives'
+import {
+  Box,
+  Grid,
+  Heading,
+  Inline,
+  List,
+  ListItem,
+  Region,
+  Span,
+  Stack,
+  Text,
+} from '../../primitives'
 import { MetricStrip } from '../data/metric-strip'
 import type { StatCardProps } from '../data/stat-card'
 
 export type AgendaViewRange = 'day' | 'week' | 'month'
 export type AgendaGrouping = 'specialist' | 'room'
 export type AgendaAppointmentStatus =
-  | 'confirmed'
-  | 'arrived'
-  | 'in-service'
-  | 'completed'
-  | 'no-show'
+  'confirmed' | 'arrived' | 'in-service' | 'completed' | 'no-show'
 
 export interface AgendaBlock {
   id: string
@@ -227,8 +234,7 @@ export function SalonAgendaBoard({
                       <Grid columns={{ mobile: 1, tablet: 2, desktop: 3 }} space={4}>
                         {activeColumns.map((column) => {
                           const columnBlocks = blocks.filter(
-                            (block) =>
-                              block.columnId === column.id || grouping === 'room',
+                            (block) => block.columnId === column.id || grouping === 'room',
                           )
                           return (
                             <Card key={column.id} variant="outlined">
@@ -256,7 +262,10 @@ export function SalonAgendaBoard({
                                           className="rounded-am-md border border-dashed border-am-border bg-am-surface-muted p-3"
                                         >
                                           <Inline space={2} align="center">
-                                            <Coffee aria-hidden="true" className="size-4 text-am-muted" />
+                                            <Coffee
+                                              aria-hidden="true"
+                                              className="size-4 text-am-muted"
+                                            />
                                             <Stack space={0}>
                                               <Span className="text-xs font-semibold text-am-foreground">
                                                 {block.title}
@@ -273,8 +282,17 @@ export function SalonAgendaBoard({
                                           className="rounded-am-md border border-am-border bg-am-surface p-3"
                                         >
                                           <Stack space={1.5}>
-                                            <Inline space={2} align="center" wrap className="w-full justify-between">
-                                              <Inline space={1} align="center" className="text-xs text-am-muted">
+                                            <Inline
+                                              space={2}
+                                              align="center"
+                                              wrap
+                                              className="w-full justify-between"
+                                            >
+                                              <Inline
+                                                space={1}
+                                                align="center"
+                                                className="text-xs text-am-muted"
+                                              >
                                                 <Clock aria-hidden="true" className="size-3" />
                                                 <Span>{block.timeRange}</Span>
                                               </Inline>
@@ -340,16 +358,11 @@ export function SalonAgendaBoard({
                             <Checkbox
                               label="Explicit double-booking override (allow overlapping slot)"
                               checked={doubleBookingOverride}
-                              onChange={(e) =>
-                                setDoubleBookingOverride(e.target.checked)
-                              }
+                              onChange={(e) => setDoubleBookingOverride(e.target.checked)}
                             />
 
                             {doubleBookingOverride ? (
-                              <Alert
-                                tone="warning"
-                                title="Double-booking override enabled"
-                              >
+                              <Alert tone="warning" title="Double-booking override enabled">
                                 This appointment will be flagged as an intentional schedule overlap.
                               </Alert>
                             ) : null}
@@ -381,10 +394,7 @@ export function SalonAgendaBoard({
                       </Heading>
 
                       {lowStockItems.length > 0 ? (
-                        <Alert
-                          tone="warning"
-                          title="Low cabin/retail stock alert"
-                        >
+                        <Alert tone="warning" title="Low cabin/retail stock alert">
                           {`Restock needed for: ${lowStockItems
                             .map((item) => `${item.name} (${item.remainingStock} left)`)
                             .join(', ')}`}
@@ -471,9 +481,7 @@ export function SalonAgendaBoard({
                             <Span className="font-medium">${commissionAmount.toFixed(2)}</Span>
                           </Inline>
                           <Inline space={2} align="center" className="w-full justify-between">
-                            <Span className="font-semibold text-am-foreground">
-                              Total with tip
-                            </Span>
+                            <Span className="font-semibold text-am-foreground">Total with tip</Span>
                             <Span className="text-base font-bold text-am-primary">
                               ${(itemsSubtotal + parsedTip).toFixed(2)}
                             </Span>
@@ -492,10 +500,7 @@ export function SalonAgendaBoard({
                       </Inline>
 
                       {checkoutClosed ? (
-                        <Alert
-                          tone="success"
-                          title="Checkout finalized"
-                        >
+                        <Alert tone="success" title="Checkout finalized">
                           Stock quantities updated and specialist commission recorded.
                         </Alert>
                       ) : null}

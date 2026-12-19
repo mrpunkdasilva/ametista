@@ -100,7 +100,9 @@ describe('Opala Accelerators (Section 11)', () => {
       />,
     )
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Kit Térmico Premium' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Kit Térmico Premium' }),
+    ).toBeInTheDocument()
     expect(screen.getByText('Frete fixo regional')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Comprar no checkout seguro/i })).toHaveAttribute(
       'href',

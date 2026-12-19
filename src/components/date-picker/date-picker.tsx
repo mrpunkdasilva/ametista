@@ -256,7 +256,10 @@ function CalendarGrid({
                 'inline-flex size-8 items-center justify-center rounded-am-md text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-am-focus',
                 isSelected && 'bg-am-primary font-semibold text-am-primary-fg',
                 !isSelected && isInRange && 'bg-am-primary/15 text-am-foreground',
-                !isSelected && !isInRange && !isDisabled && 'text-am-foreground hover:bg-am-surface-muted',
+                !isSelected &&
+                  !isInRange &&
+                  !isDisabled &&
+                  'text-am-foreground hover:bg-am-surface-muted',
                 !isSelected && isToday && 'border border-am-primary',
                 isDisabled && 'cursor-not-allowed text-am-muted opacity-40',
               )}

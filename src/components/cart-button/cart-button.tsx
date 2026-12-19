@@ -45,7 +45,8 @@ export function CartButton({
 }: CartButtonProps) {
   const totalCount = items.reduce((sum, item) => sum + item.quantity, 0)
   const resolvedLabel =
-    label ?? (totalCount > 0 ? `${title} (${totalCount} ${totalCount === 1 ? 'item' : 'itens'})` : title)
+    label ??
+    (totalCount > 0 ? `${title} (${totalCount} ${totalCount === 1 ? 'item' : 'itens'})` : title)
 
   return (
     <PopoverPrimitive.Root>
@@ -139,7 +140,9 @@ export function CartButton({
                             size="sm"
                             variant="tertiary"
                             onClick={() => onRemoveItem(item.id)}
-                            icon={<TrashIcon aria-hidden="true" className="size-3.5 text-am-danger" />}
+                            icon={
+                              <TrashIcon aria-hidden="true" className="size-3.5 text-am-danger" />
+                            }
                           />
                         ) : null}
                       </Inline>
@@ -153,22 +156,13 @@ export function CartButton({
                     wrap={false}
                     className="mt-3 justify-between border-t border-am-border pt-3 text-sm"
                   >
-                    <Span className="text-sm font-medium text-am-muted">
-                      Total
-                    </Span>
-                    <Span className="text-base font-bold text-am-foreground">
-                      {total}
-                    </Span>
+                    <Span className="text-sm font-medium text-am-muted">Total</Span>
+                    <Span className="text-base font-bold text-am-foreground">{total}</Span>
                   </Inline>
                 ) : null}
 
                 {onCheckout ? (
-                  <Button
-                    variant="primary"
-                    size="md"
-                    onClick={onCheckout}
-                    className="mt-3 w-full"
-                  >
+                  <Button variant="primary" size="md" onClick={onCheckout} className="mt-3 w-full">
                     {checkoutLabel}
                   </Button>
                 ) : null}

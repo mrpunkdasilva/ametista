@@ -249,7 +249,9 @@ describe('Events Section & EventsDomain', () => {
       subtotalAddOns: 3200,
       totalAmount: 47450,
     })
-    expect(screen.getByRole('button', { name: /Copiar orçamento para WhatsApp/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /Copiar orçamento para WhatsApp/i }),
+    ).toBeInTheDocument()
 
     await expectNoA11yViolations(container)
   })

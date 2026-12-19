@@ -55,9 +55,19 @@ const pizzaCrusts = [
 ]
 
 const pizzaFlavors = [
-  { id: 'margherita', name: 'Margherita', description: 'Molho, mussarela e manjericão', priceDelta: 0 },
+  {
+    id: 'margherita',
+    name: 'Margherita',
+    description: 'Molho, mussarela e manjericão',
+    priceDelta: 0,
+  },
   { id: 'calabresa', name: 'Calabresa', description: 'Calabresa fatiada e cebola', priceDelta: 4 },
-  { id: 'parma', name: 'Parma com Rúcula', description: 'Presunto de Parma e rúcula', priceDelta: 12 },
+  {
+    id: 'parma',
+    name: 'Parma com Rúcula',
+    description: 'Presunto de Parma e rúcula',
+    priceDelta: 12,
+  },
 ]
 
 const acaiSizes = [

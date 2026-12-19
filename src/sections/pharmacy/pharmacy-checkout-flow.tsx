@@ -230,8 +230,7 @@ export function PharmacyCheckoutFlow({
   const resolvedTotal = totalOverride ?? resolvedSubtotal
 
   const handleQuantityChange =
-    onQuantityChange ??
-    (controlledItems === undefined && cart ? cart.updateQuantity : undefined)
+    onQuantityChange ?? (controlledItems === undefined && cart ? cart.updateQuantity : undefined)
 
   const handleFilesChange = (nextFiles: UploadedFileItem[]) => {
     setUploadedFiles(nextFiles)
@@ -291,13 +290,7 @@ export function PharmacyCheckoutFlow({
             </Text>
           </Stack>
 
-          <Box
-            padding={4}
-            radius="md"
-            border
-            background="muted"
-            className="w-full text-left"
-          >
+          <Box padding={4} radius="md" border background="muted" className="w-full text-left">
             <Stack space={2}>
               <Inline space={2} align="center" wrap={false}>
                 <PackageCheck aria-hidden="true" className="size-4 shrink-0 text-am-primary" />
@@ -370,9 +363,7 @@ export function PharmacyCheckoutFlow({
                         {prescriptionStepTitle}
                       </Heading>
                     </Inline>
-                    {isPrescriptionRequired ? (
-                      <Badge tone="warning">Obrigatória</Badge>
-                    ) : null}
+                    {isPrescriptionRequired ? <Badge tone="warning">Obrigatória</Badge> : null}
                   </Inline>
 
                   {showPrescriptionToggle ? (

@@ -3,10 +3,7 @@ export {
   type DarfCarneLeaoCalculatorProps,
   type DarfGeneratedPayload,
 } from './darf-carne-leao'
-export {
-  IrpfStatusTracker,
-  type IrpfStatusTrackerProps,
-} from './irpf-status-tracker'
+export { IrpfStatusTracker, type IrpfStatusTrackerProps } from './irpf-status-tracker'
 export {
   MalhaFinaAndCndPanel,
   type FederalCndCertificate,

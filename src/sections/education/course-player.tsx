@@ -163,8 +163,7 @@ export function CoursePlayerLayout({
     const q = transcriptQuery.trim().toLowerCase()
     if (!q) return transcript
     return transcript.filter(
-      (cue) =>
-        cue.text.toLowerCase().includes(q) || cue.timestampLabel.toLowerCase().includes(q),
+      (cue) => cue.text.toLowerCase().includes(q) || cue.timestampLabel.toLowerCase().includes(q),
     )
   }, [transcript, transcriptQuery])
 
@@ -633,9 +632,7 @@ export function LessonQnA({
     return questions.filter((item) => {
       if (filterUnanswered && item.replies.length > 0) return false
       if (!q) return true
-      return (
-        item.title.toLowerCase().includes(q) || item.body.toLowerCase().includes(q)
-      )
+      return item.title.toLowerCase().includes(q) || item.body.toLowerCase().includes(q)
     })
   }, [questions, filterUnanswered, searchQuery])
 
@@ -798,10 +795,7 @@ export function LessonQnA({
                       {question.replies.length > 0 ? (
                         <Stack space={2.5} className="border-t border-am-border pt-3">
                           {question.replies.map((reply) => (
-                            <Box
-                              key={reply.id}
-                              className="rounded-am-md bg-am-surface-muted p-3"
-                            >
+                            <Box key={reply.id} className="rounded-am-md bg-am-surface-muted p-3">
                               <Stack space={1.5}>
                                 <Inline align="center" wrap className="justify-between">
                                   <Inline space={2} align="center">

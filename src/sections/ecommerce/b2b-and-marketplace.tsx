@@ -27,17 +27,7 @@ import { Select } from '../../components/select/select'
 import { Tabs } from '../../components/tabs/tabs'
 import { Textarea } from '../../components/textarea/textarea'
 import { cn } from '../../lib/cn'
-import {
-  Box,
-  Grid,
-  Heading,
-  Inline,
-  List,
-  ListItem,
-  Region,
-  Stack,
-  Text,
-} from '../../primitives'
+import { Box, Grid, Heading, Inline, List, ListItem, Region, Stack, Text } from '../../primitives'
 
 export type EcommerceCurrencyCode = 'BRL' | 'USD' | 'EUR'
 
@@ -212,7 +202,10 @@ export function B2BCorporatePortal({
                 </Heading>
                 <List aria-label="Matriz de pedido rápido por SKU" className="space-y-2">
                   {skuRows.map((row) => (
-                    <ListItem key={row.sku} className="rounded-am-md border border-am-border bg-am-surface p-2.5">
+                    <ListItem
+                      key={row.sku}
+                      className="rounded-am-md border border-am-border bg-am-surface p-2.5"
+                    >
                       <Inline align="center" className="justify-between gap-2">
                         <Stack space={0} className="min-w-0 flex-1">
                           <Text variant="caption" className="font-semibold">
@@ -299,7 +292,10 @@ export function MarketplaceAndSubscriptions({
   const activeCurrency = controlledCurrency ?? currency
 
   return (
-    <Region aria-label="Marketplace Multi-Vendedor e Assinaturas" className={cn('w-full', className)}>
+    <Region
+      aria-label="Marketplace Multi-Vendedor e Assinaturas"
+      className={cn('w-full', className)}
+    >
       <Box padding={5} background="surface" radius="lg" border>
         <Stack space={5}>
           <Inline align="center" className="flex-wrap justify-between gap-3">
@@ -396,15 +392,16 @@ export function MarketplaceAndSubscriptions({
                 </Heading>
                 <List aria-label="Grupos do carrinho por vendedor" className="space-y-2">
                   {splitCartGroups.map((group) => (
-                    <ListItem key={group.sellerId} className="rounded-am-md border border-am-border p-3">
+                    <ListItem
+                      key={group.sellerId}
+                      className="rounded-am-md border border-am-border p-3"
+                    >
                       <Stack space={1.5}>
                         <Inline className="justify-between gap-2">
                           <Text variant="caption" className="font-semibold">
                             Vendido por: {group.sellerName}
                           </Text>
-                          <Badge tone="neutral">
-                            {group.shippingLabel}
-                          </Badge>
+                          <Badge tone="neutral">{group.shippingLabel}</Badge>
                         </Inline>
                         {group.items.map((item) => (
                           <Inline key={item.id} className="justify-between text-xs">
@@ -467,7 +464,9 @@ export function MarketplaceAndSubscriptions({
                       }
                     >
                       <PauseCircle aria-hidden="true" className="size-3.5" />
-                      {subscriptionStatus === 'paused' ? 'Reativar assinatura' : 'Pausar assinatura'}
+                      {subscriptionStatus === 'paused'
+                        ? 'Reativar assinatura'
+                        : 'Pausar assinatura'}
                     </Button>
                     <Button
                       size="sm"

@@ -89,10 +89,7 @@ export function Carousel({
       aria-roledescription="carrossel"
       aria-label={ariaLabel}
       radius="lg"
-      className={cn(
-        'relative flex w-full flex-col gap-3',
-        className,
-      )}
+      className={cn('relative flex w-full flex-col gap-3', className)}
     >
       <Box
         role="group"

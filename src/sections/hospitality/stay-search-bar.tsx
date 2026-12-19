@@ -40,12 +40,28 @@ export interface StayCategoryOption {
 }
 
 export const STAY_CATEGORIES: readonly StayCategoryOption[] = [
-  { id: 'oceanfront', label: 'Oceanfront', icon: <Waves aria-hidden="true" className="size-3.5" /> },
+  {
+    id: 'oceanfront',
+    label: 'Oceanfront',
+    icon: <Waves aria-hidden="true" className="size-3.5" />,
+  },
   { id: 'pousadas', label: 'Pousadas', icon: <Home aria-hidden="true" className="size-3.5" /> },
-  { id: 'apartments', label: 'Apartments', icon: <Building2 aria-hidden="true" className="size-3.5" /> },
-  { id: 'penthouses', label: 'Penthouses', icon: <Sparkles aria-hidden="true" className="size-3.5" /> },
+  {
+    id: 'apartments',
+    label: 'Apartments',
+    icon: <Building2 aria-hidden="true" className="size-3.5" />,
+  },
+  {
+    id: 'penthouses',
+    label: 'Penthouses',
+    icon: <Sparkles aria-hidden="true" className="size-3.5" />,
+  },
   { id: 'pool', label: 'Pool', icon: <Waves aria-hidden="true" className="size-3.5" /> },
-  { id: 'pet-friendly', label: 'Pet-friendly', icon: <PawPrint aria-hidden="true" className="size-3.5" /> },
+  {
+    id: 'pet-friendly',
+    label: 'Pet-friendly',
+    icon: <PawPrint aria-hidden="true" className="size-3.5" />,
+  },
   { id: 'breakfast', label: 'Breakfast', icon: <Coffee aria-hidden="true" className="size-3.5" /> },
   { id: 'parking', label: 'Parking', icon: <Car aria-hidden="true" className="size-3.5" /> },
 ]
@@ -279,9 +295,7 @@ export function StaySearchBar({
             maxDate={maxDate}
             error={rangeError}
             hint={
-              !rangeError && minNights
-                ? `Minimum ${minNights} nights in high season`
-                : undefined
+              !rangeError && minNights ? `Minimum ${minNights} nights in high season` : undefined
             }
           />
 
@@ -344,13 +358,7 @@ export function StaySearchBar({
         </Grid>
 
         <Box className="flex items-center justify-between gap-3 border-t border-am-border pt-3">
-          <Inline
-            space={2}
-            wrap
-            role="group"
-            aria-label="Stay categories"
-            className="flex-1"
-          >
+          <Inline space={2} wrap role="group" aria-label="Stay categories" className="flex-1">
             {categories.map((category) => {
               const active = currentCategories.includes(category.id)
               return (

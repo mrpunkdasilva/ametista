@@ -10,7 +10,11 @@ const meta = {
     defaultValue: 'pickup',
     options: [
       { label: 'Store pickup', value: 'pickup', description: 'Free · Ready in 2h' },
-      { label: 'Standard delivery', value: 'standard', description: '$8.00 · 2 to 3 business days' },
+      {
+        label: 'Standard delivery',
+        value: 'standard',
+        description: '$8.00 · 2 to 3 business days',
+      },
       { label: 'Express delivery', value: 'express', description: '$16.00 · Same day' },
       {
         label: 'Scheduled',

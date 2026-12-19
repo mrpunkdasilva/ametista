@@ -74,12 +74,7 @@ export function InsuranceSelector({
   )
 
   return (
-    <Box
-      className={cn(
-        'rounded-xl border border-am-border bg-am-surface p-4',
-        className,
-      )}
-    >
+    <Box className={cn('rounded-xl border border-am-border bg-am-surface p-4', className)}>
       <Stack space={3}>
         <Inline space={3} align="center" wrap className="justify-between">
           <Stack space={0.5}>
@@ -91,11 +86,7 @@ export function InsuranceSelector({
             </Text>
           </Stack>
 
-          <Box
-            role="group"
-            aria-label="Tipo de atendimento"
-            className="flex flex-wrap gap-2"
-          >
+          <Box role="group" aria-label="Tipo de atendimento" className="flex flex-wrap gap-2">
             <Button
               size="sm"
               variant={billingMode === 'all' ? 'primary' : 'secondary'}
@@ -291,11 +282,7 @@ export function DoctorDirectory({
                   <Card.Content className="flex flex-1 flex-col justify-between gap-4 p-5">
                     <Stack space={3}>
                       <Inline space={3} align="center">
-                        <Avatar
-                          src={doctor.avatarSrc}
-                          alt={doctor.name}
-                          size="lg"
-                        />
+                        <Avatar src={doctor.avatarSrc} alt={doctor.name} size="lg" />
                         <Stack space={1} className="min-w-0">
                           <Heading level={3} className="text-base font-semibold">
                             {doctor.name}
@@ -367,10 +354,7 @@ export function DoctorDirectory({
                           </Inline>
                         )}
 
-                        <Button
-                          className="w-full"
-                          onClick={() => onSelectDoctor?.(doctor)}
-                        >
+                        <Button className="w-full" onClick={() => onSelectDoctor?.(doctor)}>
                           Agendar consulta
                         </Button>
                       </Stack>

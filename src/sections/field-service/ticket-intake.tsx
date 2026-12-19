@@ -196,9 +196,7 @@ export function TicketIntakeForm({
   const [attachments, setAttachments] = useState<UploadedFileItem[]>([])
   const [fulfillmentMode, setFulfillmentMode] = useState<ServiceFulfillmentMode>('drop-off')
   const [visitDate, setVisitDate] = useState<string | undefined>(defaultDate)
-  const [timeWindow, setTimeWindow] = useState<string>(
-    availableTimeWindows[0] ?? '08:00 - 10:00',
-  )
+  const [timeWindow, setTimeWindow] = useState<string>(availableTimeWindows[0] ?? '08:00 - 10:00')
   const [address, setAddress] = useState('')
   const [customerName, setCustomerName] = useState('')
   const [customerPhone, setCustomerPhone] = useState('')

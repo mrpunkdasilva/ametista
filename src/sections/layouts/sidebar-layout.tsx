@@ -56,15 +56,9 @@ function SidebarNavList({
               </Span>
             ) : null}
             {!collapsed ? (
-              <Span className="min-w-0 flex-1 truncate text-left">
-                {item.label}
-              </Span>
+              <Span className="min-w-0 flex-1 truncate text-left">{item.label}</Span>
             ) : null}
-            {!collapsed && item.badge ? (
-              <Span className="shrink-0">
-                {item.badge}
-              </Span>
-            ) : null}
+            {!collapsed && item.badge ? <Span className="shrink-0">{item.badge}</Span> : null}
           </>
         )
 
@@ -165,9 +159,7 @@ export function SidebarLayout({
       </Aside>
 
       <Box className="flex min-w-0 flex-1 flex-col">
-        <LandmarkHeader
-          className="flex h-16 items-center justify-between gap-3 border-b border-am-border bg-am-surface px-4 lg:px-6"
-        >
+        <LandmarkHeader className="flex h-16 items-center justify-between gap-3 border-b border-am-border bg-am-surface px-4 lg:px-6">
           <Box className="flex items-center gap-3 lg:hidden">
             <Drawer
               title="Navegação"
@@ -202,9 +194,7 @@ export function SidebarLayout({
           ) : null}
         </LandmarkHeader>
 
-        <Main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
-          {children}
-        </Main>
+        <Main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">{children}</Main>
       </Box>
     </Box>
   )

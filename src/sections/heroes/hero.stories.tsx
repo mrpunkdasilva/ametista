@@ -33,7 +33,8 @@ export const Centered: Story = {
         </Hero.Eyebrow>
         <Hero.Title>Accessible interfaces with rhythm and consistency</Hero.Title>
         <Hero.Description>
-          Build digital products with WCAG 2.2 AA tested components, semantic tokens, and native multi-theme support.
+          Build digital products with WCAG 2.2 AA tested components, semantic tokens, and native
+          multi-theme support.
         </Hero.Description>
         <Hero.Actions>
           <Button variant="primary" size="lg">
@@ -56,7 +57,8 @@ export const Split: Story = {
         <Hero.Eyebrow>New version</Hero.Eyebrow>
         <Hero.Title>Production-ready navigation and layouts</Hero.Title>
         <Hero.Description>
-          Combine Header, TopNavigation, HamburgerMenu, AvatarMenu, and Footer to assemble complete applications in minutes.
+          Combine Header, TopNavigation, HamburgerMenu, AvatarMenu, and Footer to assemble complete
+          applications in minutes.
         </Hero.Description>
         <Hero.Actions>
           <Button variant="primary" size="lg">
@@ -109,7 +111,8 @@ export const GradientWithStats: Story = {
         </Hero.Announcement>
         <Hero.Title>Scale your product on a solid foundation</Hero.Title>
         <Hero.Description>
-          Audited components, predictable tokens, and living documentation for engineering and design teams.
+          Audited components, predictable tokens, and living documentation for engineering and
+          design teams.
         </Hero.Description>
         <Hero.Actions>
           <Button variant="primary" size="lg">
@@ -232,13 +235,18 @@ export const BackgroundImageWithShadow: Story = {
         <Hero.Eyebrow className="text-white/80">Next-gen Platform</Hero.Eyebrow>
         <Hero.Title className="text-white">Built for high-contrast hero banners</Hero.Title>
         <Hero.Description className="text-white/85">
-          Combine a full-bleed background image with an accessible shadow overlay so headlines stay crisp.
+          Combine a full-bleed background image with an accessible shadow overlay so headlines stay
+          crisp.
         </Hero.Description>
         <Hero.Actions>
           <Button variant="primary" size="lg">
             Get started
           </Button>
-          <Button variant="secondary" size="lg" className="border-white/40 bg-transparent text-white hover:bg-white/10">
+          <Button
+            variant="secondary"
+            size="lg"
+            className="border-white/40 bg-transparent text-white hover:bg-white/10"
+          >
             Learn more
           </Button>
         </Hero.Actions>

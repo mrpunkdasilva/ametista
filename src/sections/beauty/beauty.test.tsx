@@ -83,9 +83,7 @@ describe('Beauty Sections', () => {
     const { container } = render(
       <ServiceCatalog
         services={services}
-        packages={[
-          { id: 'p1', name: 'Drainage 5x', usedSessions: 3, totalSessions: 5 },
-        ]}
+        packages={[{ id: 'p1', name: 'Drainage 5x', usedSessions: 3, totalSessions: 5 }]}
       />,
     )
 
@@ -159,7 +157,13 @@ describe('Beauty Sections', () => {
       <AppointmentSlotPicker
         selectedDate="2026-12-18"
         slots={[
-          { id: 's1', time: '09:30', period: 'morning', available: true, offPeakDiscountLabel: '10% OFF' },
+          {
+            id: 's1',
+            time: '09:30',
+            period: 'morning',
+            available: true,
+            offPeakDiscountLabel: '10% OFF',
+          },
           { id: 's2', time: '11:00', period: 'morning', available: false },
         ]}
         onSelectSlot={onSelectSlot}
@@ -195,9 +199,7 @@ describe('Beauty Sections', () => {
     const user = userEvent.setup()
     const onSubmitAnamnesis = vi.fn()
 
-    const { container } = render(
-      <AestheticsClinical onSubmitAnamnesis={onSubmitAnamnesis} />,
-    )
+    const { container } = render(<AestheticsClinical onSubmitAnamnesis={onSubmitAnamnesis} />)
 
     await user.click(screen.getByRole('checkbox', { name: /Pregnancy or lactation/i }))
     expect(screen.getByText('Potential contraindication flagged')).toBeInTheDocument()
@@ -227,7 +229,12 @@ describe('Beauty Sections', () => {
           },
         ]}
         homeCareProducts={[
-          { id: 'hc1', name: 'Silk Shampoo', recommendedFor: 'After Blowout', priceLabel: '$32.00' },
+          {
+            id: 'hc1',
+            name: 'Silk Shampoo',
+            recommendedFor: 'After Blowout',
+            priceLabel: '$32.00',
+          },
         ]}
         reviews={[
           {

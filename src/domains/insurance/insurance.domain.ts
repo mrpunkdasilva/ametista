@@ -67,10 +67,7 @@ export function calculateInstallmentValue(
 }
 
 /** Calculates the broker commission amount from a net premium and commission percentage. */
-export function calculateBrokerCommission(
-  premium: number,
-  commissionRatePercent: number,
-): number {
+export function calculateBrokerCommission(premium: number, commissionRatePercent: number): number {
   return Math.max(0, (premium * commissionRatePercent) / 100)
 }
 

@@ -51,10 +51,7 @@ export interface MortgageSimulatorCardProps {
   defaultTermYears?: number
   defaultAnnualInterestRate?: number
   defaultSystem?: AmortizationSystem
-  onApplySimulation?: (
-    input: MortgageSimulationInput,
-    result: MortgageSimulationResult,
-  ) => void
+  onApplySimulation?: (input: MortgageSimulationInput, result: MortgageSimulationResult) => void
   className?: string
 }
 
@@ -189,8 +186,7 @@ export function calculateMortgageSimulation(
   const safePropertyValue = Math.max(0, input.propertyValue)
   const safeDownPayment = Math.min(safePropertyValue, Math.max(0, input.downPayment))
   const financedAmount = Math.max(0, safePropertyValue - safeDownPayment)
-  const downPaymentPercent =
-    safePropertyValue > 0 ? (safeDownPayment / safePropertyValue) * 100 : 0
+  const downPaymentPercent = safePropertyValue > 0 ? (safeDownPayment / safePropertyValue) * 100 : 0
   const months = Math.max(1, Math.round(input.termYears * 12))
   const monthlyRate = Math.max(0, input.annualInterestRate) / 100 / 12
 
@@ -450,10 +446,7 @@ export function VisitScheduler({
           </Inline>
 
           {confirmed ? (
-            <Alert
-              tone="success"
-              title="Visita agendada com sucesso"
-            >
+            <Alert tone="success" title="Visita agendada com sucesso">
               {confirmed.modality === 'video' ? 'Tour por vídeo' : 'Visita presencial'} confirmado
               para {confirmed.date} às {confirmed.timeSlot}. Nosso corretor entrará em contato pelo
               telefone {confirmed.visitorPhone}.
@@ -481,9 +474,7 @@ export function VisitScheduler({
             <Stack space={2}>
               <Inline space={1.5} align="center">
                 <ClockIcon className="size-4 text-am-muted" />
-                <Text className="text-sm font-medium text-am-foreground">
-                  Horário disponível
-                </Text>
+                <Text className="text-sm font-medium text-am-foreground">Horário disponível</Text>
               </Inline>
               <Inline space={2} wrap role="group" aria-label="Horários disponíveis">
                 {availableTimeSlots.map((slot) => {
@@ -565,9 +556,9 @@ export function CreditProposalFlow({
 
   const step1Valid = Boolean(
     applicantName.trim() &&
-      applicantEmail.trim() &&
-      applicantDocument.trim() &&
-      Number(proposedAmount) > 0,
+    applicantEmail.trim() &&
+    applicantDocument.trim() &&
+    Number(proposedAmount) > 0,
   )
   const step2Valid = consentAccepted
 
@@ -590,7 +581,10 @@ export function CreditProposalFlow({
   }
 
   return (
-    <Region aria-label={`Proposta e envio de documentos para ${propertyTitle}`} className={cn('w-full', className)}>
+    <Region
+      aria-label={`Proposta e envio de documentos para ${propertyTitle}`}
+      className={cn('w-full', className)}
+    >
       <Card className="p-5">
         <Stack space={5}>
           <Inline align="center" wrap className="justify-between gap-2">
@@ -656,11 +650,7 @@ export function CreditProposalFlow({
               </Grid>
 
               <Inline className="justify-end">
-                <Button
-                  variant="primary"
-                  disabled={!step1Valid}
-                  onClick={() => setCurrentStep(1)}
-                >
+                <Button variant="primary" disabled={!step1Valid} onClick={() => setCurrentStep(1)}>
                   Avançar para documentos
                 </Button>
               </Inline>

@@ -43,11 +43,7 @@ describe('DataTable', () => {
     const onSortChange = vi.fn()
 
     render(
-      <DataTable
-        data={sampleProducts.slice(0, 3)}
-        columns={columns}
-        onSortChange={onSortChange}
-      />,
+      <DataTable data={sampleProducts.slice(0, 3)} columns={columns} onSortChange={onSortChange} />,
     )
 
     const getFirstRowName = () => {

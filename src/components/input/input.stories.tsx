@@ -28,11 +28,7 @@ export const VariantsAndSizes: Story = {
       <Input label="Small size (sm)" size="sm" placeholder="Compact text" />
       <Input label="Default size (md)" size="md" placeholder="Standard text" />
       <Input label="Large size (lg)" size="lg" placeholder="Featured text" />
-      <Input
-        label="Filled variant (filled)"
-        variant="filled"
-        placeholder="Soft surface"
-      />
+      <Input label="Filled variant (filled)" variant="filled" placeholder="Soft surface" />
     </div>
   ),
 }

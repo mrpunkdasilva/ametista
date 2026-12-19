@@ -65,11 +65,7 @@ export const PricingPlans: Story = {
           description: 'Dedicated governance and SLA.',
           monthlyPrice: '$79',
           yearlyPrice: '$790',
-          features: [
-            'SSO and audit logs',
-            'Multi-brand tokens',
-            'Team onboarding & training',
-          ],
+          features: ['SSO and audit logs', 'Multi-brand tokens', 'Team onboarding & training'],
           ctaLabel: 'Contact sales',
         },
       ]}
@@ -149,7 +145,8 @@ export const FrequentlyAskedQuestions: Story = {
         {
           value: 'a11y',
           title: 'Do components follow WCAG 2.2 AA?',
-          content: 'Yes. All patterns go through automated accessibility audits and keyboard testing.',
+          content:
+            'Yes. All patterns go through automated accessibility audits and keyboard testing.',
         },
         {
           value: 'react',

@@ -102,12 +102,7 @@ export function WebMenuCatalog({
         }
 
         const matchingItems = category.items.filter((item) => {
-          const haystack = [
-            item.name,
-            item.description,
-            item.volume,
-            ...(item.tags ?? []),
-          ]
+          const haystack = [item.name, item.description, item.volume, ...(item.tags ?? [])]
             .filter(Boolean)
             .join(' ')
             .toLowerCase()
@@ -120,7 +115,10 @@ export function WebMenuCatalog({
           items: matchingItems,
         }
       })
-      .filter((category) => category.items.length > 0 || (Boolean(category.extrasSlot) && !normalizedQuery))
+      .filter(
+        (category) =>
+          category.items.length > 0 || (Boolean(category.extrasSlot) && !normalizedQuery),
+      )
   }, [categories, normalizedQuery, selectedCategoryId])
 
   const totalMatchingItems = useMemo(
@@ -135,13 +133,7 @@ export function WebMenuCatalog({
 
   return (
     <Stack space={6} className={cn('w-full min-w-0', className)}>
-      <LandmarkHeader
-        padding={5}
-        background="surface"
-        radius="lg"
-        border
-        className="shadow-am-sm"
-      >
+      <LandmarkHeader padding={5} background="surface" radius="lg" border className="shadow-am-sm">
         <Stack space={4}>
           <Inline align="start" space={4} className="justify-between">
             <Stack space={1.5} className="min-w-0 flex-1">
@@ -310,9 +302,7 @@ export function WebMenuCatalog({
       )}
 
       {extrasSlot ? (
-        <Region aria-label="Personalização e serviços adicionais">
-          {extrasSlot}
-        </Region>
+        <Region aria-label="Personalização e serviços adicionais">{extrasSlot}</Region>
       ) : null}
     </Stack>
   )

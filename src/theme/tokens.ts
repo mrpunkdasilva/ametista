@@ -70,7 +70,9 @@ export function tokensToCssVars(tokens?: ThemeTokens): CSSProperties {
   if (!tokens) return {}
   const vars: Record<string, string> = {}
 
-  for (const [key, value] of Object.entries(tokens) as Array<[keyof ThemeTokens, string | undefined]>) {
+  for (const [key, value] of Object.entries(tokens) as Array<
+    [keyof ThemeTokens, string | undefined]
+  >) {
     if (value !== undefined) {
       vars[TOKEN_TO_CSS_VAR[key]] = value
     }
@@ -112,7 +114,8 @@ export const fontPresets: Record<
   },
   mono: {
     fontSans: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
-    fontDisplay: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    fontDisplay:
+      "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
     fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   },
 }

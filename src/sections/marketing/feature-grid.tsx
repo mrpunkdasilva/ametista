@@ -44,7 +44,7 @@ export function FeatureGrid({
   return (
     <Region className={cn('w-full py-12', className)}>
       <Stack space={10} className="mx-auto max-w-6xl px-4 sm:px-6">
-        {(eyebrow || title || description) ? (
+        {eyebrow || title || description ? (
           <Stack space={2} className="max-w-2xl">
             {eyebrow ? (
               <Span className="text-xs font-semibold tracking-wider text-am-primary uppercase">

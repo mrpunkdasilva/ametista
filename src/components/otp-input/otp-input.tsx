@@ -1,11 +1,5 @@
 import { AlertCircleIcon } from '../icon'
-import {
-  useId,
-  useRef,
-  useState,
-  type ClipboardEvent,
-  type KeyboardEvent,
-} from 'react'
+import { useId, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react'
 import { cn } from '../../lib/cn'
 
 export interface OtpInputProps {

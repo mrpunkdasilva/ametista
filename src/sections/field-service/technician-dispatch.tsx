@@ -122,8 +122,7 @@ export function TechnicianDispatchBoard({
   const [selectedTechnician, setSelectedTechnician] = useState<string>('all')
   const [selectedNeighborhood, setSelectedNeighborhood] = useState<string>('all')
   const [activeClosingVisitId, setActiveClosingVisitId] = useState<string | null>(null)
-  const [draftChecklist, setDraftChecklist] =
-    useState<DraftChecklistState>(INITIAL_DRAFT_CHECKLIST)
+  const [draftChecklist, setDraftChecklist] = useState<DraftChecklistState>(INITIAL_DRAFT_CHECKLIST)
 
   const technicianOptions: SelectOption[] = useMemo(() => {
     const unique = new Map<string, string>()
@@ -226,9 +225,7 @@ export function TechnicianDispatchBoard({
 
     setVisits((prev) =>
       prev.map((item) =>
-        item.id === visitId
-          ? { ...item, status: 'completed', closingChecklist: checklist }
-          : item,
+        item.id === visitId ? { ...item, status: 'completed', closingChecklist: checklist } : item,
       ),
     )
     setActiveClosingVisitId(null)

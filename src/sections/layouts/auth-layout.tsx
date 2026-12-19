@@ -38,7 +38,11 @@ export function AuthLayout({
           <Box className="mx-auto w-full max-w-md space-y-6">
             {brand ? <Box>{brand}</Box> : null}
             <Stack space={2}>
-              <Heading level={1} variant="title-2" className="text-2xl font-bold tracking-tight sm:text-3xl">
+              <Heading
+                level={1}
+                variant="title-2"
+                className="text-2xl font-bold tracking-tight sm:text-3xl"
+              >
                 {title}
               </Heading>
               {description ? (

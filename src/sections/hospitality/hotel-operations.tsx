@@ -135,9 +135,9 @@ export function HotelFrontDeskPanel({
 }: HotelFrontDeskPanelProps) {
   const [selectedFloor, setSelectedFloor] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState('')
-  const [localStatusOverrides, setLocalStatusOverrides] = useState<
-    Record<string, HotelRoomStatus>
-  >({})
+  const [localStatusOverrides, setLocalStatusOverrides] = useState<Record<string, HotelRoomStatus>>(
+    {},
+  )
   const [completedMovements, setCompletedMovements] = useState<Record<string, boolean>>({})
 
   const effectiveRooms = rooms.map((room) => ({
@@ -439,9 +439,7 @@ export function HotelFrontDeskPanel({
                                   size="sm"
                                   variant="secondary"
                                   onClick={() => handleCheckOut(room.id)}
-                                  startIcon={
-                                    <LogOutIcon aria-hidden="true" className="size-3.5" />
-                                  }
+                                  startIcon={<LogOutIcon aria-hidden="true" className="size-3.5" />}
                                 >
                                   Check out
                                 </Button>
@@ -648,7 +646,11 @@ export function GuestFolioCard({
             <Stack space={0.5}>
               <Inline space={2} align="center">
                 <ReceiptIcon aria-hidden="true" className="size-5 text-am-primary" />
-                <Heading id={headingId} level={3} className="text-lg font-semibold text-am-foreground">
+                <Heading
+                  id={headingId}
+                  level={3}
+                  className="text-lg font-semibold text-am-foreground"
+                >
                   Guest Folio — {folioNumber}
                 </Heading>
               </Inline>
@@ -1106,9 +1108,7 @@ export function HousekeepingBoard({
                               size="sm"
                               variant={linen.restocked ? 'primary' : 'secondary'}
                               aria-pressed={linen.restocked}
-                              onClick={() =>
-                                handleToggleLinen(room.id, linen.id, !linen.restocked)
-                              }
+                              onClick={() => handleToggleLinen(room.id, linen.id, !linen.restocked)}
                               startIcon={
                                 linen.restocked ? (
                                   <CheckIcon aria-hidden="true" className="size-3.5" />

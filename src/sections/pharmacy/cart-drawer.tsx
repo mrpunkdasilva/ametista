@@ -199,7 +199,9 @@ export function CartDrawer({
                         icon={<Minus aria-hidden="true" className="size-3.5" />}
                         variant="secondary"
                         size="sm"
-                        onClick={() => handleQuantityChange(item.id, Math.max(0, item.quantity - 1))}
+                        onClick={() =>
+                          handleQuantityChange(item.id, Math.max(0, item.quantity - 1))
+                        }
                       />
                       <Box className="flex min-w-6 justify-center">
                         <Span className="text-xs font-semibold text-am-foreground">

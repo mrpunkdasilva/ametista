@@ -23,7 +23,13 @@ export default meta
 
 type Story = StoryObj<typeof SidebarNavigation>
 
-function SidebarDemo({ collapsed = false, withSubmenus = false }: { collapsed?: boolean; withSubmenus?: boolean }) {
+function SidebarDemo({
+  collapsed = false,
+  withSubmenus = false,
+}: {
+  collapsed?: boolean
+  withSubmenus?: boolean
+}) {
   const [active, setActive] = useState('overview')
   return (
     <div className="mx-auto max-w-xs p-6 sm:p-8">
@@ -35,7 +41,13 @@ function SidebarDemo({ collapsed = false, withSubmenus = false }: { collapsed?: 
               id: 'main',
               title: 'Main',
               items: [
-                { id: 'overview', label: 'Overview', icon: <Home aria-hidden="true" className="size-4" />, active: active === 'overview', onClick: () => setActive('overview') },
+                {
+                  id: 'overview',
+                  label: 'Overview',
+                  icon: <Home aria-hidden="true" className="size-4" />,
+                  active: active === 'overview',
+                  onClick: () => setActive('overview'),
+                },
                 ...(withSubmenus
                   ? [
                       {
@@ -43,21 +55,50 @@ function SidebarDemo({ collapsed = false, withSubmenus = false }: { collapsed?: 
                         label: 'Catalog',
                         icon: <Package aria-hidden="true" className="size-4" />,
                         children: [
-                          { id: 'meds', label: 'Medications', active: active === 'meds', onClick: () => setActive('meds') },
-                          { id: 'dermo', label: 'Skincare', active: active === 'dermo', onClick: () => setActive('dermo') },
+                          {
+                            id: 'meds',
+                            label: 'Medications',
+                            active: active === 'meds',
+                            onClick: () => setActive('meds'),
+                          },
+                          {
+                            id: 'dermo',
+                            label: 'Skincare',
+                            active: active === 'dermo',
+                            onClick: () => setActive('dermo'),
+                          },
                         ],
                       },
                     ]
                   : []),
-                { id: 'reports', label: 'Reports', icon: <BarChart3 aria-hidden="true" className="size-4" />, badge: <Badge>12</Badge>, active: active === 'reports', onClick: () => setActive('reports') },
+                {
+                  id: 'reports',
+                  label: 'Reports',
+                  icon: <BarChart3 aria-hidden="true" className="size-4" />,
+                  badge: <Badge>12</Badge>,
+                  active: active === 'reports',
+                  onClick: () => setActive('reports'),
+                },
               ],
             },
             {
               id: 'workspace',
               title: 'Team',
               items: [
-                { id: 'members', label: 'Members', icon: <Users aria-hidden="true" className="size-4" />, active: active === 'members', onClick: () => setActive('members') },
-                { id: 'settings', label: 'Settings', icon: <Settings aria-hidden="true" className="size-4" />, active: active === 'settings', onClick: () => setActive('settings') },
+                {
+                  id: 'members',
+                  label: 'Members',
+                  icon: <Users aria-hidden="true" className="size-4" />,
+                  active: active === 'members',
+                  onClick: () => setActive('members'),
+                },
+                {
+                  id: 'settings',
+                  label: 'Settings',
+                  icon: <Settings aria-hidden="true" className="size-4" />,
+                  active: active === 'settings',
+                  onClick: () => setActive('settings'),
+                },
               ],
             },
           ]}

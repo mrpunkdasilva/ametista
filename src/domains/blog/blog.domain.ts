@@ -77,13 +77,7 @@ export function filterBlogPosts(
       return true
     }
 
-    const searchable = [
-      post.title,
-      post.excerpt,
-      post.category,
-      post.author.name,
-      ...post.tags,
-    ]
+    const searchable = [post.title, post.excerpt, post.category, post.author.name, ...post.tags]
       .join(' ')
       .toLowerCase()
 

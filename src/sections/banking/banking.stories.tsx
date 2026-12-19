@@ -208,12 +208,7 @@ export const BalanceAndQuickActions: Story = {
 export const LimitAndPixKeys: Story = {
   render: () => (
     <div className="mx-auto grid max-w-5xl items-start gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_1.2fr]">
-      <CreditLimitCard
-        used={3450}
-        limit={10000}
-        currentInvoice="$1,890.40"
-        dueDate="May 15"
-      />
+      <CreditLimitCard used={3450} limit={10000} currentInvoice="$1,890.40" dueDate="May 15" />
       <div className="flex flex-col gap-3">
         <PixKeyCard keyType="CPF" keyValue="123.456.789-00" />
         <PixKeyCard keyType="E-mail" keyValue="maria.oliveira@example.com" />

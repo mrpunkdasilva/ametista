@@ -37,10 +37,35 @@ function BottomNavDemo({
         variant={variant}
         showLabels={showLabels}
         items={[
-          { id: 'home', label: 'Home', icon: <Home aria-hidden="true" className="size-5" />, active: active === 'home', onClick: () => setActive('home') },
-          { id: 'explore', label: 'Explore', icon: <Compass aria-hidden="true" className="size-5" />, active: active === 'explore', onClick: () => setActive('explore') },
-          { id: 'search', label: 'Search', icon: <Search aria-hidden="true" className="size-5" />, active: active === 'search', onClick: () => setActive('search') },
-          { id: 'profile', label: 'Profile', icon: <User aria-hidden="true" className="size-5" />, badge: <Badge>2</Badge>, active: active === 'profile', onClick: () => setActive('profile') },
+          {
+            id: 'home',
+            label: 'Home',
+            icon: <Home aria-hidden="true" className="size-5" />,
+            active: active === 'home',
+            onClick: () => setActive('home'),
+          },
+          {
+            id: 'explore',
+            label: 'Explore',
+            icon: <Compass aria-hidden="true" className="size-5" />,
+            active: active === 'explore',
+            onClick: () => setActive('explore'),
+          },
+          {
+            id: 'search',
+            label: 'Search',
+            icon: <Search aria-hidden="true" className="size-5" />,
+            active: active === 'search',
+            onClick: () => setActive('search'),
+          },
+          {
+            id: 'profile',
+            label: 'Profile',
+            icon: <User aria-hidden="true" className="size-5" />,
+            badge: <Badge>2</Badge>,
+            active: active === 'profile',
+            onClick: () => setActive('profile'),
+          },
         ]}
       />
     </div>

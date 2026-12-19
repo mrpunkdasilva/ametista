@@ -151,9 +151,7 @@ export function MenuItemCard({
           </Badge>
         ) : null}
         {volume ? <Badge tone="neutral">{volume}</Badge> : null}
-        {!available && layout === 'horizontal' ? (
-          <Badge tone="danger">Esgotado</Badge>
-        ) : null}
+        {!available && layout === 'horizontal' ? <Badge tone="danger">Esgotado</Badge> : null}
       </Inline>
     )
   }
@@ -185,7 +183,10 @@ export function MenuItemCard({
                 ) : null}
               </Inline>
 
-              <Heading level={3} className="text-base leading-snug font-semibold text-am-foreground">
+              <Heading
+                level={3}
+                className="text-base leading-snug font-semibold text-am-foreground"
+              >
                 {name}
               </Heading>
 
@@ -217,14 +218,23 @@ export function MenuItemCard({
                   className="h-full w-full"
                 />
               ) : (
-                <Stack space={0} align="center" justify="center" className="h-full w-full text-am-muted">
+                <Stack
+                  space={0}
+                  align="center"
+                  justify="center"
+                  className="h-full w-full text-am-muted"
+                >
                   <UtensilsCrossed aria-hidden="true" className="size-7" />
                 </Stack>
               )}
             </Box>
           </Box>
 
-          <Inline align="center" space={3} className="w-full justify-between border-t border-am-border pt-3">
+          <Inline
+            align="center"
+            space={3}
+            className="w-full justify-between border-t border-am-border pt-3"
+          >
             <Stack space={0} className="min-w-0">
               {originalPrice ? (
                 <Span className="whitespace-nowrap text-xs leading-4 text-am-muted line-through">
@@ -317,11 +327,7 @@ export function MenuItemCard({
           ) : null}
         </Stack>
 
-        <Inline
-          align="end"
-          space={3}
-          className="justify-between border-t border-am-border pt-4"
-        >
+        <Inline align="end" space={3} className="justify-between border-t border-am-border pt-4">
           <Stack space={0} className="min-w-0">
             {originalPrice ? (
               <Span className="whitespace-nowrap text-xs leading-4 text-am-muted line-through">

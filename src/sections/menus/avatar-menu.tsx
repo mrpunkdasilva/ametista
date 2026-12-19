@@ -55,9 +55,7 @@ export function AvatarMenu({
           size={avatarSize}
         />
         {showName ? <Span className="max-w-32 truncate">{user.name}</Span> : null}
-        {showChevron ? (
-          <ChevronDown aria-hidden="true" className="size-4 text-am-muted" />
-        ) : null}
+        {showChevron ? <ChevronDown aria-hidden="true" className="size-4 text-am-muted" /> : null}
       </MenuPrimitive.Trigger>
       <MenuPrimitive.Portal>
         <MenuPrimitive.Positioner align={align} side={side} sideOffset={6} className="z-50">

@@ -342,7 +342,8 @@ export const AgencyLandingKitStory: Story = {
             name: 'Vitrine Express',
             price: 'R$ 1.490',
             deliveryWindow: '7 dias úteis',
-            description: 'Página SEO local com prova social e botão direto para WhatsApp ou checkout externo.',
+            description:
+              'Página SEO local com prova social e botão direto para WhatsApp ou checkout externo.',
             features: [
               'Domínio próprio e SEO local',
               'Prova social verificada',
@@ -354,7 +355,8 @@ export const AgencyLandingKitStory: Story = {
             name: 'Catálogo + /gestao',
             price: 'R$ 2.990',
             deliveryWindow: '14 dias úteis',
-            description: 'Catálogo sem login com sacola/orçamento WhatsApp e painel administrativo enxuto.',
+            description:
+              'Catálogo sem login com sacola/orçamento WhatsApp e painel administrativo enxuto.',
             features: [
               'Catálogo rápido sem cadastro',
               'Painel /gestao com CRUD e métricas',
@@ -367,7 +369,8 @@ export const AgencyLandingKitStory: Story = {
             name: 'Multiunidade Pro',
             price: 'R$ 4.490',
             deliveryWindow: '21 dias úteis',
-            description: 'Estrutura para múltiplas lojas, calculadoras técnicas e integrações sob medida.',
+            description:
+              'Estrutura para múltiplas lojas, calculadoras técnicas e integrações sob medida.',
             features: [
               'Seletor de lojas por região',
               'Calculadoras de m²/unidades',
@@ -380,7 +383,8 @@ export const AgencyLandingKitStory: Story = {
             id: 'proof-1',
             businessName: 'Farma Naldo',
             city: 'São Paulo, SP',
-            quote: 'Nossos clientes montam a sacola sem precisar criar senha e já chega tudo pronto no balcão.',
+            quote:
+              'Nossos clientes montam a sacola sem precisar criar senha e já chega tudo pronto no balcão.',
             resultBadge: 'Implantado em 10 dias',
           },
           {

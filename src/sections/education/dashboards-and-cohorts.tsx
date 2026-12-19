@@ -25,17 +25,7 @@ import { Input } from '../../components/input/input'
 import { Progress } from '../../components/progress/progress'
 import { Select, type SelectOption } from '../../components/select/select'
 import { cn } from '../../lib/cn'
-import {
-  Box,
-  Grid,
-  Heading,
-  Inline,
-  List,
-  ListItem,
-  Region,
-  Stack,
-  Text,
-} from '../../primitives'
+import { Box, Grid, Heading, Inline, List, ListItem, Region, Stack, Text } from '../../primitives'
 import { MetricStrip } from '../data/metric-strip'
 import type { StatCardProps } from '../data/stat-card'
 
@@ -144,7 +134,11 @@ export function LiveCohorts({
                   description="Clear the date filter to view all scheduled mentoring sessions."
                   action={
                     activeDate ? (
-                      <Button variant="secondary" size="sm" onClick={() => handleDateChange(undefined)}>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => handleDateChange(undefined)}
+                      >
                         Show all dates
                       </Button>
                     ) : undefined
@@ -169,11 +163,15 @@ export function LiveCohorts({
                                 </Badge>
                               ) : null}
                             </Inline>
-                            <Heading level={4} className="text-base font-semibold text-am-foreground">
+                            <Heading
+                              level={4}
+                              className="text-base font-semibold text-am-foreground"
+                            >
                               {session.title}
                             </Heading>
                             <Text variant="caption" color="muted">
-                              {session.dateIso} · {session.timeLabel} · Host: {session.instructorName}
+                              {session.dateIso} · {session.timeLabel} · Host:{' '}
+                              {session.instructorName}
                             </Text>
                           </Stack>
 

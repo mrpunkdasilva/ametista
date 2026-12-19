@@ -31,15 +31,35 @@ export const Default: Story = {
           {
             title: 'Platform',
             items: [
-              { id: 'ds', label: 'Design System', description: 'Tokens, themes, and components', icon: <Layers aria-hidden="true" className="size-4" /> },
-              { id: 'a11y', label: 'WCAG Audit', description: '2.2 AA compliance', icon: <ShieldCheck aria-hidden="true" className="size-4" /> },
+              {
+                id: 'ds',
+                label: 'Design System',
+                description: 'Tokens, themes, and components',
+                icon: <Layers aria-hidden="true" className="size-4" />,
+              },
+              {
+                id: 'a11y',
+                label: 'WCAG Audit',
+                description: '2.2 AA compliance',
+                icon: <ShieldCheck aria-hidden="true" className="size-4" />,
+              },
             ],
           },
           {
             title: 'Solutions',
             items: [
-              { id: 'pharma', label: 'Digital Pharmacy', description: 'Catalog, dosage, and checkout', icon: <Package aria-hidden="true" className="size-4" /> },
-              { id: 'ai', label: 'AI Assistants', description: 'Chat, citations, and review', icon: <Sparkles aria-hidden="true" className="size-4" /> },
+              {
+                id: 'pharma',
+                label: 'Digital Pharmacy',
+                description: 'Catalog, dosage, and checkout',
+                icon: <Package aria-hidden="true" className="size-4" />,
+              },
+              {
+                id: 'ai',
+                label: 'AI Assistants',
+                description: 'Chat, citations, and review',
+                icon: <Sparkles aria-hidden="true" className="size-4" />,
+              },
             ],
           },
         ]}

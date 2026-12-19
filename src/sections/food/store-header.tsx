@@ -123,10 +123,7 @@ export interface StoreHeaderProps {
   className?: string
 }
 
-const MODE_META: Record<
-  StoreOrderMode,
-  { label: string; Icon: typeof Truck }
-> = {
+const MODE_META: Record<StoreOrderMode, { label: string; Icon: typeof Truck }> = {
   delivery: { label: 'Entrega', Icon: Truck },
   pickup: { label: 'Retirada', Icon: Store },
   table: { label: 'Salão / Mesa', Icon: UtensilsCrossed },
@@ -259,7 +256,8 @@ export function StoreHeader({
         backgroundPosition="center"
         className={cn(
           'relative h-32 w-full sm:h-44',
-          !coverImageUrl && 'bg-gradient-to-r from-am-primary/20 via-am-secondary to-am-surface-muted',
+          !coverImageUrl &&
+            'bg-gradient-to-r from-am-primary/20 via-am-secondary to-am-surface-muted',
         )}
       >
         <Box className="absolute top-3 right-3">
@@ -351,184 +349,181 @@ export function StoreHeader({
       {/* Store Identity & Metadata */}
       <Box padding={5}>
         <Stack space={4}>
-        <Inline align="start" space={4} className="flex-wrap sm:flex-nowrap">
-          <Avatar
-            src={logoUrl}
-            alt={`Logo de ${storeName}`}
-            initials={resolvedInitials}
-            size="lg"
-            className="-mt-10 border-2 border-am-surface shadow-am-sm sm:-mt-12"
-          />
+          <Inline align="start" space={4} className="flex-wrap sm:flex-nowrap">
+            <Avatar
+              src={logoUrl}
+              alt={`Logo de ${storeName}`}
+              initials={resolvedInitials}
+              size="lg"
+              className="-mt-10 border-2 border-am-surface shadow-am-sm sm:-mt-12"
+            />
 
-          <Stack space={1.5} className="min-w-0 flex-1">
-            <Inline align="center" space={2.5} className="flex-wrap">
-              <Heading level={1} className="text-xl font-bold text-am-foreground sm:text-2xl">
-                {storeName}
-              </Heading>
-              <Badge tone={isOpen ? 'success' : 'danger'} appearance="solid">
-                {statusLabel}
-              </Badge>
-            </Inline>
-
-            {storeDescription ? (
-              <Text variant="body" className="text-sm text-am-muted">
-                {storeDescription}
-              </Text>
-            ) : null}
-
-            <Inline align="center" space={3} className="flex-wrap pt-1 text-xs text-am-muted">
-              {rating ? (
-                <Inline align="center" space={1}>
-                  <Star aria-hidden="true" className="size-3.5 text-am-warning" />
-                  <Span className="font-semibold text-am-foreground">{rating}</Span>
-                  {ratingCount ? <Span>{ratingCount}</Span> : null}
-                </Inline>
-              ) : null}
-              {distance ? (
-                <Inline align="center" space={1}>
-                  <MapPin aria-hidden="true" className="size-3.5" />
-                  <Span>{distance}</Span>
-                </Inline>
-              ) : null}
-              {deliveryTime ? (
-                <Inline align="center" space={1}>
-                  <Clock aria-hidden="true" className="size-3.5" />
-                  <Span>{deliveryTime}</Span>
-                </Inline>
-              ) : null}
-              {minOrder ? (
-                <Inline align="center" space={1}>
-                  <ShoppingBag aria-hidden="true" className="size-3.5" />
-                  <Span>{minOrder}</Span>
-                </Inline>
-              ) : null}
-            </Inline>
-          </Stack>
-        </Inline>
-
-        <Divider />
-
-        {/* Fulfillment Mode & Schedule Controls */}
-        <Region aria-label="Modalidade e agendamento do pedido">
-          <Stack space={3}>
-            <Inline align="center" space={3} className="flex-wrap justify-between">
-              <Inline align="center" space={2} className="flex-wrap">
-                {availableModes.map((mode) => {
-                  const { label, Icon } = MODE_META[mode]
-                  const selected = activeMode === mode
-
-                  return (
-                    <Button
-                      key={mode}
-                      size="sm"
-                      variant={selected ? 'primary' : 'secondary'}
-                      aria-pressed={selected}
-                      startIcon={<Icon aria-hidden="true" className="size-4" />}
-                      onClick={() => setActiveMode(mode)}
-                    >
-                      {label}
-                    </Button>
-                  )
-                })}
+            <Stack space={1.5} className="min-w-0 flex-1">
+              <Inline align="center" space={2.5} className="flex-wrap">
+                <Heading level={1} className="text-xl font-bold text-am-foreground sm:text-2xl">
+                  {storeName}
+                </Heading>
+                <Badge tone={isOpen ? 'success' : 'danger'} appearance="solid">
+                  {statusLabel}
+                </Badge>
               </Inline>
 
-              <Inline align="center" space={2} className="flex-wrap">
-                <Button
-                  size="sm"
-                  variant={activeScheduleMode === 'now' ? 'primary' : 'tertiary'}
-                  aria-pressed={activeScheduleMode === 'now'}
-                  disabled={!isOpen}
-                  onClick={() => setActiveScheduleMode('now')}
-                >
-                  Agora
-                </Button>
-                <Button
-                  size="sm"
-                  variant={activeScheduleMode === 'later' ? 'primary' : 'tertiary'}
-                  aria-pressed={activeScheduleMode === 'later'}
-                  startIcon={<CalendarClock aria-hidden="true" className="size-4" />}
-                  onClick={() => setActiveScheduleMode('later')}
-                >
-                  Agendar pedido
-                </Button>
+              {storeDescription ? (
+                <Text variant="body" className="text-sm text-am-muted">
+                  {storeDescription}
+                </Text>
+              ) : null}
+
+              <Inline align="center" space={3} className="flex-wrap pt-1 text-xs text-am-muted">
+                {rating ? (
+                  <Inline align="center" space={1}>
+                    <Star aria-hidden="true" className="size-3.5 text-am-warning" />
+                    <Span className="font-semibold text-am-foreground">{rating}</Span>
+                    {ratingCount ? <Span>{ratingCount}</Span> : null}
+                  </Inline>
+                ) : null}
+                {distance ? (
+                  <Inline align="center" space={1}>
+                    <MapPin aria-hidden="true" className="size-3.5" />
+                    <Span>{distance}</Span>
+                  </Inline>
+                ) : null}
+                {deliveryTime ? (
+                  <Inline align="center" space={1}>
+                    <Clock aria-hidden="true" className="size-3.5" />
+                    <Span>{deliveryTime}</Span>
+                  </Inline>
+                ) : null}
+                {minOrder ? (
+                  <Inline align="center" space={1}>
+                    <ShoppingBag aria-hidden="true" className="size-3.5" />
+                    <Span>{minOrder}</Span>
+                  </Inline>
+                ) : null}
               </Inline>
-            </Inline>
+            </Stack>
+          </Inline>
 
-            {/* Contextual Mode Banner */}
-            <Box
-              padding={3}
-              background="muted"
-              radius="md"
-              border
-              className="text-xs text-am-muted"
-            >
-              <Stack space={2.5}>
-                {activeMode === 'delivery' ? (
-                  <Inline align="center" space={2} className="flex-wrap justify-between">
-                    <Inline align="center" space={2}>
-                      <Truck aria-hidden="true" className="size-4 text-am-primary" />
-                      <Span className="font-medium text-am-foreground">
-                        {deliverySummary ?? `Entrega em ${deliveryTime ?? '30-45 min'}`}
-                      </Span>
-                    </Inline>
-                    <Span>{address}</Span>
-                  </Inline>
-                ) : null}
+          <Divider />
 
-                {activeMode === 'pickup' ? (
-                  <Inline align="center" space={2} className="flex-wrap justify-between">
-                    <Inline align="center" space={2}>
-                      <Store aria-hidden="true" className="size-4 text-am-primary" />
-                      <Span className="font-medium text-am-foreground">{pickupSummary}</Span>
-                    </Inline>
-                    <Span>{address}</Span>
-                  </Inline>
-                ) : null}
+          {/* Fulfillment Mode & Schedule Controls */}
+          <Region aria-label="Modalidade e agendamento do pedido">
+            <Stack space={3}>
+              <Inline align="center" space={3} className="flex-wrap justify-between">
+                <Inline align="center" space={2} className="flex-wrap">
+                  {availableModes.map((mode) => {
+                    const { label, Icon } = MODE_META[mode]
+                    const selected = activeMode === mode
 
-                {activeMode === 'table' ? (
-                  <Inline align="center" space={3} className="flex-wrap justify-between">
-                    <Inline align="center" space={2}>
-                      <QrCode aria-hidden="true" className="size-4 text-am-primary" />
-                      <Span className="font-medium text-am-foreground">
-                        Pedido na mesa • Comanda digital
-                      </Span>
+                    return (
+                      <Button
+                        key={mode}
+                        size="sm"
+                        variant={selected ? 'primary' : 'secondary'}
+                        aria-pressed={selected}
+                        startIcon={<Icon aria-hidden="true" className="size-4" />}
+                        onClick={() => setActiveMode(mode)}
+                      >
+                        {label}
+                      </Button>
+                    )
+                  })}
+                </Inline>
+
+                <Inline align="center" space={2} className="flex-wrap">
+                  <Button
+                    size="sm"
+                    variant={activeScheduleMode === 'now' ? 'primary' : 'tertiary'}
+                    aria-pressed={activeScheduleMode === 'now'}
+                    disabled={!isOpen}
+                    onClick={() => setActiveScheduleMode('now')}
+                  >
+                    Agora
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant={activeScheduleMode === 'later' ? 'primary' : 'tertiary'}
+                    aria-pressed={activeScheduleMode === 'later'}
+                    startIcon={<CalendarClock aria-hidden="true" className="size-4" />}
+                    onClick={() => setActiveScheduleMode('later')}
+                  >
+                    Agendar pedido
+                  </Button>
+                </Inline>
+              </Inline>
+
+              {/* Contextual Mode Banner */}
+              <Box
+                padding={3}
+                background="muted"
+                radius="md"
+                border
+                className="text-xs text-am-muted"
+              >
+                <Stack space={2.5}>
+                  {activeMode === 'delivery' ? (
+                    <Inline align="center" space={2} className="flex-wrap justify-between">
+                      <Inline align="center" space={2}>
+                        <Truck aria-hidden="true" className="size-4 text-am-primary" />
+                        <Span className="font-medium text-am-foreground">
+                          {deliverySummary ?? `Entrega em ${deliveryTime ?? '30-45 min'}`}
+                        </Span>
+                      </Inline>
+                      <Span>{address}</Span>
                     </Inline>
-                    <Box className="w-36">
-                      <Input
-                        label="Número da mesa"
-                        value={activeTable}
-                        onChange={(event) => setActiveTable(event.target.value)}
-                        placeholder="Ex: 12"
+                  ) : null}
+
+                  {activeMode === 'pickup' ? (
+                    <Inline align="center" space={2} className="flex-wrap justify-between">
+                      <Inline align="center" space={2}>
+                        <Store aria-hidden="true" className="size-4 text-am-primary" />
+                        <Span className="font-medium text-am-foreground">{pickupSummary}</Span>
+                      </Inline>
+                      <Span>{address}</Span>
+                    </Inline>
+                  ) : null}
+
+                  {activeMode === 'table' ? (
+                    <Inline align="center" space={3} className="flex-wrap justify-between">
+                      <Inline align="center" space={2}>
+                        <QrCode aria-hidden="true" className="size-4 text-am-primary" />
+                        <Span className="font-medium text-am-foreground">
+                          Pedido na mesa • Comanda digital
+                        </Span>
+                      </Inline>
+                      <Box className="w-36">
+                        <Input
+                          label="Número da mesa"
+                          value={activeTable}
+                          onChange={(event) => setActiveTable(event.target.value)}
+                          placeholder="Ex: 12"
+                        />
+                      </Box>
+                    </Inline>
+                  ) : null}
+
+                  {activeScheduleMode === 'later' ? (
+                    <Box className="max-w-xs">
+                      <Select
+                        label="Janela de agendamento"
+                        options={slotOptions}
+                        value={activeSlot}
+                        onValueChange={setActiveSlot}
+                        placeholder="Escolha data e horário"
                       />
                     </Box>
-                  </Inline>
-                ) : null}
+                  ) : null}
 
-                {activeScheduleMode === 'later' ? (
-                  <Box className="max-w-xs">
-                    <Select
-                      label="Janela de agendamento"
-                      options={slotOptions}
-                      value={activeSlot}
-                      onValueChange={setActiveSlot}
-                      placeholder="Escolha data e horário"
-                    />
-                  </Box>
-                ) : null}
-
-                {!isOpen && activeScheduleMode === 'later' ? (
-                  <Alert
-                    tone="info"
-                    title="Loja fechada no momento"
-                  >
-                    Você pode agendar seu pedido para o próximo horário disponível
-                    {nextOpenTime ? ` (abertura ${nextOpenTime})` : ''}.
-                  </Alert>
-                ) : null}
-              </Stack>
-            </Box>
-          </Stack>
-        </Region>
+                  {!isOpen && activeScheduleMode === 'later' ? (
+                    <Alert tone="info" title="Loja fechada no momento">
+                      Você pode agendar seu pedido para o próximo horário disponível
+                      {nextOpenTime ? ` (abertura ${nextOpenTime})` : ''}.
+                    </Alert>
+                  ) : null}
+                </Stack>
+              </Box>
+            </Stack>
+          </Region>
         </Stack>
       </Box>
     </LandmarkHeader>

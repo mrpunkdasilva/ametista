@@ -70,12 +70,7 @@ describe('Combobox', () => {
     const user = userEvent.setup()
     const onQueryChange = vi.fn()
     const { rerender } = render(
-      <Combobox
-        label="Buscar usuário"
-        options={[]}
-        query=""
-        onQueryChange={onQueryChange}
-      />,
+      <Combobox label="Buscar usuário" options={[]} query="" onQueryChange={onQueryChange} />,
     )
 
     const input = screen.getByRole('combobox', { name: 'Buscar usuário' })
@@ -99,11 +94,7 @@ describe('Combobox', () => {
   it('não apresenta violações de acessibilidade no estado fechado e aberto', async () => {
     const user = userEvent.setup()
     const { container } = render(
-      <Combobox
-        label="Framework"
-        hint="Escolha seu framework principal"
-        options={sampleOptions}
-      />,
+      <Combobox label="Framework" hint="Escolha seu framework principal" options={sampleOptions} />,
     )
 
     await expectNoA11yViolations(container)

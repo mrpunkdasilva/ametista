@@ -10,17 +10,7 @@ import { MaskedInput } from '../../components/masked-input/masked-input'
 import { Progress } from '../../components/progress/progress'
 import { Textarea } from '../../components/textarea/textarea'
 import { cn } from '../../lib/cn'
-import {
-  Article,
-  Box,
-  Grid,
-  Heading,
-  Inline,
-  Region,
-  Span,
-  Stack,
-  Text,
-} from '../../primitives'
+import { Article, Box, Grid, Heading, Inline, Region, Span, Stack, Text } from '../../primitives'
 
 export type FuelLevel = 'empty' | 'quarter' | 'half' | 'three-quarters' | 'full'
 
@@ -105,12 +95,22 @@ const DAMAGE_SEVERITY_OPTIONS: readonly {
 ]
 
 export const DEFAULT_INSPECTION_CHECKLIST: readonly InspectionChecklistItem[] = [
-  { id: 'zone-front', zone: 'front-bumper', label: 'Para-choque dianteiro & grade', severity: 'none' },
+  {
+    id: 'zone-front',
+    zone: 'front-bumper',
+    label: 'Para-choque dianteiro & grade',
+    severity: 'none',
+  },
   { id: 'zone-hood', zone: 'hood', label: 'Capô & faróis', severity: 'none' },
   { id: 'zone-windshield', zone: 'windshield', label: 'Para-brisa & palhetas', severity: 'none' },
   { id: 'zone-left', zone: 'left-side', label: 'Lateral esquerda & retrovisor', severity: 'none' },
   { id: 'zone-right', zone: 'right-side', label: 'Lateral direita & retrovisor', severity: 'none' },
-  { id: 'zone-rear', zone: 'rear-bumper', label: 'Para-choque traseiro & lanternas', severity: 'none' },
+  {
+    id: 'zone-rear',
+    zone: 'rear-bumper',
+    label: 'Para-choque traseiro & lanternas',
+    severity: 'none',
+  },
   { id: 'zone-trunk', zone: 'trunk', label: 'Porta-malas & estepe', severity: 'none' },
   { id: 'zone-wheels', zone: 'wheels-tires', label: 'Rodas, calotas & pneus', severity: 'none' },
 ]
@@ -133,7 +133,10 @@ export function InspectionChecklist({
   const damagedCount = items.filter((item) => item.severity !== 'none').length
 
   return (
-    <Region aria-label="Checklist visual de avarias de entrada" className={cn('space-y-4', className)}>
+    <Region
+      aria-label="Checklist visual de avarias de entrada"
+      className={cn('space-y-4', className)}
+    >
       <Inline align="center" space={2} className="justify-between">
         <Inline align="center" space={2}>
           <CarWrenchIcon aria-hidden="true" className="size-4 text-am-primary" />
@@ -194,9 +197,7 @@ export function InspectionChecklist({
                     hideLabel
                     placeholder="Descreva o local exato da avaria..."
                     value={item.notes ?? ''}
-                    onChange={(event) =>
-                      onItemChange?.(item.id, item.severity, event.target.value)
-                    }
+                    onChange={(event) => onItemChange?.(item.id, item.severity, event.target.value)}
                   />
                 ) : null}
               </Stack>
@@ -263,15 +264,15 @@ export function VehicleCheckInCard({
     itemNotes?: string,
   ) => {
     setChecklist((current) =>
-      current.map((item) =>
-        item.id === itemId ? { ...item, severity, notes: itemNotes } : item,
-      ),
+      current.map((item) => (item.id === itemId ? { ...item, severity, notes: itemNotes } : item)),
     )
   }
 
   const handleSubmit = () => {
     if (!plate.trim() || !model.trim()) {
-      setValidationError('Informe ao menos a placa e o modelo do veículo para registrar o check-in.')
+      setValidationError(
+        'Informe ao menos a placa e o modelo do veículo para registrar o check-in.',
+      )
       return
     }
 

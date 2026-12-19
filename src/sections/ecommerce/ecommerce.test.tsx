@@ -96,7 +96,9 @@ describe('Seção de E-commerce', () => {
       />,
     )
 
-    expect(screen.getByRole('button', { name: 'Remover filtro Categoria: Fones de ouvido' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Remover filtro Categoria: Fones de ouvido' }),
+    ).toBeInTheDocument()
 
     await user.click(screen.getByRole('checkbox', { name: /Opala Audio/i }))
     expect(onFiltersChange).toHaveBeenLastCalledWith({
@@ -104,7 +106,9 @@ describe('Seção de E-commerce', () => {
       brand: ['opala'],
     })
 
-    await user.click(screen.getByRole('button', { name: 'Remover filtro Categoria: Fones de ouvido' }))
+    await user.click(
+      screen.getByRole('button', { name: 'Remover filtro Categoria: Fones de ouvido' }),
+    )
     expect(onFiltersChange).toHaveBeenLastCalledWith({
       brand: ['opala'],
     })

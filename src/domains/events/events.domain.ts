@@ -24,14 +24,12 @@ export const attendeeStatusMeta: Record<
   absent: { label: 'Ausente', tone: 'danger' },
 }
 
-export const banquetEventTypeMeta: Record<
-  BanquetEventType,
-  { label: string; minGuests: number }
-> = {
-  wedding: { label: 'Casamento', minGuests: 50 },
-  graduation: { label: 'Formatura', minGuests: 80 },
-  corporate: { label: 'Corporativo', minGuests: 30 },
-}
+export const banquetEventTypeMeta: Record<BanquetEventType, { label: string; minGuests: number }> =
+  {
+    wedding: { label: 'Casamento', minGuests: 50 },
+    graduation: { label: 'Formatura', minGuests: 80 },
+    corporate: { label: 'Corporativo', minGuests: 30 },
+  }
 
 /** Formats a numeric ticket or banquet amount using Brazilian Real currency formatting. */
 export function formatEventsCurrency(amount: number): string {
@@ -70,7 +68,9 @@ export function buildBanquetWhatsAppMessage(
   const eventLabel = banquetEventTypeMeta[summary.eventType].label
   const addOnsText =
     summary.addOns.length > 0
-      ? summary.addOns.map((item) => `- ${item.name}: ${formatEventsCurrency(item.price)}`).join('\n')
+      ? summary.addOns
+          .map((item) => `- ${item.name}: ${formatEventsCurrency(item.price)}`)
+          .join('\n')
       : '- Nenhum adicional selecionado'
 
   return [

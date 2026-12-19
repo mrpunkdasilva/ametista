@@ -34,10 +34,35 @@ function TopNavDemo({
       <TopNavigation
         variant={variant}
         items={[
-          { id: 'home', label: 'Home', icon: <Home aria-hidden="true" className="size-4" />, active: active === 'home', onClick: () => setActive('home') },
-          { id: 'components', label: 'Components', icon: <Layers aria-hidden="true" className="size-4" />, active: active === 'components', onClick: () => setActive('components') },
-          { id: 'ai', label: 'AI', icon: <Sparkles aria-hidden="true" className="size-4" />, badge: <Badge>New</Badge>, active: active === 'ai', onClick: () => setActive('ai') },
-          { id: 'settings', label: 'Settings', icon: <Settings aria-hidden="true" className="size-4" />, active: active === 'settings', onClick: () => setActive('settings') },
+          {
+            id: 'home',
+            label: 'Home',
+            icon: <Home aria-hidden="true" className="size-4" />,
+            active: active === 'home',
+            onClick: () => setActive('home'),
+          },
+          {
+            id: 'components',
+            label: 'Components',
+            icon: <Layers aria-hidden="true" className="size-4" />,
+            active: active === 'components',
+            onClick: () => setActive('components'),
+          },
+          {
+            id: 'ai',
+            label: 'AI',
+            icon: <Sparkles aria-hidden="true" className="size-4" />,
+            badge: <Badge>New</Badge>,
+            active: active === 'ai',
+            onClick: () => setActive('ai'),
+          },
+          {
+            id: 'settings',
+            label: 'Settings',
+            icon: <Settings aria-hidden="true" className="size-4" />,
+            active: active === 'settings',
+            onClick: () => setActive('settings'),
+          },
         ]}
       />
     </div>

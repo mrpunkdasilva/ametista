@@ -108,7 +108,9 @@ function createFileItem(file: File, fallbackIndex: number): UploadedFileItem {
       : `${Date.now()}-${fallbackIndex}`
 
   const previewUrl =
-    file.type.startsWith('image/') && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function'
+    file.type.startsWith('image/') &&
+    typeof URL !== 'undefined' &&
+    typeof URL.createObjectURL === 'function'
       ? URL.createObjectURL(file)
       : undefined
 
@@ -185,7 +187,10 @@ export function FileUpload({
       }
 
       const effectiveMaxFiles = multiple ? maxFiles : 1
-      if (effectiveMaxFiles !== undefined && baseFiles.length + accepted.length >= effectiveMaxFiles) {
+      if (
+        effectiveMaxFiles !== undefined &&
+        baseFiles.length + accepted.length >= effectiveMaxFiles
+      ) {
         reasons.push(`${file.name}: maximum of ${effectiveMaxFiles} file(s) allowed.`)
         continue
       }
@@ -331,16 +336,12 @@ export function FileUpload({
                 const status = item.status ?? 'idle'
                 const badge = statusConfig[status]
                 const clampedProgress =
-                  item.progress !== undefined ? Math.min(100, Math.max(0, item.progress)) : undefined
+                  item.progress !== undefined
+                    ? Math.min(100, Math.max(0, item.progress))
+                    : undefined
 
                 return (
-                  <ListItem
-                    key={item.id}
-                    padding={3}
-                    radius="md"
-                    border
-                    background="surface"
-                  >
+                  <ListItem key={item.id} padding={3} radius="md" border background="surface">
                     <Stack space={2}>
                       <Inline space={3} align="center" wrap={false} className="justify-between">
                         <Inline space={3} align="center" wrap={false} className="min-w-0 flex-1">
@@ -361,13 +362,21 @@ export function FileUpload({
                           )}
 
                           <Stack space={0} className="min-w-0 flex-1">
-                            <Text variant="body-small" truncate className="font-medium text-am-foreground">
+                            <Text
+                              variant="body-small"
+                              truncate
+                              className="font-medium text-am-foreground"
+                            >
                               {item.name}
                             </Text>
                             <Inline space={2} align="center">
-                              <Span className="text-xs text-am-muted">{formatFileSize(item.size)}</Span>
+                              <Span className="text-xs text-am-muted">
+                                {formatFileSize(item.size)}
+                              </Span>
                               {clampedProgress !== undefined && status === 'uploading' ? (
-                                <Span className="text-xs text-am-muted">{Math.round(clampedProgress)}%</Span>
+                                <Span className="text-xs text-am-muted">
+                                  {Math.round(clampedProgress)}%
+                                </Span>
                               ) : null}
                             </Inline>
                           </Stack>
@@ -375,7 +384,9 @@ export function FileUpload({
 
                         <Inline space={2} align="center" wrap={false} className="shrink-0">
                           <Badge tone={badge.tone}>
-                            {status === 'done' ? <CheckCircleIcon aria-hidden="true" className="size-3" /> : null}
+                            {status === 'done' ? (
+                              <CheckCircleIcon aria-hidden="true" className="size-3" />
+                            ) : null}
                             {badge.label}
                           </Badge>
                           <IconButton

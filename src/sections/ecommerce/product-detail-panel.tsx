@@ -268,19 +268,15 @@ export function ProductDetailPanel({
               <Stack space={4}>
                 <Inline align="center" className="flex-wrap justify-between gap-2">
                   <Inline align="center" className="gap-2">
-                    {product.brand ? (
-                      <Badge tone="neutral">
-                        {product.brand}
-                      </Badge>
-                    ) : null}
+                    {product.brand ? <Badge tone="neutral">{product.brand}</Badge> : null}
                     <Text variant="caption" color="muted">
                       SKU: {product.sku}
                     </Text>
                   </Inline>
-                  {typeof product.stockCount === 'number' && product.stockCount > 0 && product.stockCount <= 5 ? (
-                    <Badge tone="warning">
-                      Restam apenas {product.stockCount} unidades
-                    </Badge>
+                  {typeof product.stockCount === 'number' &&
+                  product.stockCount > 0 &&
+                  product.stockCount <= 5 ? (
+                    <Badge tone="warning">Restam apenas {product.stockCount} unidades</Badge>
                   ) : null}
                 </Inline>
 
@@ -312,9 +308,7 @@ export function ProductDetailPanel({
                       <Text variant="body" className="text-2xl font-bold text-am-primary">
                         {formatBrl(product.pixPrice)}
                       </Text>
-                      <Badge tone="success">
-                        à vista no Pix
-                      </Badge>
+                      <Badge tone="success">à vista no Pix</Badge>
                     </Inline>
                     <Text variant="caption" color="muted">
                       ou {product.installmentCount ?? 10}x de{' '}
@@ -415,7 +409,12 @@ export function ProductDetailPanel({
                     </Stack>
                   </Box>
                 ) : (
-                  <Button variant="primary" size="lg" onClick={handleAddMainProduct} className="w-full">
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    onClick={handleAddMainProduct}
+                    className="w-full"
+                  >
                     <ShoppingBag aria-hidden="true" className="size-4" />
                     Adicionar à sacola
                   </Button>
@@ -436,10 +435,7 @@ export function ProductDetailPanel({
                         {freeShippingProgress}%
                       </Text>
                     </Inline>
-                    <Progress
-                      value={freeShippingProgress}
-                      label="Progresso para frete grátis"
-                    />
+                    <Progress value={freeShippingProgress} label="Progresso para frete grátis" />
                   </Stack>
                 </Box>
 
@@ -495,9 +491,7 @@ export function ProductDetailPanel({
                     Compre junto e ganhe desconto progressivo
                   </Heading>
                 </Inline>
-                <Badge tone="primary">
-                  Leve 2: 10% OFF • Leve 3+: 15% OFF
-                </Badge>
+                <Badge tone="primary">Leve 2: 10% OFF • Leve 3+: 15% OFF</Badge>
               </Inline>
 
               <Grid columns={2} space={4} className="grid-cols-1 lg:grid-cols-3">

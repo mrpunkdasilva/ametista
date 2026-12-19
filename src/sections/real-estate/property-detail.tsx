@@ -154,11 +154,7 @@ export function PropertyDetailPage({
       : []),
     {
       label: 'Custo mensal total transparente',
-      value: (
-        <Span className="text-base font-bold text-am-primary">
-          {formatBrl(totalMonthly)}
-        </Span>
-      ),
+      value: <Span className="text-base font-bold text-am-primary">{formatBrl(totalMonthly)}</Span>,
     },
   ]
 
@@ -224,11 +220,7 @@ export function PropertyDetailPage({
                 {property.virtualTourSummary ??
                   'Explore todos os cômodos, incidência solar e acabamentos sem sair de casa.'}
               </Text>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => onOpenVirtualTour?.(property)}
-              >
+              <Button variant="primary" size="sm" onClick={() => onOpenVirtualTour?.(property)}>
                 <ExternalLinkIcon className="size-4" />
                 Abrir tour virtual 360°
               </Button>
@@ -288,7 +280,11 @@ export function PropertyDetailPage({
               </Inline>
             </Inline>
 
-            <Inline space={4} wrap className="rounded-am-lg border border-am-border bg-am-surface p-4">
+            <Inline
+              space={4}
+              wrap
+              className="rounded-am-lg border border-am-border bg-am-surface p-4"
+            >
               <Inline space={1.5} align="center">
                 <MeasureTapeIcon className="size-4 text-am-primary" />
                 <Span className="text-sm font-medium text-am-foreground">
@@ -334,7 +330,10 @@ export function PropertyDetailPage({
                   {property.features.length > 0 ? (
                     <List className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-2">
                       {property.features.map((feature) => (
-                        <ListItem key={feature} className="flex items-center gap-2 text-sm text-am-foreground">
+                        <ListItem
+                          key={feature}
+                          className="flex items-center gap-2 text-sm text-am-foreground"
+                        >
                           <CheckCircleIcon className="size-4 shrink-0 text-am-success" />
                           <Span>{feature}</Span>
                         </ListItem>
@@ -403,9 +402,7 @@ export function PropertyDetailPage({
                       <Text className="text-sm font-medium text-am-foreground">
                         {property.broker.name}
                       </Text>
-                      <Text className="text-xs text-am-muted">
-                        CRECI: {property.broker.creci}
-                      </Text>
+                      <Text className="text-xs text-am-muted">CRECI: {property.broker.creci}</Text>
                     </Stack>
                     {onContactBroker ? (
                       <Button

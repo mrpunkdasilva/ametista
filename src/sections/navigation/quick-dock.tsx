@@ -20,11 +20,7 @@ export interface QuickDockProps {
 /**
  * Floating pill dock with icon shortcuts, active indicator dot, and badges.
  */
-export function QuickDock({
-  items,
-  label = 'Atalhos rápidos',
-  className,
-}: QuickDockProps) {
+export function QuickDock({ items, label = 'Atalhos rápidos', className }: QuickDockProps) {
   return (
     <Nav
       aria-label={label}

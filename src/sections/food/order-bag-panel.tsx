@@ -449,9 +449,7 @@ export function OrderBagPanel({
 
                 <Inline align="center" space={1}>
                   <IconButton
-                    label={
-                      item.quantity <= 1 ? `Remover ${item.name}` : `Diminuir ${item.name}`
-                    }
+                    label={item.quantity <= 1 ? `Remover ${item.name}` : `Diminuir ${item.name}`}
                     icon={
                       item.quantity <= 1 ? (
                         <Trash2 aria-hidden="true" className="size-3.5" />
@@ -463,9 +461,7 @@ export function OrderBagPanel({
                     size="sm"
                     onClick={() => handleUpdateQty(item.id, item.quantity - 1)}
                   />
-                  <Span className="min-w-5 text-center text-xs font-semibold">
-                    {item.quantity}
-                  </Span>
+                  <Span className="min-w-5 text-center text-xs font-semibold">{item.quantity}</Span>
                   <IconButton
                     label={`Aumentar ${item.name}`}
                     icon={<Plus aria-hidden="true" className="size-3.5" />}
@@ -486,7 +482,10 @@ export function OrderBagPanel({
           <Stack space={2}>
             <Inline align="center" space={1.5}>
               <Sparkles aria-hidden="true" className="size-4 text-am-primary" />
-              <Heading level={3} className="text-xs font-semibold uppercase tracking-wide text-am-muted">
+              <Heading
+                level={3}
+                className="text-xs font-semibold uppercase tracking-wide text-am-muted"
+              >
                 Complete seu pedido
               </Heading>
             </Inline>
@@ -525,7 +524,10 @@ export function OrderBagPanel({
         <Stack space={2.5}>
           <Inline align="center" space={1.5}>
             <Truck aria-hidden="true" className="size-4 text-am-primary" />
-            <Heading level={3} className="text-xs font-semibold uppercase tracking-wide text-am-muted">
+            <Heading
+              level={3}
+              className="text-xs font-semibold uppercase tracking-wide text-am-muted"
+            >
               Frete por bairro ou CEP
             </Heading>
           </Inline>
@@ -596,11 +598,7 @@ export function OrderBagPanel({
               <Tag aria-hidden="true" className="size-3" />
               {`${appliedCoupon.code} aplicado`}
             </Badge>
-            <Button
-              size="sm"
-              variant="tertiary"
-              onClick={() => setAppliedCoupon(null)}
-            >
+            <Button size="sm" variant="tertiary" onClick={() => setAppliedCoupon(null)}>
               Remover
             </Button>
           </Inline>

@@ -115,7 +115,10 @@ export function HamburgerMenu({
                         item.onClick?.(event)
                         handleOpenChange(false)
                       }}
-                      className={cn(itemClassName, 'cursor-pointer text-left disabled:cursor-not-allowed')}
+                      className={cn(
+                        itemClassName,
+                        'cursor-pointer text-left disabled:cursor-not-allowed',
+                      )}
                     >
                       {content}
                     </button>

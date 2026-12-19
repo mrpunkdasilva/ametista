@@ -63,7 +63,9 @@ export function TableReservationCard({
   const [seatingArea, setSeatingArea] = useState<SeatingArea>('Salão interno')
   const [notes, setNotes] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [confirmedReservation, setConfirmedReservation] = useState<TableReservationData | null>(null)
+  const [confirmedReservation, setConfirmedReservation] = useState<TableReservationData | null>(
+    null,
+  )
 
   const guestOptions = useMemo(
     () =>

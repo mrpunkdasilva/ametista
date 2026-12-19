@@ -27,12 +27,7 @@ const columnClasses = {
 /**
  * Semantic key-value definition list for structured record metadata and summaries.
  */
-export function KeyValueList({
-  items,
-  columns = 1,
-  label,
-  className,
-}: KeyValueListProps) {
+export function KeyValueList({ items, columns = 1, label, className }: KeyValueListProps) {
   return (
     <DescriptionList
       aria-label={label}

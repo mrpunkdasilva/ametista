@@ -262,15 +262,13 @@ export function DataTable<T>({
 
   const allVisibleSelected =
     visibleRowIds.length > 0 && visibleRowIds.every((id) => selectedSet.has(id))
-  const someVisibleSelected =
-    !allVisibleSelected && visibleRowIds.some((id) => selectedSet.has(id))
+  const someVisibleSelected = !allVisibleSelected && visibleRowIds.some((id) => selectedSet.has(id))
 
   const selectAllContainerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const input = selectAllContainerRef.current?.querySelector<HTMLInputElement>(
-      'input[type="checkbox"]',
-    )
+    const input =
+      selectAllContainerRef.current?.querySelector<HTMLInputElement>('input[type="checkbox"]')
     if (input) {
       input.indeterminate = someVisibleSelected
     }
@@ -297,7 +295,8 @@ export function DataTable<T>({
     }
   }
 
-  const rangeStart = sortedData.length === 0 ? 0 : (safePage - 1) * (pageSize ?? sortedData.length) + 1
+  const rangeStart =
+    sortedData.length === 0 ? 0 : (safePage - 1) * (pageSize ?? sortedData.length) + 1
   const rangeEnd = hasPagination
     ? Math.min(safePage * pageSize, sortedData.length)
     : sortedData.length
@@ -419,9 +418,7 @@ export function DataTable<T>({
                           <Checkbox
                             checked={isSelected}
                             onChange={() => handleToggleRow(rowId)}
-                            label={
-                              <Span className="sr-only">{`Selecionar linha ${rowId}`}</Span>
-                            }
+                            label={<Span className="sr-only">{`Selecionar linha ${rowId}`}</Span>}
                             className="w-fit [&_label]:min-h-6 [&_label]:gap-0"
                           />
                         </Table.Cell>

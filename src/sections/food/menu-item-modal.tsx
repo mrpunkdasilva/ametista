@@ -166,9 +166,7 @@ export function MenuItemModal({
   const cart = useCart()
 
   // Map<groupId, Record<optionId, quantity>>
-  const [groupSelections, setGroupSelections] = useState<Record<string, Record<string, number>>>(
-    {},
-  )
+  const [groupSelections, setGroupSelections] = useState<Record<string, Record<string, number>>>({})
   const [notes, setNotes] = useState('')
   const [quantity, setQuantity] = useState(1)
 
@@ -266,8 +264,7 @@ export function MenuItemModal({
     let computedUnit = basePrice
 
     if (pizzaConfig) {
-      const sizeObj =
-        pizzaConfig.sizes.find((s) => s.id === selectedSizeId) ?? pizzaConfig.sizes[0]
+      const sizeObj = pizzaConfig.sizes.find((s) => s.id === selectedSizeId) ?? pizzaConfig.sizes[0]
       const crustObj =
         pizzaConfig.crusts.find((c) => c.id === selectedCrustId) ?? pizzaConfig.crusts[0]
       const borderObj = pizzaConfig.stuffedBorders?.find((b) => b.id === selectedBorderId)
@@ -509,7 +506,11 @@ export function MenuItemModal({
                   <Inline align="center" space={2}>
                     <Badge
                       tone={
-                        (isHalfAndHalf ? selectedFlavorIds.length >= 2 : selectedFlavorIds.length >= 1)
+                        (
+                          isHalfAndHalf
+                            ? selectedFlavorIds.length >= 2
+                            : selectedFlavorIds.length >= 1
+                        )
                           ? 'success'
                           : 'danger'
                       }
@@ -617,13 +618,7 @@ export function MenuItemModal({
           const satisfied = groupTotal >= min
 
           return (
-            <Article
-              key={group.id}
-              padding={3.5}
-              background="muted"
-              radius="md"
-              border
-            >
+            <Article key={group.id} padding={3.5} background="muted" radius="md" border>
               <Stack space={3}>
                 <Inline align="center" space={2} className="justify-between">
                   <Stack space={0.5}>
@@ -705,7 +700,9 @@ export function MenuItemModal({
                               aria-pressed={selected}
                               disabled={option.disabled || (!selected && max !== 1 && atGroupMax)}
                               startIcon={
-                                selected ? <Check aria-hidden="true" className="size-3.5" /> : undefined
+                                selected ? (
+                                  <Check aria-hidden="true" className="size-3.5" />
+                                ) : undefined
                               }
                               onClick={() => handleToggleOption(group, option)}
                             >

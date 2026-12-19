@@ -115,7 +115,12 @@ export function CheckoutFlow({
   const giftCardDiscount = useGiftCard ? 50 : 0
   const finalTotal = Math.max(
     0,
-    subtotal + shippingCost - pixDiscount - appliedCouponDiscount - cashbackDiscount - giftCardDiscount,
+    subtotal +
+      shippingCost -
+      pixDiscount -
+      appliedCouponDiscount -
+      cashbackDiscount -
+      giftCardDiscount,
   )
 
   const pixCode =
@@ -287,7 +292,11 @@ export function CheckoutFlow({
                         {pixCode}
                       </Text>
                       <Box>
-                        <CopyButton value={pixCode} label="Copiar código Pix" copiedLabel="Código copiado" />
+                        <CopyButton
+                          value={pixCode}
+                          label="Copiar código Pix"
+                          copiedLabel="Código copiado"
+                        />
                       </Box>
                     </Stack>
                   </Box>
@@ -320,7 +329,8 @@ export function CheckoutFlow({
                       />
                       {useTwoCards ? (
                         <Text variant="caption" color="muted">
-                          Cartão 1: {formatBrl(finalTotal / 2)} • Cartão 2: {formatBrl(finalTotal / 2)}
+                          Cartão 1: {formatBrl(finalTotal / 2)} • Cartão 2:{' '}
+                          {formatBrl(finalTotal / 2)}
                         </Text>
                       ) : null}
                     </Stack>
@@ -329,7 +339,8 @@ export function CheckoutFlow({
 
                 {paymentMethod === 'boleto' ? (
                   <Alert tone="info" title="Boleto gerado na confirmação">
-                    O código de barras e o PDF do boleto estarão disponíveis imediatamente após concluir.
+                    O código de barras e o PDF do boleto estarão disponíveis imediatamente após
+                    concluir.
                   </Alert>
                 ) : null}
 
@@ -364,7 +375,13 @@ export function CheckoutFlow({
             ) : null}
           </Box>
 
-          <Box padding={5} background="surface" radius="lg" border className="h-fit lg:sticky lg:top-4">
+          <Box
+            padding={5}
+            background="surface"
+            radius="lg"
+            border
+            className="h-fit lg:sticky lg:top-4"
+          >
             <Stack space={4}>
               <Heading level={3} variant="title-3">
                 Resumo do pedido
@@ -528,9 +545,7 @@ export function OrderHistoryPanel({
                         <Heading level={3} variant="title-3">
                           Pedido {order.id}
                         </Heading>
-                        <Badge tone="neutral">
-                          {order.date}
-                        </Badge>
+                        <Badge tone="neutral">{order.date}</Badge>
                       </Inline>
                       <Text variant="caption" color="muted">
                         {order.itemsSummary} • Total: {formatBrl(order.total)}
@@ -543,11 +558,7 @@ export function OrderHistoryPanel({
                         label={`Rastreio: ${order.trackingCode}`}
                         copiedLabel="Rastreio copiado"
                       />
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        onClick={() => onReorder?.(order.id)}
-                      >
+                      <Button size="sm" variant="secondary" onClick={() => onReorder?.(order.id)}>
                         <RefreshCw aria-hidden="true" className="size-3.5" />
                         Recomprar com 1 clique
                       </Button>
@@ -565,7 +576,11 @@ export function OrderHistoryPanel({
                     </Inline>
                   </Inline>
 
-                  <Timeline items={order.timeline} variant="compact" ariaLabel={`Entrega do pedido ${order.id}`} />
+                  <Timeline
+                    items={order.timeline}
+                    variant="compact"
+                    ariaLabel={`Entrega do pedido ${order.id}`}
+                  />
                 </Stack>
               </Box>
             </Article>
@@ -767,11 +782,7 @@ export function ProductReviewsAndQA({
                               Compra Verificada
                             </Badge>
                           ) : null}
-                          {review.hasPhoto ? (
-                            <Badge tone="neutral">
-                              Com foto
-                            </Badge>
-                          ) : null}
+                          {review.hasPhoto ? <Badge tone="neutral">Com foto</Badge> : null}
                         </Inline>
                         <Text variant="caption" color="muted">
                           {review.date}

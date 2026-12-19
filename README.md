@@ -31,13 +31,13 @@ Built on headless [Base UI](https://base-ui.com) primitives, styled with `class-
 
 ## Key Differentiators
 
-| Pillar | What Ametista Delivers |
-| --- | --- |
-| **Semantic HTML** | 26 dedicated primitives (`Region`, `Article`, `Main`, `Aside`, `Nav`, `Heading`, `Text`, `Span`, `List`, `OrderedList`, `ListItem`, `DescriptionList`, `Time`) with **no polymorphic `as` prop**. |
-| **Accessibility** | Native controls, Base UI headless ARIA patterns, `Field` wiring (`aria-invalid`, `aria-describedby`), `aria-live` announcements, `prefers-reduced-motion`, `eslint-plugin-jsx-a11y`, `axe-core`, and `@storybook/addon-a11y`. |
-| **Performance** | Zero runtime CSS-in-JS overhead (pure CSS variables + Tailwind v4), tree-shakeable ESM/CJS builds, zero-dependency SVG charts & 150 own SVG icons, and CLS prevention (`aspect-*`, `loading="lazy"`, `decoding="async"`). |
-| **Multi-Brand Theming** | 9 light/dark/high-contrast skins via `data-skin`, 2 densities via `data-density`, industry `brand` presets, `font` presets, and inline white-label `tokens` overrides. |
-| **Responsiveness** | Mobile-first `{ mobile, tablet, desktop }` props (`375px`, `768px`, `1024px`) backed by static CSS generation (`@source inline`), with `useBreakpoint()` for behavioral shifts. |
+| Pillar                  | What Ametista Delivers                                                                                                                                                                                                        |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Semantic HTML**       | 26 dedicated primitives (`Region`, `Article`, `Main`, `Aside`, `Nav`, `Heading`, `Text`, `Span`, `List`, `OrderedList`, `ListItem`, `DescriptionList`, `Time`) with **no polymorphic `as` prop**.                             |
+| **Accessibility**       | Native controls, Base UI headless ARIA patterns, `Field` wiring (`aria-invalid`, `aria-describedby`), `aria-live` announcements, `prefers-reduced-motion`, `eslint-plugin-jsx-a11y`, `axe-core`, and `@storybook/addon-a11y`. |
+| **Performance**         | Zero runtime CSS-in-JS overhead (pure CSS variables + Tailwind v4), tree-shakeable ESM/CJS builds, zero-dependency SVG charts & 150 own SVG icons, and CLS prevention (`aspect-*`, `loading="lazy"`, `decoding="async"`).     |
+| **Multi-Brand Theming** | 9 light/dark/high-contrast skins via `data-skin`, 2 densities via `data-density`, industry `brand` presets, `font` presets, and inline white-label `tokens` overrides.                                                        |
+| **Responsiveness**      | Mobile-first `{ mobile, tablet, desktop }` props (`375px`, `768px`, `1024px`) backed by static CSS generation (`@source inline`), with `useBreakpoint()` for behavioral shifts.                                               |
 
 ---
 
@@ -61,13 +61,13 @@ styles/ & theme/   ──▶  CSS custom properties, 9 skins, brand/font presets
    domains/        ──▶  Domain types, formatters, and business-specific exports
 ```
 
-| Layer | Responsibility |
-| --- | --- |
-| `src/styles/` & `src/theme/` | CSS variables (`tokens.css`), `ThemeProvider`, `skinTokenRegistry`, and JSON/CSS/Figma token exporters. |
-| `src/primitives/` | Strict HTML boundary (`Box`, `Container`, `Region`, `Article`, `Main`, `Aside`, `Nav`, `Heading`, `Text`, `Span`, `Time`, lists). |
-| `src/components/` | Accessible form controls, overlays, `Icon` + 150 custom SVGs, data visualization (`Chart`, `DataTable`, `Timeline`), and media carousels. |
-| `src/hooks/` | Shared stateful logic (`useClipboard`, `useControllableState`, `useDisclosure`, `useDismiss`, `useBreakpoint`). |
-| `src/providers/` | Optional contexts (`AmetistaProvider`, `ThemeProvider`, `BankingPrivacyProvider`, `CartProvider`, `ToastProvider`). |
+| Layer                            | Responsibility                                                                                                                                                                                 |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/styles/` & `src/theme/`     | CSS variables (`tokens.css`), `ThemeProvider`, `skinTokenRegistry`, and JSON/CSS/Figma token exporters.                                                                                        |
+| `src/primitives/`                | Strict HTML boundary (`Box`, `Container`, `Region`, `Article`, `Main`, `Aside`, `Nav`, `Heading`, `Text`, `Span`, `Time`, lists).                                                              |
+| `src/components/`                | Accessible form controls, overlays, `Icon` + 150 custom SVGs, data visualization (`Chart`, `DataTable`, `Timeline`), and media carousels.                                                      |
+| `src/hooks/`                     | Shared stateful logic (`useClipboard`, `useControllableState`, `useDisclosure`, `useDismiss`, `useBreakpoint`).                                                                                |
+| `src/providers/`                 | Optional contexts (`AmetistaProvider`, `ThemeProvider`, `BankingPrivacyProvider`, `CartProvider`, `ToastProvider`).                                                                            |
 | `src/sections/` & `src/domains/` | Composite layouts and vertical kits (`Banking`, `Pharmacy`, `Ecommerce`, `Food` & `WineCellar`, `Hospitality`, `Beauty`, `Legal`, `Education`, `Health`, `Accounting`, `Opala`, `Ai`, `Chat`). |
 
 > [!NOTE]
@@ -109,10 +109,7 @@ export function TransferForm() {
   return (
     <Stack space={4}>
       <MaskedInput label="Tax ID (CPF)" mask="cpf" required />
-      <CurrencyInput
-        label="Amount"
-        onNumericChange={(amount) => console.log(amount)}
-      />
+      <CurrencyInput label="Amount" onNumericChange={(amount) => console.log(amount)} />
       <DatePicker label="Scheduled date" />
     </Stack>
   )
@@ -130,9 +127,7 @@ export function PharmacyPage() {
       brand="pharmacy"
       font="dm-sans"
       tokens={{ primary: '#047857', radiusMd: '0.75rem' }}
-      defaultCartItems={[
-        { id: '1', name: 'Dipirona 500mg', price: 14.9, quantity: 1 },
-      ]}
+      defaultCartItems={[{ id: '1', name: 'Dipirona 500mg', price: 14.9, quantity: 1 }]}
     >
       <PharmacyCheckoutFlow requiresPrescription />
       <CartDrawer />
@@ -174,14 +169,14 @@ import { Icon, PixIcon, SearchIcon, WhatsAppIcon } from '@opalacorp/ametista'
 
 ## Theming & Multi-Brand Support
 
-| Category | Options |
-| --- | --- |
-| **Light Skins** | `ametista`, `opala`, `esmeralda`, `safira`, `quartzo` |
-| **Dark & A11y Skins** | `midnight`, `obsidian`, `ocean-dark`, `high-contrast` |
+| Category                    | Options                                                                                                                     |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Light Skins**             | `ametista`, `opala`, `esmeralda`, `safira`, `quartzo`                                                                       |
+| **Dark & A11y Skins**       | `midnight`, `obsidian`, `ocean-dark`, `high-contrast`                                                                       |
 | **Brand Presets (`brand`)** | `pharmacy`, `grocery`, `burger`, `snack-bar`, `restaurant`, `pizzeria`, `acai`, `wine-cellar`, `fashion`, `fintech`, `tech` |
-| **Font Presets (`font`)** | `inter`, `plus-jakarta`, `dm-sans`, `editorial`, `system`, `mono` |
-| **Densities (`density`)** | `comfortable` (40px controls), `compact` (32px controls) |
-| **Token Export** | `exportTokensAsJson()`, `exportTokensAsCss()`, `exportFigmaVariablesJson()` |
+| **Font Presets (`font`)**   | `inter`, `plus-jakarta`, `dm-sans`, `editorial`, `system`, `mono`                                                           |
+| **Densities (`density`)**   | `comfortable` (40px controls), `compact` (32px controls)                                                                    |
+| **Token Export**            | `exportTokensAsJson()`, `exportTokensAsCss()`, `exportFigmaVariablesJson()`                                                 |
 
 ---
 

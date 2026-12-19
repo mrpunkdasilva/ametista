@@ -337,7 +337,12 @@ export function ProductCard({
           layout === 'list' ? 'flex-col sm:flex-row' : 'flex-col',
         )}
       >
-        <Box className={cn('relative bg-am-surface-muted', layout === 'list' ? 'sm:w-56 shrink-0' : '')}>
+        <Box
+          className={cn(
+            'relative bg-am-surface-muted',
+            layout === 'list' ? 'sm:w-56 shrink-0' : '',
+          )}
+        >
           <CardMedia
             src={displayImage}
             alt={product.imageAlt}
@@ -355,7 +360,11 @@ export function ProductCard({
 
           <Box className="absolute top-2 right-2">
             <Button
-              aria-label={isWishlisted ? `Remover ${product.title} dos favoritos` : `Favoritar ${product.title}`}
+              aria-label={
+                isWishlisted
+                  ? `Remover ${product.title} dos favoritos`
+                  : `Favoritar ${product.title}`
+              }
               aria-pressed={isWishlisted}
               variant={isWishlisted ? 'primary' : 'secondary'}
               size="sm"
@@ -430,9 +439,7 @@ export function ProductCard({
                   <Text variant="body" className="text-lg font-bold text-am-primary">
                     {formatBrl(product.pixPrice)}
                   </Text>
-                  <Badge tone="success">
-                    no Pix
-                  </Badge>
+                  <Badge tone="success">no Pix</Badge>
                 </Inline>
                 <Text variant="caption" color="muted">
                   ou {installments}x de {formatBrl(installmentValue)} sem juros (
@@ -442,9 +449,7 @@ export function ProductCard({
 
               {product.freeShipping ? (
                 <Box>
-                  <Badge tone="neutral">
-                    Frete grátis
-                  </Badge>
+                  <Badge tone="neutral">Frete grátis</Badge>
                 </Box>
               ) : null}
             </Stack>
@@ -456,7 +461,7 @@ export function ProductCard({
                 <ShoppingBag aria-hidden="true" className="size-4" />
                 Adicionar à sacola
               </Button>
-              {(onQuickView || onCompare) ? (
+              {onQuickView || onCompare ? (
                 <Inline className="gap-2">
                   {onQuickView ? (
                     <Button

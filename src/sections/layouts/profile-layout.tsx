@@ -88,7 +88,12 @@ export function ProfileLayout({
           </Box>
 
           <Box className="mt-4 space-y-1.5">
-            <Heading level={1} variant="title-2" color="foreground" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <Heading
+              level={1}
+              variant="title-2"
+              color="foreground"
+              className="text-2xl font-bold tracking-tight sm:text-3xl"
+            >
               {name}
             </Heading>
             {subtitle ? (
@@ -97,7 +102,10 @@ export function ProfileLayout({
               </Text>
             ) : null}
             {bio ? (
-              <Text variant="body-small" className="max-w-2xl pt-1 leading-relaxed text-am-foreground/85">
+              <Text
+                variant="body-small"
+                className="max-w-2xl pt-1 leading-relaxed text-am-foreground/85"
+              >
                 {bio}
               </Text>
             ) : null}

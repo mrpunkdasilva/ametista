@@ -17,12 +17,7 @@ import {
 export type TimelineStatus = 'completed' | 'current' | 'upcoming' | 'error'
 
 export type TimelineVariant =
-  | 'default'
-  | 'alternating'
-  | 'compact'
-  | 'cards'
-  | 'milestone'
-  | 'collapsible'
+  'default' | 'alternating' | 'compact' | 'cards' | 'milestone' | 'collapsible'
 
 export interface TimelineItem {
   /** Unique identifier for the timeline entry. */
@@ -198,7 +193,10 @@ export function Timeline({
     const percentage = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0
 
     return (
-      <Stack space={2} className="mb-5 rounded-am-lg border border-am-border bg-am-surface p-4 shadow-am-sm">
+      <Stack
+        space={2}
+        className="mb-5 rounded-am-lg border border-am-border bg-am-surface p-4 shadow-am-sm"
+      >
         <Inline space={2} align="baseline" className="justify-between">
           <Text variant="body-small" className="font-semibold text-am-foreground">
             {completedCount} of {totalCount} milestones completed
@@ -491,11 +489,7 @@ export function Timeline({
 
           // Default vertical & milestone item layout
           return (
-            <ListItem
-              key={item.id}
-              aria-current={isCurrent ? 'step' : undefined}
-              className="flex"
-            >
+            <ListItem key={item.id} aria-current={isCurrent ? 'step' : undefined} className="flex">
               <Box className="flex w-full gap-3">
                 <Stack space={0} align="center" className="shrink-0">
                   {indicator}
@@ -564,11 +558,6 @@ export function StepTracker({
   })
 
   return (
-    <Timeline
-      items={items}
-      orientation={orientation}
-      ariaLabel={ariaLabel}
-      className={className}
-    />
+    <Timeline items={items} orientation={orientation} ariaLabel={ariaLabel} className={className} />
   )
 }

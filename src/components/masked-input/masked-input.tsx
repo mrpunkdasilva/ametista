@@ -218,7 +218,14 @@ export function MaskedInput({
   }
 
   return (
-    <Field label={label} hideLabel={hideLabel} hint={hint} error={error} required={required} id={id}>
+    <Field
+      label={label}
+      hideLabel={hideLabel}
+      hint={hint}
+      error={error}
+      required={required}
+      id={id}
+    >
       {({ id: inputId, describedBy, invalid, required: isRequired }) => (
         <Box className={cn('relative w-full', containerClassName)}>
           {prefix ? (

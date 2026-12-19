@@ -167,7 +167,9 @@ export function PizzaBuilder({
             </Stack>
           </Inline>
           <Badge tone="primary">
-            {selectedFlavors.length === 2 ? 'Meio a meio (2/2)' : `${selectedFlavors.length}/2 sabores`}
+            {selectedFlavors.length === 2
+              ? 'Meio a meio (2/2)'
+              : `${selectedFlavors.length}/2 sabores`}
           </Badge>
         </Inline>
 
@@ -256,21 +258,14 @@ export function PizzaBuilder({
           </Box>
         ) : null}
 
-        <Inline
-          align="center"
-          space={4}
-          className="justify-between border-t border-am-border pt-4"
-        >
+        <Inline align="center" space={4} className="justify-between border-t border-am-border pt-4">
           <Stack space={0.5}>
             <Text variant="caption" className="text-am-muted">
               {selectedFlavors.length > 0
                 ? selectedFlavors.map((f) => f.name).join(' / ')
                 : 'Nenhum sabor selecionado'}
             </Text>
-            <Span
-              aria-live="polite"
-              className="text-xl font-bold text-am-foreground"
-            >
+            <Span aria-live="polite" className="text-xl font-bold text-am-foreground">
               {brlFormatter.format(totalPrice)}
             </Span>
           </Stack>

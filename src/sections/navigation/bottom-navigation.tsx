@@ -46,7 +46,10 @@ export function BottomNavigation({
         variant === 'floating' &&
           'mx-auto max-w-md rounded-am-full border border-am-border px-2 shadow-am-md',
         variant === 'minimal' && 'border-t border-am-border',
-        fixed && (variant === 'floating' ? 'fixed inset-x-4 bottom-4 z-40' : 'fixed inset-x-0 bottom-0 z-40'),
+        fixed &&
+          (variant === 'floating'
+            ? 'fixed inset-x-4 bottom-4 z-40'
+            : 'fixed inset-x-0 bottom-0 z-40'),
         className,
       )}
     >

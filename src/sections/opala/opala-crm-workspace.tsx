@@ -202,7 +202,8 @@ export function OpalaCrmWorkspace({
 
                 {activeLead.naoContatar ? (
                   <Alert tone="danger" title="Bloqueio LGPD ativo: nao-contatar">
-                    Este lead solicitou opt-out. Envios pelo WhatsApp e ações de cadência estão bloqueados.
+                    Este lead solicitou opt-out. Envios pelo WhatsApp e ações de cadência estão
+                    bloqueados.
                   </Alert>
                 ) : null}
 

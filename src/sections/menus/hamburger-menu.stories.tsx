@@ -11,10 +11,31 @@ const meta: Meta<typeof HamburgerMenu> = {
     title: 'Navigation',
     description: 'Access the main sections of the application.',
     items: [
-      { id: 'home', label: 'Home', href: '#home', icon: <Home aria-hidden="true" className="size-4" />, active: true },
-      { id: 'components', label: 'Components', href: '#components', icon: <Layers aria-hidden="true" className="size-4" /> },
-      { id: 'docs', label: 'Documentation', href: '#docs', icon: <BookOpen aria-hidden="true" className="size-4" /> },
-      { id: 'settings', label: 'Settings', href: '#settings', icon: <Settings aria-hidden="true" className="size-4" /> },
+      {
+        id: 'home',
+        label: 'Home',
+        href: '#home',
+        icon: <Home aria-hidden="true" className="size-4" />,
+        active: true,
+      },
+      {
+        id: 'components',
+        label: 'Components',
+        href: '#components',
+        icon: <Layers aria-hidden="true" className="size-4" />,
+      },
+      {
+        id: 'docs',
+        label: 'Documentation',
+        href: '#docs',
+        icon: <BookOpen aria-hidden="true" className="size-4" />,
+      },
+      {
+        id: 'settings',
+        label: 'Settings',
+        href: '#settings',
+        icon: <Settings aria-hidden="true" className="size-4" />,
+      },
     ],
     footer: (
       <Button variant="primary" className="w-full">

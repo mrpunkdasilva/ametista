@@ -21,16 +21,7 @@ import {
 } from '../../components/icon'
 import { Input } from '../../components/input/input'
 import { cn } from '../../lib/cn'
-import {
-  Article,
-  Box,
-  Grid,
-  Heading,
-  Inline,
-  Region,
-  Stack,
-  Text,
-} from '../../primitives'
+import { Article, Box, Grid, Heading, Inline, Region, Stack, Text } from '../../primitives'
 
 export type BanquetEventType = 'wedding' | 'graduation' | 'corporate'
 
@@ -108,8 +99,10 @@ function renderEventTypeIcon(type: BanquetEventType) {
 }
 
 function renderAddOnIcon(category: BanquetAddOnCategory) {
-  if (category === 'dj') return <SparklesIcon aria-hidden="true" className="size-4 text-am-primary" />
-  if (category === 'decor') return <FlowerIcon aria-hidden="true" className="size-4 text-am-primary" />
+  if (category === 'dj')
+    return <SparklesIcon aria-hidden="true" className="size-4 text-am-primary" />
+  if (category === 'decor')
+    return <FlowerIcon aria-hidden="true" className="size-4 text-am-primary" />
   return <CameraIcon aria-hidden="true" className="size-4 text-am-primary" />
 }
 
@@ -150,8 +143,7 @@ export function BanquetQuoteSimulator({
   const subtotalAddOns = selectedAddOns.reduce((acc, item) => acc + item.price, 0)
   const totalAmount = subtotalMenu + subtotalAddOns
 
-  const eventTypeLabel =
-    EVENT_TYPE_OPTIONS.find((item) => item.id === eventType)?.label ?? 'Evento'
+  const eventTypeLabel = EVENT_TYPE_OPTIONS.find((item) => item.id === eventType)?.label ?? 'Evento'
 
   const whatsappMessage = useMemo(() => {
     const addOnLines =
@@ -216,7 +208,10 @@ export function BanquetQuoteSimulator({
   }
 
   return (
-    <Region aria-label={`Simulador de orçamento - ${venueName}`} className={cn('w-full', className)}>
+    <Region
+      aria-label={`Simulador de orçamento - ${venueName}`}
+      className={cn('w-full', className)}
+    >
       <Grid columns={{ mobile: 1, desktop: 3 }} space={6}>
         <Box className="lg:col-span-2">
           <Stack space={6}>

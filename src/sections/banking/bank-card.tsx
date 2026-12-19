@@ -44,7 +44,8 @@ const brandLabels: Record<BankCardBrand, string> = {
 const variantClasses: Record<BankCardVariant, string> = {
   primary: 'bg-am-primary text-am-primary-fg border-transparent',
   dark: 'bg-am-foreground text-am-surface border-transparent',
-  gradient: 'bg-gradient-to-br from-am-primary to-am-primary-active text-am-primary-fg border-transparent',
+  gradient:
+    'bg-gradient-to-br from-am-primary to-am-primary-active text-am-primary-fg border-transparent',
 }
 
 /**
@@ -144,30 +145,20 @@ export function BankCard({
 
       <Stack direction="row" align="end" justify="between" space={4} className="text-xs">
         <Box className="min-w-0">
-          <Text className="text-xs text-inherit opacity-75">
-            Titular
-          </Text>
+          <Text className="text-xs text-inherit opacity-75">Titular</Text>
           <Text truncate className="text-sm font-semibold uppercase tracking-wide text-inherit">
             {holderName}
           </Text>
         </Box>
         <Inline align="end" space={4} wrap={false} className="shrink-0">
           <Box>
-            <Text className="text-xs text-inherit opacity-75">
-              Validade
-            </Text>
-            <Text className="font-mono text-sm font-semibold text-inherit">
-              {expiry}
-            </Text>
+            <Text className="text-xs text-inherit opacity-75">Validade</Text>
+            <Text className="font-mono text-sm font-semibold text-inherit">{expiry}</Text>
           </Box>
           {cvv !== undefined ? (
             <Box>
-              <Text className="text-xs text-inherit opacity-75">
-                CVV
-              </Text>
-              <Text className="font-mono text-sm font-semibold text-inherit">
-                {displayedCvv}
-              </Text>
+              <Text className="text-xs text-inherit opacity-75">CVV</Text>
+              <Text className="font-mono text-sm font-semibold text-inherit">{displayedCvv}</Text>
             </Box>
           ) : null}
         </Inline>

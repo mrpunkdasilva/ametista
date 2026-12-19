@@ -191,11 +191,7 @@ describe('Timeline', () => {
 
   it('renderiza variante collapsible com expansão padrão para current e alternância por botão', async () => {
     const { container } = render(
-      <Timeline
-        items={collapsibleItems}
-        variant="collapsible"
-        ariaLabel="Histórico expansível"
-      />,
+      <Timeline items={collapsibleItems} variant="collapsible" ariaLabel="Histórico expansível" />,
     )
 
     const specButton = screen.getByRole('button', { name: 'Especificação aprovada' })

@@ -31,7 +31,11 @@ export function SubHeader({
         {breadcrumb ? <Box>{breadcrumb}</Box> : null}
         <Stack space={4} justify="between" className="sm:flex-row sm:items-center">
           <Stack space={1}>
-            <Heading level={1} variant="title-2" className="text-xl font-bold tracking-tight sm:text-2xl">
+            <Heading
+              level={1}
+              variant="title-2"
+              className="text-xl font-bold tracking-tight sm:text-2xl"
+            >
               {title}
             </Heading>
             {description ? (

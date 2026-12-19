@@ -2,12 +2,7 @@ export type TaxObligationType = 'DAS' | 'DARF' | 'FGTS' | 'INSS' | 'IPTU' | 'Lic
 
 export type TaxObligationStatus = 'due' | 'paid' | 'overdue'
 
-export type DocumentCategory =
-  | 'bank-statement'
-  | 'invoice'
-  | 'timesheet'
-  | 'tax-receipt'
-  | 'other'
+export type DocumentCategory = 'bank-statement' | 'invoice' | 'timesheet' | 'tax-receipt' | 'other'
 
 export type CompanyProcessType = 'cnpj-opening' | 'permits' | 'vehicle-transfer'
 

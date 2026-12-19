@@ -139,13 +139,7 @@ export interface HeroAnnouncementProps extends HTMLAttributes<HTMLAnchorElement>
   badge?: ReactNode
 }
 
-function HeroAnnouncement({
-  href,
-  badge,
-  className,
-  children,
-  ...props
-}: HeroAnnouncementProps) {
+function HeroAnnouncement({ href, badge, className, children, ...props }: HeroAnnouncementProps) {
   return (
     <a
       href={href}
@@ -156,9 +150,7 @@ function HeroAnnouncement({
       {...props}
     >
       {badge ? (
-        <Span
-          className="rounded-am-full bg-am-primary px-2 py-0.5 text-[11px] font-semibold text-am-primary-fg"
-        >
+        <Span className="rounded-am-full bg-am-primary px-2 py-0.5 text-[11px] font-semibold text-am-primary-fg">
           {badge}
         </Span>
       ) : null}
@@ -197,7 +189,10 @@ function HeroTitle({ as = 'h1', className, children, ...props }: HeroTitleProps)
 function HeroDescription({ className, children, ...props }: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <Text
-      className={cn('text-inherit max-w-2xl text-base leading-relaxed opacity-80 sm:text-lg', className)}
+      className={cn(
+        'text-inherit max-w-2xl text-base leading-relaxed opacity-80 sm:text-lg',
+        className,
+      )}
       {...props}
       color={props.color as TextProps['color']}
     >
@@ -243,9 +238,7 @@ function HeroStats({ items, className, ...props }: HeroStatsProps) {
     >
       {items.map((item) => (
         <Stack key={item.label} space={1}>
-          <DescriptionTerm className="text-xs font-medium opacity-75">
-            {item.label}
-          </DescriptionTerm>
+          <DescriptionTerm className="text-xs font-medium opacity-75">{item.label}</DescriptionTerm>
           <DescriptionDetails className="text-2xl font-bold tracking-tight">
             {item.value}
           </DescriptionDetails>
@@ -264,9 +257,7 @@ function HeroChecklist({ items, className, ...props }: HeroChecklistProps) {
     <List className={cn('mt-2 flex flex-col gap-2 text-sm', className)} {...props}>
       {items.map((item) => (
         <ListItem key={item} className="flex items-center gap-2.5">
-          <Span
-            className="inline-flex size-5 shrink-0 items-center justify-center rounded-am-full bg-am-secondary text-am-secondary-fg"
-          >
+          <Span className="inline-flex size-5 shrink-0 items-center justify-center rounded-am-full bg-am-secondary text-am-secondary-fg">
             <Check aria-hidden="true" className="size-3.5" />
           </Span>
           <Span>{item}</Span>

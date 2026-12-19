@@ -272,10 +272,7 @@ export function AppointmentSlotPicker({
                         </Button>
                       </Inline>
                       {waitlistJoined ? (
-                        <Alert
-                          tone="success"
-                          title="Waitlist alert active"
-                        >
+                        <Alert tone="success" title="Waitlist alert active">
                           We will message you on WhatsApp as soon as a matching cancellation occurs.
                         </Alert>
                       ) : null}
@@ -388,11 +385,7 @@ export function BookingConfirmation({
       title: 'In Service',
       description: `Care in progress with ${professionalName}.`,
       status:
-        status === 'in-service'
-          ? 'current'
-          : status === 'completed'
-            ? 'completed'
-            : 'upcoming',
+        status === 'in-service' ? 'current' : status === 'completed' ? 'completed' : 'upcoming',
     },
     {
       id: 'completed',
@@ -424,10 +417,7 @@ export function BookingConfirmation({
         <Card.Content className="p-5 sm:p-6">
           {showConfirmedView ? (
             <Stack space={5}>
-              <Alert
-                tone="success"
-                title="Appointment confirmed"
-              >
+              <Alert tone="success" title="Appointment confirmed">
                 {serviceSummary} • {appointmentDateTime} with {professionalName}
               </Alert>
 

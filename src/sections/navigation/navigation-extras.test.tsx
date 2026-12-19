@@ -77,17 +77,28 @@ describe('Novos componentes de navegação', () => {
     render(
       <div>
         <SkipLinks alwaysVisible />
-        <NavigationRail items={[{ id: 'h', label: 'Início', icon: <Home aria-hidden="true" />, active: true }]} />
+        <NavigationRail
+          items={[{ id: 'h', label: 'Início', icon: <Home aria-hidden="true" />, active: true }]}
+        />
         <TableOfContents activeId="s1" items={[{ id: 's1', label: 'Seção 1' }]} />
-        <QuickDock items={[{ id: 'd1', label: 'Camadas', icon: <Layers aria-hidden="true" />, active: true }]} />
+        <QuickDock
+          items={[
+            { id: 'd1', label: 'Camadas', icon: <Layers aria-hidden="true" />, active: true },
+          ]}
+        />
         <FilterNavigation
           items={[{ id: 'all', label: 'Todos', count: 10, active: true, onClick: onFilter }]}
         />
       </div>,
     )
 
-    expect(screen.getByRole('link', { name: 'Pular para o conteúdo principal' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Seção 1' })).toHaveAttribute('aria-current', 'location')
+    expect(
+      screen.getByRole('link', { name: 'Pular para o conteúdo principal' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Seção 1' })).toHaveAttribute(
+      'aria-current',
+      'location',
+    )
     await user.click(screen.getByRole('button', { name: /Todos/i }))
     expect(onFilter).toHaveBeenCalledTimes(1)
   })

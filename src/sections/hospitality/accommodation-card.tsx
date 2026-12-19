@@ -417,14 +417,13 @@ export function AccommodationCard({
             size="sm"
             variant={isFavorite ? 'primary' : 'secondary'}
             aria-pressed={isFavorite}
-            aria-label={isFavorite ? `Remove ${title} from favorites` : `Save ${title} to favorites`}
+            aria-label={
+              isFavorite ? `Remove ${title} from favorites` : `Save ${title} to favorites`
+            }
             onClick={() => setIsFavorite(!isFavorite)}
             className="size-8 rounded-full p-0"
           >
-            <Heart
-              aria-hidden="true"
-              className={cn('size-4', isFavorite && 'fill-current')}
-            />
+            <Heart aria-hidden="true" className={cn('size-4', isFavorite && 'fill-current')} />
           </Button>
         }
         className="aspect-[4/3] w-full"

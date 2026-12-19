@@ -28,8 +28,7 @@ export function MetricStrip({
   label = 'Indicadores principais',
   className,
 }: MetricStripProps) {
-  const resolvedColumns =
-    columns ?? (items.length <= 2 ? 2 : items.length === 3 ? 3 : 4)
+  const resolvedColumns = columns ?? (items.length <= 2 ? 2 : items.length === 3 ? 3 : 4)
 
   return (
     <Region aria-label={label} className={cn('w-full', className)}>

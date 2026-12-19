@@ -110,8 +110,7 @@ const sampleArticle: BlogArticleDetail = {
         'When teams encode colors purely by palette shade, every dark mode or brand theme requires manual overrides across dozens of components.',
         'By naming tokens after surface, foreground, muted text, and focus boundaries, components inherit accessible contrast automatically.',
       ],
-      quote:
-        'A design token is a contract between visual intent and accessible implementation.',
+      quote: 'A design token is a contract between visual intent and accessible implementation.',
     },
     {
       id: 'focus-and-landmarks',
@@ -133,22 +132,12 @@ const sampleArticle: BlogArticleDetail = {
 
 export const FeaturedHero: Story = {
   name: 'EditorialFeaturedHero',
-  render: () => (
-    <EditorialFeaturedHero
-      post={samplePosts[0]}
-      onReadPost={() => undefined}
-    />
-  ),
+  render: () => <EditorialFeaturedHero post={samplePosts[0]} onReadPost={() => undefined} />,
 }
 
 export const PostGrid: Story = {
   name: 'BlogPostGrid',
-  render: () => (
-    <BlogPostGrid
-      posts={samplePosts}
-      onSelectPost={() => undefined}
-    />
-  ),
+  render: () => <BlogPostGrid posts={samplePosts} onSelectPost={() => undefined} />,
 }
 
 export const ArticleReader: Story = {
@@ -188,14 +177,8 @@ export const FullEditorialExperience: Story = {
 
     return (
       <Stack space={8}>
-        <EditorialFeaturedHero
-          post={samplePosts[0]}
-          onReadPost={(post) => setSelectedPost(post)}
-        />
-        <BlogPostGrid
-          posts={samplePosts}
-          onSelectPost={(post) => setSelectedPost(post)}
-        />
+        <EditorialFeaturedHero post={samplePosts[0]} onReadPost={(post) => setSelectedPost(post)} />
+        <BlogPostGrid posts={samplePosts} onSelectPost={(post) => setSelectedPost(post)} />
       </Stack>
     )
   },

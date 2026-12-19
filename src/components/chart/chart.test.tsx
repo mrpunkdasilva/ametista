@@ -90,14 +90,18 @@ describe('Chart', () => {
     expect(screen.getAllByText('185 un').length).toBeGreaterThanOrEqual(1)
 
     fireEvent.blur(febBar)
-    expect(screen.getByText('Hover or focus a data point to inspect its value.')).toBeInTheDocument()
+    expect(
+      screen.getByText('Hover or focus a data point to inspect its value.'),
+    ).toBeInTheDocument()
 
     const aprBar = screen.getByRole('button', { name: 'Apr: 240 un' })
     fireEvent.mouseEnter(aprBar)
     expect(screen.getByText('Apr:')).toBeInTheDocument()
 
     fireEvent.mouseLeave(aprBar)
-    expect(screen.getByText('Hover or focus a data point to inspect its value.')).toBeInTheDocument()
+    expect(
+      screen.getByText('Hover or focus a data point to inspect its value.'),
+    ).toBeInTheDocument()
   })
 
   it('exibe estado vazio quando não há dados', async () => {
@@ -109,40 +113,37 @@ describe('Chart', () => {
     await expectNoA11yViolations(container)
   })
 
-  it.each(newChartTypes)(
-    'renderiza e permite inspeção interativa para o tipo %s',
-    (chartType) => {
-      const isMultiSeries =
-        chartType === 'stacked-bar' ||
-        chartType === 'grouped-bar' ||
-        chartType === 'stacked-area' ||
-        chartType === 'multi-line' ||
-        chartType === 'heatmap'
+  it.each(newChartTypes)('renderiza e permite inspeção interativa para o tipo %s', (chartType) => {
+    const isMultiSeries =
+      chartType === 'stacked-bar' ||
+      chartType === 'grouped-bar' ||
+      chartType === 'stacked-area' ||
+      chartType === 'multi-line' ||
+      chartType === 'heatmap'
 
-      render(
-        <Chart
-          type={chartType}
-          title={`Gráfico ${chartType}`}
-          data={sampleData}
-          series={isMultiSeries ? sampleSeries : undefined}
-          max={250}
-        />,
-      )
+    render(
+      <Chart
+        type={chartType}
+        title={`Gráfico ${chartType}`}
+        data={sampleData}
+        series={isMultiSeries ? sampleSeries : undefined}
+        max={250}
+      />,
+    )
 
-      const buttons = screen.getAllByRole('button')
-      expect(buttons.length).toBeGreaterThan(0)
+    const buttons = screen.getAllByRole('button')
+    expect(buttons.length).toBeGreaterThan(0)
 
-      fireEvent.focus(buttons[0])
-      expect(
-        screen.queryByText('Hover or focus a data point to inspect its value.'),
-      ).not.toBeInTheDocument()
+    fireEvent.focus(buttons[0])
+    expect(
+      screen.queryByText('Hover or focus a data point to inspect its value.'),
+    ).not.toBeInTheDocument()
 
-      fireEvent.blur(buttons[0])
-      expect(
-        screen.getByText('Hover or focus a data point to inspect its value.'),
-      ).toBeInTheDocument()
-    },
-  )
+    fireEvent.blur(buttons[0])
+    expect(
+      screen.getByText('Hover or focus a data point to inspect its value.'),
+    ).toBeInTheDocument()
+  })
 
   it('renderiza séries múltiplas com legenda dedicada e inspeção por série', async () => {
     const { container } = render(

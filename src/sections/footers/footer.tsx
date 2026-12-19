@@ -4,16 +4,7 @@ import { cn } from '../../lib/cn'
 import { Button } from '../../components/button/button'
 import { Input } from '../../components/input/input'
 import { Link } from '../../components/link/link'
-import {
-  Box,
-  Heading,
-  Inline,
-  LandmarkFooter,
-  List,
-  ListItem,
-  Text,
-  Stack,
-} from '../../primitives'
+import { Box, Heading, Inline, LandmarkFooter, List, ListItem, Text, Stack } from '../../primitives'
 
 export const footerVariants = cva('w-full text-am-foreground', {
   variants: {
@@ -52,8 +43,7 @@ export interface FooterNewsletterConfig {
 }
 
 export interface FooterProps
-  extends HTMLAttributes<HTMLElement>,
-    VariantProps<typeof footerVariants> {
+  extends HTMLAttributes<HTMLElement>, VariantProps<typeof footerVariants> {
   layout?: 'columns' | 'centered' | 'minimal'
   brand?: ReactNode
   description?: ReactNode
@@ -204,7 +194,10 @@ export function Footer({
                     {newsletter.description}
                   </Text>
                 ) : null}
-                <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2 sm:flex-row sm:items-end">
+                <form
+                  onSubmit={handleNewsletterSubmit}
+                  className="flex flex-col gap-2 sm:flex-row sm:items-end"
+                >
                   <Input
                     type="email"
                     required

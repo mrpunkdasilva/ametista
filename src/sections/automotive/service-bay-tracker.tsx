@@ -11,25 +11,16 @@ import {
   WhatsAppIcon,
 } from '../../components/icon'
 import { Progress } from '../../components/progress/progress'
-import { Timeline, type TimelineItem, type TimelineStatus } from '../../components/timeline/timeline'
-import { cn } from '../../lib/cn'
 import {
-  Article,
-  Box,
-  Heading,
-  Inline,
-  Region,
-  Stack,
-  Text,
-} from '../../primitives'
+  Timeline,
+  type TimelineItem,
+  type TimelineStatus,
+} from '../../components/timeline/timeline'
+import { cn } from '../../lib/cn'
+import { Article, Box, Heading, Inline, Region, Stack, Text } from '../../primitives'
 
 export type ServiceBayStage =
-  | 'checkin'
-  | 'diagnostics'
-  | 'awaiting-approval'
-  | 'in-progress'
-  | 'road-test'
-  | 'ready-for-pickup'
+  'checkin' | 'diagnostics' | 'awaiting-approval' | 'in-progress' | 'road-test' | 'ready-for-pickup'
 
 export interface ServiceBayStageEntry {
   stage: ServiceBayStage
@@ -139,9 +130,7 @@ export function ServiceBayTracker({
   onNotifyCustomer,
   className,
 }: ServiceBayTrackerProps) {
-  const currentIndex = SERVICE_BAY_STAGE_ORDER.findIndex(
-    (entry) => entry.stage === currentStage,
-  )
+  const currentIndex = SERVICE_BAY_STAGE_ORDER.findIndex((entry) => entry.stage === currentStage)
   const safeCurrentIndex = currentIndex === -1 ? 0 : currentIndex
   const completionPercentage = Math.round(
     ((safeCurrentIndex + 1) / SERVICE_BAY_STAGE_ORDER.length) * 100,
@@ -235,11 +224,7 @@ export function ServiceBayTracker({
             showValue
           />
 
-          <Timeline
-            items={timelineItems}
-            variant="default"
-            ariaLabel="Etapas do serviço no box"
-          />
+          <Timeline items={timelineItems} variant="default" ariaLabel="Etapas do serviço no box" />
         </Stack>
       </Card>
     </Region>
@@ -257,9 +242,7 @@ export function MaintenanceReminder({
 
   const filteredReminders = useMemo(
     () =>
-      statusFilter === 'all'
-        ? reminders
-        : reminders.filter((item) => item.status === statusFilter),
+      statusFilter === 'all' ? reminders : reminders.filter((item) => item.status === statusFilter),
     [reminders, statusFilter],
   )
 
@@ -289,12 +272,8 @@ export function MaintenanceReminder({
             </Inline>
 
             <Inline space={2} wrap>
-              {overdueCount > 0 ? (
-                <Badge tone="danger">{overdueCount} atrasada(s)</Badge>
-              ) : null}
-              {upcomingCount > 0 ? (
-                <Badge tone="warning">{upcomingCount} próxima(s)</Badge>
-              ) : null}
+              {overdueCount > 0 ? <Badge tone="danger">{overdueCount} atrasada(s)</Badge> : null}
+              {upcomingCount > 0 ? <Badge tone="warning">{upcomingCount} próxima(s)</Badge> : null}
             </Inline>
           </Inline>
 
@@ -333,9 +312,7 @@ export function MaintenanceReminder({
               {filteredReminders.map((item) => {
                 const statusMeta = MAINTENANCE_STATUS_META[item.status]
                 const remainingKm =
-                  item.dueMileageKm !== undefined
-                    ? item.dueMileageKm - currentMileageKm
-                    : undefined
+                  item.dueMileageKm !== undefined ? item.dueMileageKm - currentMileageKm : undefined
 
                 return (
                   <Article
@@ -359,10 +336,7 @@ export function MaintenanceReminder({
                         <Inline space={3} wrap>
                           {item.dueDate ? (
                             <Inline align="center" space={1}>
-                              <CalendarIcon
-                                aria-hidden="true"
-                                className="size-3.5 text-am-muted"
-                              />
+                              <CalendarIcon aria-hidden="true" className="size-3.5 text-am-muted" />
                               <Text variant="caption" color="muted">
                                 Prevista: {item.dueDate}
                               </Text>

@@ -148,15 +148,9 @@ export function AvailabilityRulesEditor({
   const [weeklyDays, setWeeklyDays] = useState<WeeklyDayRule[]>(
     initialRules?.weeklyDays ?? DEFAULT_WEEKLY_DAYS,
   )
-  const [bufferBefore, setBufferBefore] = useState(
-    String(initialRules?.bufferBeforeMinutes ?? 10),
-  )
-  const [bufferAfter, setBufferAfter] = useState(
-    String(initialRules?.bufferAfterMinutes ?? 10),
-  )
-  const [minimumNotice, setMinimumNotice] = useState(
-    String(initialRules?.minimumNoticeHours ?? 4),
-  )
+  const [bufferBefore, setBufferBefore] = useState(String(initialRules?.bufferBeforeMinutes ?? 10))
+  const [bufferAfter, setBufferAfter] = useState(String(initialRules?.bufferAfterMinutes ?? 10))
+  const [minimumNotice, setMinimumNotice] = useState(String(initialRules?.minimumNoticeHours ?? 4))
   const [blockedDates, setBlockedDates] = useState<BlockedDateRule[]>(
     initialRules?.blockedDates ?? [],
   )
@@ -172,11 +166,7 @@ export function AvailabilityRulesEditor({
     )
   }
 
-  const handleTimeChange = (
-    dayKey: WeekdayKey,
-    field: 'startTime' | 'endTime',
-    value: string,
-  ) => {
+  const handleTimeChange = (dayKey: WeekdayKey, field: 'startTime' | 'endTime', value: string) => {
     setSavedNotice(false)
     setWeeklyDays((prev) =>
       prev.map((item) => (item.day === dayKey ? { ...item, [field]: value } : item)),
@@ -446,7 +436,9 @@ export function ScheduledEventsPanel({
   const [statusFilter, setStatusFilter] = useState<'all' | ScheduledEventStatus>('all')
   const [reschedulingId, setReschedulingId] = useState<string | null>(null)
   const [rescheduleDate, setRescheduleDate] = useState<string | undefined>(undefined)
-  const [rescheduleSlot, setRescheduleSlot] = useState<string>(availableRescheduleSlots[0] ?? '09:00')
+  const [rescheduleSlot, setRescheduleSlot] = useState<string>(
+    availableRescheduleSlots[0] ?? '09:00',
+  )
   const [cancellingId, setCancellingId] = useState<string | null>(null)
   const [cancelReason, setCancelReason] = useState('')
 
@@ -537,13 +529,7 @@ export function ScheduledEventsPanel({
               const isCancelling = cancellingId === item.id
 
               return (
-                <Article
-                  key={item.id}
-                  padding={5}
-                  radius="lg"
-                  border
-                  background="surface"
-                >
+                <Article key={item.id} padding={5} radius="lg" border background="surface">
                   <Stack space={4}>
                     <Inline align="start" wrap className="justify-between gap-3">
                       <Stack space={1}>

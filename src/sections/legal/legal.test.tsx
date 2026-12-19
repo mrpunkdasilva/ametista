@@ -64,7 +64,9 @@ describe('LegalTech Section', () => {
     )
 
     expect(screen.getByText('1023456-78.2025.8.26.0100')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Visualizar processo 1023456-78.2025.8.26.0100' }))
+    await user.click(
+      screen.getByRole('button', { name: 'Visualizar processo 1023456-78.2025.8.26.0100' }),
+    )
     expect(onSelectCase).toHaveBeenCalledTimes(1)
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     expect(screen.getByText('Processo 1023456-78.2025.8.26.0100')).toBeInTheDocument()

@@ -6,7 +6,12 @@ const frameworkOptions: ComboboxOption[] = [
   { value: 'vue', label: 'Vue', description: 'Approachable and versatile web framework' },
   { value: 'svelte', label: 'Svelte', description: 'Cybernetically enhanced web apps' },
   { value: 'solid', label: 'SolidJS', description: 'Simple and performant reactivity' },
-  { value: 'angular', label: 'Angular', description: 'Full-featured enterprise framework', disabled: true },
+  {
+    value: 'angular',
+    label: 'Angular',
+    description: 'Full-featured enterprise framework',
+    disabled: true,
+  },
 ]
 
 const meta = {

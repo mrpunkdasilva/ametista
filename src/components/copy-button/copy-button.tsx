@@ -50,9 +50,7 @@ export function CopyButton({
       >
         {copied ? copiedLabel : label}
       </Button>
-      <VisuallyHidden role="status">
-        {copied ? copiedLabel : ''}
-      </VisuallyHidden>
+      <VisuallyHidden role="status">{copied ? copiedLabel : ''}</VisuallyHidden>
     </Span>
   )
 }

@@ -59,9 +59,7 @@ export function PharmacyAlert({ type, title, description, className }: PharmacyA
         <Text variant="body-small" className="font-semibold text-inherit">
           {title}
         </Text>
-        <Text className="text-xs leading-relaxed text-inherit opacity-90">
-          {description}
-        </Text>
+        <Text className="text-xs leading-relaxed text-inherit opacity-90">{description}</Text>
       </Stack>
     </Box>
   )

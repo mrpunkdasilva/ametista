@@ -82,9 +82,7 @@ function Gallery() {
         actions={
           <div className="flex items-center gap-2">
             <CartButton items={[{ id: '1', name: 'Dipirona', quantity: 1, price: 'R$ 12,90' }]} />
-            <NotificationButton
-              notifications={[{ id: '1', title: 'Aviso do sistema' }]}
-            />
+            <NotificationButton notifications={[{ id: '1', title: 'Aviso do sistema' }]} />
             <AvatarMenu
               user={{ name: 'Ana Silva', email: 'ana@opala.dev', initials: 'AS' }}
               items={[{ id: 'profile', label: 'Perfil', onSelect: () => {} }]}
@@ -92,9 +90,7 @@ function Gallery() {
           </div>
         }
         mobileMenu={
-          <HamburgerMenu
-            items={[{ id: 'home', label: 'Início', href: '#inicio', active: true }]}
-          />
+          <HamburgerMenu items={[{ id: 'home', label: 'Início', href: '#inicio', active: true }]} />
         }
       />
       <main className="flex flex-col gap-4">
@@ -116,138 +112,150 @@ function Gallery() {
           </Hero.Content>
         </Hero>
         <Button>Continuar</Button>
-      <IconButton label="Buscar" icon={<Search aria-hidden="true" className="size-4" />} />
-      <Link href="/catalogo">Ver catálogo</Link>
-      <Input label="E-mail" type="email" hint="Usado para contato" />
-      <Textarea label="Observações" placeholder="Digite aqui" />
-      <Checkbox label="Aceito os termos" />
-      <Switch label="Notificações" />
-      <RadioGroup
-        label="Entrega"
-        options={[
-          { label: 'Retirada', value: 'retirada' },
-          { label: 'Domicílio', value: 'entrega' },
-        ]}
+        <IconButton label="Buscar" icon={<Search aria-hidden="true" className="size-4" />} />
+        <Link href="/catalogo">Ver catálogo</Link>
+        <Input label="E-mail" type="email" hint="Usado para contato" />
+        <Textarea label="Observações" placeholder="Digite aqui" />
+        <Checkbox label="Aceito os termos" />
+        <Switch label="Notificações" />
+        <RadioGroup
+          label="Entrega"
+          options={[
+            { label: 'Retirada', value: 'retirada' },
+            { label: 'Domicílio', value: 'entrega' },
+          ]}
+        />
+        <Select
+          label="Cidade"
+          options={[
+            { label: 'Francisco Morato', value: 'fm' },
+            { label: 'Franco da Rocha', value: 'fr' },
+          ]}
+        />
+        <Tabs
+          label="Detalhes"
+          items={[
+            { value: 'um', label: 'Um', content: 'Primeiro painel' },
+            { value: 'dois', label: 'Dois', content: 'Segundo painel' },
+          ]}
+        />
+        <Accordion
+          items={[{ value: 'faq-1', title: 'Prazo de entrega', content: 'Até 2 dias úteis.' }]}
+        />
+        <Card>
+          <Card.Header>
+            <Card.Eyebrow>Destaque</Card.Eyebrow>
+            <Card.Title as="h2">Produto exemplo</Card.Title>
+          </Card.Header>
+          <Card.Content>Conteúdo do cartão</Card.Content>
+        </Card>
+        <Table regionLabel="Resumo de itens">
+          <Table.Caption srOnly>Resumo de itens</Table.Caption>
+          <Table.Header>
+            <Table.Row>
+              <Table.Head>Item</Table.Head>
+              <Table.Head numeric>Qtd.</Table.Head>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            <Table.Row>
+              <Table.Cell>Vitamina C</Table.Cell>
+              <Table.Cell numeric>2</Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table>
+        <Divider />
+        <div aria-busy="true">
+          <Skeleton width={120} height={16} />
+        </div>
+        <Alert tone="success" title="Salvo">
+          Alterações aplicadas.
+        </Alert>
+        <Badge>Ativo</Badge>
+        <Avatar alt="Ana Silva" />
+        <AiStatus state="searching" detail="2 fontes" onCancel={() => {}} />
+        <PromptSuggestions items={[{ id: 'resumo', label: 'Resumir' }]} onSelect={() => {}} />
+        <Progress label="Envio" value={50} />
+        <Pagination totalPages={3} />
+        <LogoCloud
+          title="Parceiros"
+          logos={[
+            {
+              id: 'opala',
+              name: 'Opala',
+              logo: <Logo name="Opala" preset="prism" tone="foreground" />,
+            },
+            { id: 'ametista', name: 'Ametista', logo: <Logo name="Ametista" tone="foreground" /> },
+          ]}
+        />
+        <Section title="Grade modular">
+          <SplitLayout primary={<p>Coluna 1</p>} secondary={<p>Coluna 2</p>} />
+          <BentoGrid columns={2}>
+            <BentoGrid.Item colSpan={2}>Bloco destaque</BentoGrid.Item>
+          </BentoGrid>
+        </Section>
+        <EmptyState title="Sem itens" description="Adicione um item para começar." />
+        <Stepper
+          steps={[
+            { id: '1', title: 'Dados' },
+            { id: '2', title: 'Envio' },
+          ]}
+          currentStep={0}
+        />
+        <OtpInput label="Código de verificação" length={4} />
+        <TagInput label="Etiquetas" defaultTags={['React']} />
+        <Rating label="Avaliação" defaultValue={4} />
+        <CopyButton value="123456" />
+        <StatCard label="Pedidos" value="128" change="+12%" trend="up" />
+        <KeyValueList items={[{ label: 'Status', value: 'Ativo' }]} />
+        <ModelSelector
+          options={[
+            { id: 'precise', name: 'Preciso', description: 'Respostas diretas.' },
+            { id: 'creative', name: 'Criativo', description: 'Mais variação.' },
+          ]}
+        />
+        <ChatInput onSend={() => {}} />
+        <BankCard holderName="ANA SILVA" last4="4242" expiry="12/28" />
+        <BankCard3D holderName="ANA SILVA" last4="9014" expiry="11/28" />
+        <ParallaxCarousel
+          ariaLabel="Cartões em destaque"
+          items={[<div key="1">Slide A</div>, <div key="2">Slide B</div>]}
+        />
+        <PrescriptionBadge type="simple" />
+        <MedicationCard name="Vitamina C 500mg" price="R$ 24,90" prescription="none" />
+        <Carousel
+          ariaLabel="Destaques"
+          items={[<div key="1">Slide 1</div>, <div key="2">Slide 2</div>]}
+        />
+        <SidebarNavigation
+          groups={[
+            { id: 'g1', title: 'Menu', items: [{ id: 'i1', label: 'Item 1', active: true }] },
+          ]}
+        />
+        <TableOfContents activeId="s1" items={[{ id: 's1', label: 'Introdução' }]} />
+        <QuickDock
+          items={[{ id: 'q1', label: 'Início', icon: <Home aria-hidden="true" />, active: true }]}
+        />
+        <FilterNavigation items={[{ id: 'f1', label: 'Todos', count: 5, active: true }]} />
+        <BottomNavigation
+          items={[
+            {
+              id: 'home',
+              label: 'Início',
+              href: '#inicio',
+              icon: <Home aria-hidden="true" />,
+              active: true,
+            },
+            { id: 'profile', label: 'Perfil', href: '#perfil', icon: <User aria-hidden="true" /> },
+          ]}
+        />
+      </main>
+      <Footer
+        brand={<span>Ametista</span>}
+        columns={[{ title: 'Produto', links: [{ label: 'Componentes', href: '#componentes' }] }]}
+        copyright="© 2026 Opala"
       />
-      <Select
-        label="Cidade"
-        options={[
-          { label: 'Francisco Morato', value: 'fm' },
-          { label: 'Franco da Rocha', value: 'fr' },
-        ]}
-      />
-      <Tabs
-        label="Detalhes"
-        items={[
-          { value: 'um', label: 'Um', content: 'Primeiro painel' },
-          { value: 'dois', label: 'Dois', content: 'Segundo painel' },
-        ]}
-      />
-      <Accordion
-        items={[
-          { value: 'faq-1', title: 'Prazo de entrega', content: 'Até 2 dias úteis.' },
-        ]}
-      />
-      <Card>
-        <Card.Header>
-          <Card.Eyebrow>Destaque</Card.Eyebrow>
-          <Card.Title as="h2">Produto exemplo</Card.Title>
-        </Card.Header>
-        <Card.Content>Conteúdo do cartão</Card.Content>
-      </Card>
-      <Table regionLabel="Resumo de itens">
-        <Table.Caption srOnly>Resumo de itens</Table.Caption>
-        <Table.Header>
-          <Table.Row>
-            <Table.Head>Item</Table.Head>
-            <Table.Head numeric>Qtd.</Table.Head>
-          </Table.Row>
-        </Table.Header>
-        <Table.Body>
-          <Table.Row>
-            <Table.Cell>Vitamina C</Table.Cell>
-            <Table.Cell numeric>2</Table.Cell>
-          </Table.Row>
-        </Table.Body>
-      </Table>
-      <Divider />
-      <div aria-busy="true">
-        <Skeleton width={120} height={16} />
-      </div>
-      <Alert tone="success" title="Salvo">
-        Alterações aplicadas.
-      </Alert>
-      <Badge>Ativo</Badge>
-      <Avatar alt="Ana Silva" />
-      <AiStatus state="searching" detail="2 fontes" onCancel={() => {}} />
-      <PromptSuggestions
-        items={[{ id: 'resumo', label: 'Resumir' }]}
-        onSelect={() => {}}
-      />
-      <Progress label="Envio" value={50} />
-      <Pagination totalPages={3} />
-      <LogoCloud
-        title="Parceiros"
-        logos={[
-          { id: 'opala', name: 'Opala', logo: <Logo name="Opala" preset="prism" tone="foreground" /> },
-          { id: 'ametista', name: 'Ametista', logo: <Logo name="Ametista" tone="foreground" /> },
-        ]}
-      />
-      <Section title="Grade modular">
-        <SplitLayout primary={<p>Coluna 1</p>} secondary={<p>Coluna 2</p>} />
-        <BentoGrid columns={2}>
-          <BentoGrid.Item colSpan={2}>Bloco destaque</BentoGrid.Item>
-        </BentoGrid>
-      </Section>
-      <EmptyState title="Sem itens" description="Adicione um item para começar." />
-      <Stepper
-        steps={[
-          { id: '1', title: 'Dados' },
-          { id: '2', title: 'Envio' },
-        ]}
-        currentStep={0}
-      />
-      <OtpInput label="Código de verificação" length={4} />
-      <TagInput label="Etiquetas" defaultTags={['React']} />
-      <Rating label="Avaliação" defaultValue={4} />
-      <CopyButton value="123456" />
-      <StatCard label="Pedidos" value="128" change="+12%" trend="up" />
-      <KeyValueList items={[{ label: 'Status', value: 'Ativo' }]} />
-      <ModelSelector
-        options={[
-          { id: 'precise', name: 'Preciso', description: 'Respostas diretas.' },
-          { id: 'creative', name: 'Criativo', description: 'Mais variação.' },
-        ]}
-      />
-      <ChatInput onSend={() => {}} />
-      <BankCard holderName="ANA SILVA" last4="4242" expiry="12/28" />
-      <BankCard3D holderName="ANA SILVA" last4="9014" expiry="11/28" />
-      <ParallaxCarousel
-        ariaLabel="Cartões em destaque"
-        items={[<div key="1">Slide A</div>, <div key="2">Slide B</div>]}
-      />
-      <PrescriptionBadge type="simple" />
-      <MedicationCard name="Vitamina C 500mg" price="R$ 24,90" prescription="none" />
-      <Carousel ariaLabel="Destaques" items={[<div key="1">Slide 1</div>, <div key="2">Slide 2</div>]} />
-      <SidebarNavigation
-        groups={[{ id: 'g1', title: 'Menu', items: [{ id: 'i1', label: 'Item 1', active: true }] }]}
-      />
-      <TableOfContents activeId="s1" items={[{ id: 's1', label: 'Introdução' }]} />
-      <QuickDock items={[{ id: 'q1', label: 'Início', icon: <Home aria-hidden="true" />, active: true }]} />
-      <FilterNavigation items={[{ id: 'f1', label: 'Todos', count: 5, active: true }]} />
-      <BottomNavigation
-        items={[
-          { id: 'home', label: 'Início', href: '#inicio', icon: <Home aria-hidden="true" />, active: true },
-          { id: 'profile', label: 'Perfil', href: '#perfil', icon: <User aria-hidden="true" /> },
-        ]}
-      />
-    </main>
-    <Footer
-      brand={<span>Ametista</span>}
-      columns={[{ title: 'Produto', links: [{ label: 'Componentes', href: '#componentes' }] }]}
-      copyright="© 2026 Opala"
-    />
-  </div>
+    </div>
   )
 }
 

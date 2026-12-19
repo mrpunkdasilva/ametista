@@ -205,7 +205,10 @@ export function AttendeeList({
   ]
 
   return (
-    <Region aria-label="Lista de participantes e credenciamento" className={cn('w-full', className)}>
+    <Region
+      aria-label="Lista de participantes e credenciamento"
+      className={cn('w-full', className)}
+    >
       <Stack space={4}>
         <Inline space={4} wrap align="end" className="justify-between">
           <Box className="min-w-64 flex-1">
@@ -335,7 +338,10 @@ export function CheckInValidator({
   }
 
   return (
-    <Region aria-label={`Validação de portaria - ${eventTitle}`} className={cn('w-full', className)}>
+    <Region
+      aria-label={`Validação de portaria - ${eventTitle}`}
+      className={cn('w-full', className)}
+    >
       <Stack space={6}>
         <Stack space={1}>
           <Heading level={2} variant="title-2">

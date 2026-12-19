@@ -103,16 +103,7 @@ const DEFAULT_TIMEZONES: readonly SelectOption[] = [
   { label: 'UTC (Tempo Universal Coordenado)', value: 'UTC' },
 ]
 
-const DEFAULT_TIME_SLOTS = [
-  '09:00',
-  '09:30',
-  '10:00',
-  '11:00',
-  '14:00',
-  '15:00',
-  '16:30',
-  '17:00',
-]
+const DEFAULT_TIME_SLOTS = ['09:00', '09:30', '10:00', '11:00', '14:00', '15:00', '16:30', '17:00']
 
 function formatDurationLabel(minutes: number): string {
   if (minutes < 60) return `${minutes} min`
@@ -467,21 +458,10 @@ export function PublicBookingScheduler({
   if (confirmedSubmission) {
     return (
       <Region aria-label="Confirmação de agendamento" className={cn('w-full', className)}>
-        <Box
-          padding={6}
-          radius="lg"
-          border
-          background="surface"
-          className="mx-auto max-w-2xl"
-        >
+        <Box padding={6} radius="lg" border background="surface" className="mx-auto max-w-2xl">
           <Stack space={5}>
             <Inline space={3} align="center">
-              <Box
-                padding={3}
-                radius="full"
-                background="muted"
-                className="text-am-success"
-              >
+              <Box padding={3} radius="full" background="muted" className="text-am-success">
                 <CheckCircleIcon aria-hidden="true" className="size-6" />
               </Box>
               <Stack space={1}>
@@ -549,7 +529,10 @@ export function PublicBookingScheduler({
       <Box padding={6} radius="lg" border background="surface">
         <Grid columns={{ mobile: 1, desktop: 3 }} space={6}>
           {/* Left column: Event summary & timezone */}
-          <Stack space={4} className="border-b border-am-border pb-4 lg:border-r lg:border-b-0 lg:pr-6 lg:pb-0">
+          <Stack
+            space={4}
+            className="border-b border-am-border pb-4 lg:border-r lg:border-b-0 lg:pr-6 lg:pb-0"
+          >
             <Stack space={2}>
               <Text variant="caption" color="muted" className="font-semibold">
                 {eventType.hostName}
@@ -628,7 +611,12 @@ export function PublicBookingScheduler({
                     Não há horários livres para este dia. Tente outra data.
                   </Alert>
                 ) : (
-                  <Grid columns={{ mobile: 2, tablet: 3 }} space={2} role="group" aria-label="Horários disponíveis">
+                  <Grid
+                    columns={{ mobile: 2, tablet: 3 }}
+                    space={2}
+                    role="group"
+                    aria-label="Horários disponíveis"
+                  >
                     {slotsForSelectedDate.map((slot) => {
                       const isPressed = selectedSlot === slot
                       return (

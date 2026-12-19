@@ -440,9 +440,27 @@ export const AcaiWebMenu: Story = {
                   title="Build Your Custom Acai Bowl"
                   maxToppings={5}
                   sizes={[
-                    { id: '300ml', label: 'Small Cup', volume: '300ml', basePrice: 19, includedToppingsCount: 3 },
-                    { id: '500ml', label: 'Medium Bowl', volume: '500ml', basePrice: 26, includedToppingsCount: 3 },
-                    { id: '700ml', label: 'Large Bowl', volume: '700ml', basePrice: 34, includedToppingsCount: 4 },
+                    {
+                      id: '300ml',
+                      label: 'Small Cup',
+                      volume: '300ml',
+                      basePrice: 19,
+                      includedToppingsCount: 3,
+                    },
+                    {
+                      id: '500ml',
+                      label: 'Medium Bowl',
+                      volume: '500ml',
+                      basePrice: 26,
+                      includedToppingsCount: 3,
+                    },
+                    {
+                      id: '700ml',
+                      label: 'Large Bowl',
+                      volume: '700ml',
+                      basePrice: 34,
+                      includedToppingsCount: 4,
+                    },
                   ]}
                   toppings={[
                     { id: 'granola', label: 'Honey toasted granola', price: 0, included: true },

@@ -1,9 +1,6 @@
 export const acaiDomainPreset = 'acai' as const
 
-export function calculateAcaiTotal(
-  baseSizePrice: number,
-  extraToppingPrices: number[],
-): number {
+export function calculateAcaiTotal(baseSizePrice: number, extraToppingPrices: number[]): number {
   return baseSizePrice + extraToppingPrices.reduce((sum, price) => sum + price, 0)
 }
 

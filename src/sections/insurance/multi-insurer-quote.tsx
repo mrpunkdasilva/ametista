@@ -34,13 +34,7 @@ import {
   Text,
 } from '../../primitives'
 
-export type InsuranceCategory =
-  | 'auto'
-  | 'life'
-  | 'home'
-  | 'business'
-  | 'consortium'
-  | 'health'
+export type InsuranceCategory = 'auto' | 'life' | 'home' | 'business' | 'consortium' | 'health'
 
 export type DeductibleTier = 'reduced' | 'standard' | 'increased'
 
@@ -141,11 +135,7 @@ function formatBrl(amount: number): string {
   }).format(amount)
 }
 
-function computeAdjustedQuote(
-  quote: InsurerQuotePlan,
-  tier: DeductibleTier,
-  installments: number,
-) {
+function computeAdjustedQuote(quote: InsurerQuotePlan, tier: DeductibleTier, installments: number) {
   if (quote.category === 'consortium' && quote.consortiumDetails) {
     return {
       finalPremium: quote.consortiumDetails.monthlyInstallment * quote.consortiumDetails.termMonths,
@@ -338,7 +328,8 @@ export function MultiInsurerQuote({
                 deductibleTier,
                 installments,
               )
-              const isConsortium = quote.category === 'consortium' && Boolean(quote.consortiumDetails)
+              const isConsortium =
+                quote.category === 'consortium' && Boolean(quote.consortiumDetails)
 
               return (
                 <Article

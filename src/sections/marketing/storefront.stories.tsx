@@ -149,11 +149,7 @@ export const HeroAndHighlights: Story = {
 
 export const CarouselDeals: Story = {
   render: () => (
-    <Section
-      eyebrow="Flash Deals"
-      title="Special limited-time selection"
-      surface="muted"
-    >
+    <Section eyebrow="Flash Deals" title="Special limited-time selection" surface="muted">
       <Carousel
         ariaLabel="Deals carousel"
         items={[

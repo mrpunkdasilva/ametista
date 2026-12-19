@@ -91,9 +91,7 @@ export function OrderSummaryCard({
               <Text truncate variant="body-small" className="font-medium text-am-foreground">
                 {item.name}
               </Text>
-              <Text variant="caption">
-                {item.price}
-              </Text>
+              <Text variant="caption">{item.price}</Text>
             </Box>
 
             {onQuantityChange ? (
@@ -106,9 +104,7 @@ export function OrderSummaryCard({
                 >
                   <Minus aria-hidden="true" className="size-3.5" />
                 </button>
-                <Span className="w-6 text-center text-xs font-semibold">
-                  {item.quantity}
-                </Span>
+                <Span className="w-6 text-center text-xs font-semibold">{item.quantity}</Span>
                 <button
                   type="button"
                   onClick={() => onQuantityChange(item.id, item.quantity + 1)}
@@ -119,9 +115,7 @@ export function OrderSummaryCard({
                 </button>
               </Inline>
             ) : (
-              <Span className="text-xs leading-4 font-medium text-am-muted">
-                {item.quantity}x
-              </Span>
+              <Span className="text-xs leading-4 font-medium text-am-muted">{item.quantity}x</Span>
             )}
           </ListItem>
         ))}

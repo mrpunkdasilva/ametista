@@ -38,7 +38,11 @@ export function NavigationRail({
         className,
       )}
     >
-      {header ? <Stack space={2} align="center">{header}</Stack> : null}
+      {header ? (
+        <Stack space={2} align="center">
+          {header}
+        </Stack>
+      ) : null}
 
       <List className="flex w-full flex-1 flex-col items-center gap-2 px-2">
         {items.map((item) => {
@@ -88,7 +92,11 @@ export function NavigationRail({
         })}
       </List>
 
-      {footer ? <Stack space={2} align="center">{footer}</Stack> : null}
+      {footer ? (
+        <Stack space={2} align="center">
+          {footer}
+        </Stack>
+      ) : null}
     </Nav>
   )
 }

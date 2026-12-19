@@ -264,12 +264,7 @@ export function MediaGallery({
                     : 'border-am-border opacity-75 hover:opacity-100',
                 )}
               >
-                <img
-                  src={image.src}
-                  alt=""
-                  aria-hidden="true"
-                  className="size-full object-cover"
-                />
+                <img src={image.src} alt="" aria-hidden="true" className="size-full object-cover" />
               </button>
             )
           })}

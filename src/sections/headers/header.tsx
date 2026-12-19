@@ -98,8 +98,7 @@ export function AnnouncementBar({
 }
 
 export interface HeaderProps
-  extends Omit<HTMLAttributes<HTMLElement>, 'children'>,
-    VariantProps<typeof headerVariants> {
+  extends Omit<HTMLAttributes<HTMLElement>, 'children'>, VariantProps<typeof headerVariants> {
   brand?: ReactNode
   navigation?: ReactNode
   search?: ReactNode
@@ -151,7 +150,9 @@ export function Header({
         <Stack direction="row" align="center" space={6} className="shrink-0">
           {brand ? <Box className="flex shrink-0 items-center">{brand}</Box> : null}
           {navigation && align === 'left' ? (
-            <Box className={cn(mobileMenu ? 'hidden md:flex md:items-center' : 'flex items-center')}>
+            <Box
+              className={cn(mobileMenu ? 'hidden md:flex md:items-center' : 'flex items-center')}
+            >
               {navigation}
             </Box>
           ) : null}
@@ -173,7 +174,11 @@ export function Header({
 
         <Box className="flex shrink-0 items-center gap-2 sm:gap-3">
           {search ? <Box className="hidden lg:flex lg:items-center">{search}</Box> : null}
-          {actions ? <Inline space={2} wrap={false}>{actions}</Inline> : null}
+          {actions ? (
+            <Inline space={2} wrap={false}>
+              {actions}
+            </Inline>
+          ) : null}
           {mobileMenu ? <Box className="md:hidden">{mobileMenu}</Box> : null}
         </Box>
       </Box>

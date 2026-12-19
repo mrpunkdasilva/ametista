@@ -47,7 +47,9 @@ export function FilterNavigation({
                 <Span
                   className={cn(
                     'rounded-am-full px-1.5 py-0.5 text-[11px] font-semibold',
-                    item.active ? 'bg-white/20 text-am-primary-fg' : 'bg-am-surface-muted text-am-muted',
+                    item.active
+                      ? 'bg-white/20 text-am-primary-fg'
+                      : 'bg-am-surface-muted text-am-muted',
                   )}
                 >
                   {item.count}

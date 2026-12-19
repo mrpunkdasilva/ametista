@@ -179,9 +179,7 @@ export function SpotBooking({
           size="sm"
           fullWidth
           aria-pressed={waitlisted}
-          onClick={() =>
-            waitlisted ? onLeaveWaitlist?.(sessionId) : onJoinWaitlist?.(sessionId)
-          }
+          onClick={() => (waitlisted ? onLeaveWaitlist?.(sessionId) : onJoinWaitlist?.(sessionId))}
         >
           {waitlisted
             ? `On waitlist (#${waitlistCount}) — Leave`
@@ -274,7 +272,9 @@ export function ClassScheduleBoard({
 
   const handleJoinWaitlist = (session: FitnessClassSession) => {
     setWaitlistedIds((prev) => (prev.includes(session.id) ? prev : [...prev, session.id]))
-    setStatusMessage(`Added to the waitlist for ${session.title} (${session.day} at ${session.startTime}).`)
+    setStatusMessage(
+      `Added to the waitlist for ${session.title} (${session.day} at ${session.startTime}).`,
+    )
     onWaitlistChange?.(session.id, true)
   }
 
@@ -295,7 +295,12 @@ export function ClassScheduleBoard({
   return (
     <Region aria-label={title} className={cn('w-full', className)}>
       <Stack space={6}>
-        <Stack direction={{ mobile: 'column', tablet: 'row' }} align="start" justify="between" space={4}>
+        <Stack
+          direction={{ mobile: 'column', tablet: 'row' }}
+          align="start"
+          justify="between"
+          space={4}
+        >
           <Stack space={1}>
             <Heading level={2} variant="title-2">
               {title}
@@ -390,9 +395,7 @@ export function ClassScheduleBoard({
               // Adjust remaining spots relative to initial state when user toggles 1-click booking
               const adjustedSpotsRemaining = Math.max(
                 0,
-                session.spotsRemaining +
-                  (wasInitiallyBooked ? 1 : 0) -
-                  (isBooked ? 1 : 0),
+                session.spotsRemaining + (wasInitiallyBooked ? 1 : 0) - (isBooked ? 1 : 0),
               )
               const adjustedWaitlistCount = Math.max(
                 0,

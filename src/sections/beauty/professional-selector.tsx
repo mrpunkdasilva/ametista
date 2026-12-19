@@ -235,7 +235,11 @@ export function ProfessionalSelector({
                         </Inline>
                       ) : null}
 
-                      <Inline space={1.5} align="center" className="text-xs font-medium text-am-primary">
+                      <Inline
+                        space={1.5}
+                        align="center"
+                        className="text-xs font-medium text-am-primary"
+                      >
                         <Clock aria-hidden="true" className="size-3.5" />
                         <Span>Next slot: {prof.nextAvailableLabel}</Span>
                       </Inline>
@@ -248,7 +252,9 @@ export function ProfessionalSelector({
                       onClick={() => handleSelectProf(prof.id)}
                       className="w-full"
                       startIcon={
-                        isSelected ? <UserCheck aria-hidden="true" className="size-4 text-am-success" /> : undefined
+                        isSelected ? (
+                          <UserCheck aria-hidden="true" className="size-4 text-am-success" />
+                        ) : undefined
                       }
                     >
                       {isSelected ? 'Selected' : 'Select specialist'}
@@ -315,7 +321,11 @@ export function ProfessionalSelector({
                 <Grid columns={{ mobile: 1, tablet: 2 }} space={4}>
                   <Card variant="outlined" className="overflow-hidden">
                     <Card.MediaFrame
-                      topLeft={<Badge tone="neutral" appearance="solid">Before</Badge>}
+                      topLeft={
+                        <Badge tone="neutral" appearance="solid">
+                          Before
+                        </Badge>
+                      }
                       className="h-48 bg-am-surface-muted"
                     >
                       {activePortfolio.beforeImageSrc ? (
@@ -342,7 +352,11 @@ export function ProfessionalSelector({
 
                   <Card variant="outlined" className="overflow-hidden">
                     <Card.MediaFrame
-                      topLeft={<Badge tone="success" appearance="solid">After</Badge>}
+                      topLeft={
+                        <Badge tone="success" appearance="solid">
+                          After
+                        </Badge>
+                      }
                       className="h-48 bg-am-surface-muted"
                     >
                       {activePortfolio.afterImageSrc ? (

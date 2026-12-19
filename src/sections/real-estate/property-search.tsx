@@ -19,17 +19,7 @@ import {
 import { Input } from '../../components/input/input'
 import { Select, type SelectOption } from '../../components/select/select'
 import { cn } from '../../lib/cn'
-import {
-  Article,
-  Box,
-  Grid,
-  Heading,
-  Inline,
-  Region,
-  Span,
-  Stack,
-  Text,
-} from '../../primitives'
+import { Article, Box, Grid, Heading, Inline, Region, Span, Stack, Text } from '../../primitives'
 
 export type PropertyPurpose = 'buy' | 'rent' | 'launch'
 
@@ -199,7 +189,8 @@ export function PropertySearch({
     financingOnly: false,
   })
 
-  const activeSelectedId = selectedPropertyId !== undefined ? selectedPropertyId : internalSelectedId
+  const activeSelectedId =
+    selectedPropertyId !== undefined ? selectedPropertyId : internalSelectedId
 
   const updateFilters = (patch: Partial<PropertyFilterState>) => {
     const next = { ...filters, ...patch }
@@ -269,7 +260,11 @@ export function PropertySearch({
               />
 
               <Input
-                label={filters.purpose === 'rent' ? 'Teto mensal (Aluguel+Cond+IPTU)' : 'Valor máximo (R$)'}
+                label={
+                  filters.purpose === 'rent'
+                    ? 'Teto mensal (Aluguel+Cond+IPTU)'
+                    : 'Valor máximo (R$)'
+                }
                 type="number"
                 min={0}
                 placeholder={filters.purpose === 'rent' ? 'Ex.: 5500' : 'Ex.: 950000'}
@@ -317,7 +312,8 @@ export function PropertySearch({
 
               <Inline space={3} align="center">
                 <Text className="text-xs text-am-muted">
-                  {filtered.length} {filtered.length === 1 ? 'imóvel encontrado' : 'imóveis encontrados'}
+                  {filtered.length}{' '}
+                  {filtered.length === 1 ? 'imóvel encontrado' : 'imóveis encontrados'}
                 </Text>
                 <Button size="sm" variant="tertiary" onClick={resetFilters}>
                   <FilterIcon className="size-3.5" />
