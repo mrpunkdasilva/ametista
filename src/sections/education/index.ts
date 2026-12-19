@@ -59,3 +59,21 @@ export {
   type StudentEnrollmentStatus,
   type StudentProgressDashboardProps,
 } from './dashboards-and-cohorts'
+
+export {
+  AcademicReportCard,
+  SchoolEnrollmentFlow,
+  TuitionPortalCard,
+  type AcademicReportCardProps,
+  type AcademicSubjectGrade,
+  type SchoolClassOption,
+  type SchoolEnrollmentData,
+  type SchoolEnrollmentFlowProps,
+  type SchoolShiftId,
+  type SchoolShiftOption,
+  type SubjectGradeStatus,
+  type TimetableSlot,
+  type TuitionInstallment,
+  type TuitionInstallmentStatus,
+  type TuitionPortalCardProps,
+} from './school-academic'
