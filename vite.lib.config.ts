@@ -17,6 +17,7 @@ const external = (id: string) =>
   id.startsWith('animejs/')
 
 export default defineConfig({
+  publicDir: false,
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
