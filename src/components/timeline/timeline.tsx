@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import { AlertCircle, Check, ChevronDown } from 'lucide-react'
+import { AlertCircleIcon, CheckIcon, ChevronDownIcon } from '../icon'
 import { cn } from '../../lib/cn'
 import {
   Box,
@@ -128,9 +128,9 @@ function getTitleClass(status: TimelineStatus) {
 function renderDefaultIndicatorContent(status: TimelineStatus) {
   switch (status) {
     case 'completed':
-      return <Check aria-hidden="true" className="size-4" />
+      return <CheckIcon aria-hidden="true" className="size-4" />
     case 'error':
-      return <AlertCircle aria-hidden="true" className="size-4" />
+      return <AlertCircleIcon aria-hidden="true" className="size-4" />
     case 'current':
       return <Span aria-hidden="true" className="size-2.5 rounded-am-full bg-am-primary" />
     case 'upcoming':
@@ -454,7 +454,7 @@ export function Timeline({
                             className="flex w-full items-center justify-between gap-2 rounded-am-sm text-left transition-colors hover:text-am-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus"
                           >
                             <Span className={titleClass}>{item.title}</Span>
-                            <ChevronDown
+                            <ChevronDownIcon
                               aria-hidden="true"
                               className={cn(
                                 'size-4 shrink-0 text-am-muted transition-transform',

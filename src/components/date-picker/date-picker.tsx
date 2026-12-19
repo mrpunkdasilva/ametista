@@ -1,4 +1,4 @@
-import { Calendar, ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '../icon'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { useControllableState, useDisclosure, useDismiss } from '../../hooks'
 import { cn } from '../../lib/cn'
@@ -200,7 +200,7 @@ function CalendarGrid({
           aria-label="Mês anterior"
           className="inline-flex size-8 items-center justify-center rounded-am-md text-am-foreground transition-colors hover:bg-am-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus"
         >
-          <ChevronLeft aria-hidden="true" className="size-4" />
+          <ChevronLeftIcon aria-hidden="true" className="size-4" />
         </button>
 
         <Span className="text-sm font-semibold capitalize text-am-foreground">
@@ -213,7 +213,7 @@ function CalendarGrid({
           aria-label="Próximo mês"
           className="inline-flex size-8 items-center justify-center rounded-am-md text-am-foreground transition-colors hover:bg-am-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus"
         >
-          <ChevronRight aria-hidden="true" className="size-4" />
+          <ChevronRightIcon aria-hidden="true" className="size-4" />
         </button>
       </Inline>
 
@@ -402,10 +402,10 @@ export function DatePicker({
                   onClick={handleClear}
                   className="pointer-events-auto inline-flex size-6 items-center justify-center rounded-am-sm text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground focus-visible:outline-2 focus-visible:outline-am-focus"
                 >
-                  <X aria-hidden="true" className="size-3.5" />
+                  <CloseIcon aria-hidden="true" className="size-3.5" />
                 </button>
               ) : null}
-              <Calendar aria-hidden="true" className="size-4 shrink-0" />
+              <CalendarIcon aria-hidden="true" className="size-4 shrink-0" />
             </Inline>
           </Box>
 
@@ -598,10 +598,10 @@ export function DateRangePicker({
                   onClick={handleClear}
                   className="pointer-events-auto inline-flex size-6 items-center justify-center rounded-am-sm text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground focus-visible:outline-2 focus-visible:outline-am-focus"
                 >
-                  <X aria-hidden="true" className="size-3.5" />
+                  <CloseIcon aria-hidden="true" className="size-3.5" />
                 </button>
               ) : null}
-              <Calendar aria-hidden="true" className="size-4 shrink-0" />
+              <CalendarIcon aria-hidden="true" className="size-4 shrink-0" />
             </Inline>
           </Box>
 

@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLinkIcon } from '../icon'
 import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
@@ -94,7 +94,7 @@ export function Link({
         </span>
       ) : null}
       {isExternal && showExternalIcon ? (
-        <ExternalLink
+        <ExternalLinkIcon
           aria-hidden="true"
           className="size-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />

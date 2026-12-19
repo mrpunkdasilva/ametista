@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
+import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from '../icon'
 import type {
   HTMLAttributes,
   ReactNode,
@@ -176,11 +176,11 @@ function TableHead({
         >
           <span>{children}</span>
           {sortDirection === 'asc' ? (
-            <ArrowUp aria-hidden="true" className="size-3.5 text-am-primary" />
+            <ArrowUpIcon aria-hidden="true" className="size-3.5 text-am-primary" />
           ) : sortDirection === 'desc' ? (
-            <ArrowDown aria-hidden="true" className="size-3.5 text-am-primary" />
+            <ArrowDownIcon aria-hidden="true" className="size-3.5 text-am-primary" />
           ) : (
-            <ArrowUpDown aria-hidden="true" className="size-3.5 opacity-60" />
+            <ArrowUpDownIcon aria-hidden="true" className="size-3.5 opacity-60" />
           )}
         </button>
       ) : (

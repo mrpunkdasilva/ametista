@@ -1,14 +1,14 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import {
-  ChevronLeft,
-  ChevronRight,
-  Download,
-  Maximize2,
-  RotateCcw,
-  X,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react'
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  DownloadIcon,
+  MaximizeIcon,
+  RotateCcwIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
+} from '../icon'
 import { type KeyboardEvent, type PointerEvent, useState } from 'react'
 import { cn } from '../../lib/cn'
 import { Box, Inline, Region, Span } from '../../primitives'
@@ -161,7 +161,7 @@ export function MediaGallery({
                   size="sm"
                   disabled={zoom <= 1}
                   onClick={handleZoomOut}
-                  icon={<ZoomOut aria-hidden="true" className="size-4" />}
+                  icon={<ZoomOutIcon aria-hidden="true" className="size-4" />}
                 />
                 <Span className="min-w-10 text-center text-xs font-semibold text-am-foreground">
                   {Math.round(zoom * 100)}%
@@ -172,7 +172,7 @@ export function MediaGallery({
                   size="sm"
                   disabled={zoom >= 3}
                   onClick={handleZoomIn}
-                  icon={<ZoomIn aria-hidden="true" className="size-4" />}
+                  icon={<ZoomInIcon aria-hidden="true" className="size-4" />}
                 />
                 {zoom > 1 ? (
                   <IconButton
@@ -180,7 +180,7 @@ export function MediaGallery({
                     variant="tertiary"
                     size="sm"
                     onClick={handleResetZoom}
-                    icon={<RotateCcw aria-hidden="true" className="size-4" />}
+                    icon={<RotateCcwIcon aria-hidden="true" className="size-4" />}
                   />
                 ) : null}
               </>
@@ -193,7 +193,7 @@ export function MediaGallery({
                 aria-label={`Baixar imagem: ${activeImage.alt}`}
                 className="inline-flex size-8 items-center justify-center rounded-am-sm text-am-foreground transition-colors hover:bg-am-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus"
               >
-                <Download aria-hidden="true" className="size-4" />
+                <DownloadIcon aria-hidden="true" className="size-4" />
               </a>
             ) : null}
 
@@ -203,7 +203,7 @@ export function MediaGallery({
                 variant="tertiary"
                 size="sm"
                 onClick={() => setLightboxOpen(true)}
-                icon={<Maximize2 aria-hidden="true" className="size-4" />}
+                icon={<MaximizeIcon aria-hidden="true" className="size-4" />}
               />
             ) : null}
           </Box>
@@ -218,7 +218,7 @@ export function MediaGallery({
               disabled={currentIndex === 0}
               onClick={() => selectIndex(currentIndex - 1)}
               className="absolute top-1/2 left-3 z-10 -translate-y-1/2 shadow-am-sm"
-              icon={<ChevronLeft aria-hidden="true" className="size-4" />}
+              icon={<ChevronLeftIcon aria-hidden="true" className="size-4" />}
             />
             <IconButton
               label="Próxima imagem"
@@ -227,7 +227,7 @@ export function MediaGallery({
               disabled={currentIndex === images.length - 1}
               onClick={() => selectIndex(currentIndex + 1)}
               className="absolute top-1/2 right-3 z-10 -translate-y-1/2 shadow-am-sm"
-              icon={<ChevronRight aria-hidden="true" className="size-4" />}
+              icon={<ChevronRightIcon aria-hidden="true" className="size-4" />}
             />
             <Span className="absolute right-3 bottom-3 rounded-am-full bg-am-surface/90 px-2.5 py-0.5 text-xs font-medium text-am-foreground shadow-am-sm">
               {currentIndex + 1} / {images.length}
@@ -294,7 +294,7 @@ export function MediaGallery({
                         size="sm"
                         disabled={zoom <= 1}
                         onClick={handleZoomOut}
-                        icon={<ZoomOut aria-hidden="true" className="size-4" />}
+                        icon={<ZoomOutIcon aria-hidden="true" className="size-4" />}
                       />
                       <Span className="min-w-10 text-center text-xs font-semibold text-am-foreground">
                         {Math.round(zoom * 100)}%
@@ -305,7 +305,7 @@ export function MediaGallery({
                         size="sm"
                         disabled={zoom >= 3}
                         onClick={handleZoomIn}
-                        icon={<ZoomIn aria-hidden="true" className="size-4" />}
+                        icon={<ZoomInIcon aria-hidden="true" className="size-4" />}
                       />
                     </>
                   ) : null}
@@ -313,7 +313,7 @@ export function MediaGallery({
                     aria-label="Fechar visualização ampliada"
                     className="inline-flex size-8 cursor-pointer items-center justify-center rounded-am-sm text-am-muted hover:bg-am-surface-muted hover:text-am-foreground"
                   >
-                    <X aria-hidden="true" className="size-5" />
+                    <CloseIcon aria-hidden="true" className="size-5" />
                   </DialogPrimitive.Close>
                 </Inline>
               </Inline>
@@ -341,7 +341,7 @@ export function MediaGallery({
                     size="md"
                     disabled={currentIndex === 0}
                     onClick={() => selectIndex(currentIndex - 1)}
-                    icon={<ChevronLeft aria-hidden="true" className="size-4" />}
+                    icon={<ChevronLeftIcon aria-hidden="true" className="size-4" />}
                   />
                   <Span className="text-xs font-medium text-am-muted">
                     {currentIndex + 1} de {images.length}
@@ -352,7 +352,7 @@ export function MediaGallery({
                     size="md"
                     disabled={currentIndex === images.length - 1}
                     onClick={() => selectIndex(currentIndex + 1)}
-                    icon={<ChevronRight aria-hidden="true" className="size-4" />}
+                    icon={<ChevronRightIcon aria-hidden="true" className="size-4" />}
                   />
                 </Inline>
               ) : null}

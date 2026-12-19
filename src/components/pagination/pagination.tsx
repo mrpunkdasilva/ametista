@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeftIcon, ChevronRightIcon } from '../icon'
 import { useState } from 'react'
 import { cn } from '../../lib/cn'
 
@@ -52,7 +52,7 @@ export function Pagination({
         onClick={() => goTo(current - 1)}
         className="inline-flex size-9 items-center justify-center rounded-am-sm border border-am-border hover:bg-am-surface-muted disabled:opacity-40"
       >
-        <ChevronLeft aria-hidden="true" className="size-4" />
+        <ChevronLeftIcon aria-hidden="true" className="size-4" />
       </button>
       <ul className="hidden items-center gap-1 sm:flex">
         {visiblePages(current, totalPages).map((item, index) =>
@@ -88,7 +88,7 @@ export function Pagination({
         onClick={() => goTo(current + 1)}
         className="inline-flex size-9 items-center justify-center rounded-am-sm border border-am-border hover:bg-am-surface-muted disabled:opacity-40"
       >
-        <ChevronRight aria-hidden="true" className="size-4" />
+        <ChevronRightIcon aria-hidden="true" className="size-4" />
       </button>
     </nav>
   )

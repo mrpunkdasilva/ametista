@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ArrowRight, Heart, RefreshCw, Sparkles } from 'lucide-react'
+import { ArrowRightIcon, HeartIcon, RefreshCwIcon, SparklesIcon } from '../icon'
 import { useState } from 'react'
 import { Badge } from '../badge/badge'
 import { Button } from '../button/button'
@@ -40,7 +40,7 @@ export const Presets: Story = {
           <Button
             size="sm"
             variant="secondary"
-            startIcon={<RefreshCw aria-hidden="true" className="size-4" />}
+            startIcon={<RefreshCwIcon aria-hidden="true" className="size-4" />}
             onClick={() => setCycle((prev) => prev + 1)}
           >
             Replay animations
@@ -76,7 +76,7 @@ export const StaggeredCards: Story = {
           <Button
             size="sm"
             variant="secondary"
-            startIcon={<RefreshCw aria-hidden="true" className="size-4" />}
+            startIcon={<RefreshCwIcon aria-hidden="true" className="size-4" />}
             onClick={() => setCycle((prev) => prev + 1)}
           >
             Replay sequence
@@ -87,7 +87,7 @@ export const StaggeredCards: Story = {
             <Card key={title} variant="elevated" shape="lg">
               <Card.Header>
                 <Badge tone="primary" className="w-fit">
-                  <Sparkles aria-hidden="true" className="size-3.5" />
+                  <SparklesIcon aria-hidden="true" className="size-3.5" />
                   Step {index + 1}
                 </Badge>
                 <Card.Title>{title}</Card.Title>
@@ -114,11 +114,11 @@ export const MicroInteractions: Story = {
         <IconButton
           label="Favorite"
           variant="tertiary"
-          icon={<Heart aria-hidden="true" className="size-4" />}
+          icon={<HeartIcon aria-hidden="true" className="size-4" />}
         />
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <Link href="#guide" endIcon={<ArrowRight aria-hidden="true" className="size-4" />}>
+        <Link href="#guide" endIcon={<ArrowRightIcon aria-hidden="true" className="size-4" />}>
           Explore guide
         </Link>
         <Link href="https://example.com" external>

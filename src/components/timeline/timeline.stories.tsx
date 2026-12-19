@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { FileCheck2, PackageCheck, Stethoscope, Truck } from 'lucide-react'
+import { FileCheckIcon, PackageIcon, StethoscopeIcon, TruckIcon } from '../icon'
 import { Text } from '../../primitives'
 import { Badge } from '../badge/badge'
 import { StepTracker, Timeline, type TimelineItem } from './timeline'
@@ -12,7 +12,7 @@ const orderTrackingItems: TimelineItem[] = [
     timestamp: 'Dec 10, 09:15',
     dateTime: '2026-12-10T09:15:00Z',
     status: 'completed',
-    icon: <FileCheck2 aria-hidden="true" className="size-4" />,
+    icon: <FileCheckIcon aria-hidden="true" className="size-4" />,
   },
   {
     id: 'packed',
@@ -21,7 +21,7 @@ const orderTrackingItems: TimelineItem[] = [
     timestamp: 'Dec 10, 16:40',
     dateTime: '2026-12-10T16:40:00Z',
     status: 'completed',
-    icon: <PackageCheck aria-hidden="true" className="size-4" />,
+    icon: <PackageIcon aria-hidden="true" className="size-4" />,
   },
   {
     id: 'transit',
@@ -30,7 +30,7 @@ const orderTrackingItems: TimelineItem[] = [
     timestamp: 'Dec 11, 08:20',
     dateTime: '2026-12-11T08:20:00Z',
     status: 'current',
-    icon: <Truck aria-hidden="true" className="size-4" />,
+    icon: <TruckIcon aria-hidden="true" className="size-4" />,
     meta: <Badge tone="primary">Tracking #BR-90421</Badge>,
   },
   {
@@ -57,7 +57,7 @@ const clinicalHistoryItems: TimelineItem[] = [
     timestamp: '08:45',
     dateTime: '2026-12-11T08:45:00Z',
     status: 'completed',
-    icon: <Stethoscope aria-hidden="true" className="size-4" />,
+    icon: <StethoscopeIcon aria-hidden="true" className="size-4" />,
     meta: <Badge tone="success">Notes signed</Badge>,
   },
   {

@@ -1,4 +1,11 @@
-import { CheckCircle2, CircleAlert, LoaderCircle, Search, Sparkles, X } from 'lucide-react'
+import {
+  AlertCircleIcon,
+  CheckCircleIcon,
+  CloseIcon,
+  LoaderIcon,
+  SearchIcon,
+  SparklesIcon,
+} from '../icon'
 import { cn } from '../../lib/cn'
 
 export type AiStatusState = 'idle' | 'thinking' | 'searching' | 'streaming' | 'done' | 'error'
@@ -38,17 +45,17 @@ const toneClasses: Record<AiStatusState, string> = {
 function StatusIcon({ state }: { state: AiStatusState }) {
   switch (state) {
     case 'thinking':
-      return <LoaderCircle aria-hidden="true" className="size-4 shrink-0 animate-spin" />
+      return <LoaderIcon aria-hidden="true" className="size-4 shrink-0 animate-spin" />
     case 'searching':
-      return <Search aria-hidden="true" className="size-4 shrink-0 animate-pulse" />
+      return <SearchIcon aria-hidden="true" className="size-4 shrink-0 animate-pulse" />
     case 'streaming':
-      return <Sparkles aria-hidden="true" className="size-4 shrink-0 animate-pulse" />
+      return <SparklesIcon aria-hidden="true" className="size-4 shrink-0 animate-pulse" />
     case 'done':
-      return <CheckCircle2 aria-hidden="true" className="size-4 shrink-0" />
+      return <CheckCircleIcon aria-hidden="true" className="size-4 shrink-0" />
     case 'error':
-      return <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+      return <AlertCircleIcon aria-hidden="true" className="size-4 shrink-0" />
     default:
-      return <Sparkles aria-hidden="true" className="size-4 shrink-0" />
+      return <SparklesIcon aria-hidden="true" className="size-4 shrink-0" />
   }
 }
 
@@ -91,7 +98,7 @@ export function AiStatus({
           onClick={onCancel}
           className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-am-sm px-2.5 py-1 text-xs font-semibold hover:bg-am-surface/60"
         >
-          <X aria-hidden="true" className="size-3.5" />
+          <CloseIcon aria-hidden="true" className="size-3.5" />
           {cancelLabel}
         </button>
       ) : null}

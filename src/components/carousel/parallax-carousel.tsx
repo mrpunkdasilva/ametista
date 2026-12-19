@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '../icon'
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../lib/cn'
 import { Box, Inline, Region, Span } from '../../primitives'
@@ -230,7 +230,7 @@ export function ParallaxCarousel({
           size="md"
           disabled={activeIndex === 0}
           onClick={() => goTo(activeIndex - 1)}
-          icon={<ChevronLeft aria-hidden="true" className="size-4" />}
+          icon={<ChevronLeftIcon aria-hidden="true" className="size-4" />}
         />
 
         <Inline space={3} align="center" wrap={false} className="flex-1 justify-center">
@@ -302,7 +302,7 @@ export function ParallaxCarousel({
             size="md"
             disabled={activeIndex === total - 1}
             onClick={() => goTo(activeIndex + 1)}
-            icon={<ChevronRight aria-hidden="true" className="size-4" />}
+            icon={<ChevronRightIcon aria-hidden="true" className="size-4" />}
           />
 
           {autoPlay ? (
@@ -313,9 +313,9 @@ export function ParallaxCarousel({
               onClick={() => setPaused((p) => !p)}
               icon={
                 paused ? (
-                  <Play aria-hidden="true" className="size-4" />
+                  <PlayIcon aria-hidden="true" className="size-4" />
                 ) : (
-                  <Pause aria-hidden="true" className="size-4" />
+                  <PauseIcon aria-hidden="true" className="size-4" />
                 )
               }
             />

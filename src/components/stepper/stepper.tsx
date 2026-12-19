@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { CheckIcon } from '../icon'
 import { cn } from '../../lib/cn'
 import { Box, ListItem, Nav, OrderedList, Span } from '../../primitives'
 
@@ -55,7 +55,7 @@ export function Stepper({
               )}
             >
               {isCompleted ? (
-                <Check aria-hidden="true" className="size-4" />
+                <CheckIcon aria-hidden="true" className="size-4" />
               ) : (
                 <Span>{index + 1}</Span>
               )}

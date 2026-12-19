@@ -1,5 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Check, Heart, MoreVertical, Pencil, RefreshCw, Sparkles, Star } from 'lucide-react'
+import {
+  CheckIcon,
+  EditIcon,
+  HeartIcon,
+  MoreVerticalIcon,
+  RefreshCwIcon,
+  SparklesIcon,
+  StarIcon,
+} from '../icon'
 import { fn } from 'storybook/test'
 import { Badge } from '../badge/badge'
 import { Button } from '../button/button'
@@ -108,7 +116,7 @@ export const ProductCatalog: Story = {
               variant="secondary"
               size="sm"
               className="rounded-am-full"
-              icon={<Heart aria-hidden="true" className="size-4" />}
+              icon={<HeartIcon aria-hidden="true" className="size-4" />}
               onClick={fn()}
             />
           }
@@ -125,7 +133,7 @@ export const ProductCatalog: Story = {
           <div className="flex items-center justify-between gap-2">
             <Card.Eyebrow>Supplements · Opala</Card.Eyebrow>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-am-foreground tabular-nums">
-              <Star aria-hidden="true" className="size-3.5 fill-am-warning text-am-warning" />
+              <StarIcon aria-hidden="true" className="size-3.5 fill-am-warning text-am-warning" />
               4.9 (128)
             </span>
           </div>
@@ -149,14 +157,14 @@ export const ProductCatalog: Story = {
               <IconButton
                 label="More product actions"
                 variant="tertiary"
-                icon={<MoreVertical aria-hidden="true" className="size-4" />}
+                icon={<MoreVerticalIcon aria-hidden="true" className="size-4" />}
               />
             }
             items={[
               {
                 id: 'ai-compare',
                 label: 'Compare with AI',
-                icon: <Sparkles aria-hidden="true" className="size-4" />,
+                icon: <SparklesIcon aria-hidden="true" className="size-4" />,
                 onSelect: fn(),
               },
               {
@@ -213,7 +221,7 @@ export const AiCards: Story = {
         <Card.Header>
           <div className="flex items-center justify-between gap-2">
             <Badge tone="primary">
-              <Sparkles aria-hidden="true" className="size-3.5" />
+              <SparklesIcon aria-hidden="true" className="size-3.5" />
               Verified summary
             </Badge>
             <span className="text-xs text-am-muted">2 sources cited</span>
@@ -228,13 +236,13 @@ export const AiCards: Story = {
           </ul>
         </Card.Content>
         <Card.Footer>
-          <Button size="sm" startIcon={<Check aria-hidden="true" className="size-4" />}>
+          <Button size="sm" startIcon={<CheckIcon aria-hidden="true" className="size-4" />}>
             Approve order
           </Button>
           <Button
             size="sm"
             variant="secondary"
-            startIcon={<Pencil aria-hidden="true" className="size-4" />}
+            startIcon={<EditIcon aria-hidden="true" className="size-4" />}
           >
             Adjust
           </Button>
@@ -242,7 +250,7 @@ export const AiCards: Story = {
             label="Regenerate"
             size="sm"
             variant="tertiary"
-            icon={<RefreshCw aria-hidden="true" className="size-4" />}
+            icon={<RefreshCwIcon aria-hidden="true" className="size-4" />}
             onClick={fn()}
           />
         </Card.Footer>

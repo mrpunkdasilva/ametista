@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { FolderOpen, Plus, Search } from 'lucide-react'
+import { FolderIcon, PlusIcon, SearchIcon } from '../icon'
 import { Button } from '../button/button'
 import { EmptyState } from './empty-state'
 
@@ -29,9 +29,9 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    icon: <FolderOpen className="size-6" />,
+    icon: <FolderIcon className="size-6" />,
     action: (
-      <Button startIcon={<Plus aria-hidden="true" className="size-4" />}>New project</Button>
+      <Button startIcon={<PlusIcon aria-hidden="true" className="size-4" />}>New project</Button>
     ),
     secondaryAction: <Button variant="secondary">Import</Button>,
   },
@@ -40,7 +40,7 @@ export const Default: Story = {
 export const Compact: Story = {
   args: {
     compact: true,
-    icon: <Search className="size-5" />,
+    icon: <SearchIcon className="size-5" />,
     title: 'No search results',
     description: 'Try using more general terms.',
     action: (

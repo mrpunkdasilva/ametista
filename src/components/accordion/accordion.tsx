@@ -1,5 +1,5 @@
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDownIcon } from '../icon'
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
@@ -43,7 +43,7 @@ export function Accordion({
           <AccordionPrimitive.Header className="flex">
             <AccordionPrimitive.Trigger className="group flex flex-1 items-center justify-between gap-4 py-4 text-left text-sm font-medium hover:text-am-primary data-[disabled]:opacity-50">
               {item.title}
-              <ChevronDown
+              <ChevronDownIcon
                 aria-hidden="true"
                 className="size-4 shrink-0 transition-transform group-data-[open]:rotate-180"
               />

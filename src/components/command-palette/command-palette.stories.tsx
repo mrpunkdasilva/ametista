@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { FilePlus, Home, Settings, User } from 'lucide-react'
+import { DocumentIcon, HomeIcon, SettingsIcon, UserIcon } from '../icon'
 import { useState } from 'react'
 import { Button } from '../button/button'
 import { CommandPalette } from './command-palette'
@@ -12,14 +12,14 @@ const sampleGroups = [
         id: 'home',
         label: 'Go to home',
         shortcut: 'G H',
-        icon: <Home className="size-4" />,
+        icon: <HomeIcon className="size-4" />,
         onSelect: () => {},
       },
       {
         id: 'profile',
         label: 'Open profile',
         shortcut: 'G P',
-        icon: <User className="size-4" />,
+        icon: <UserIcon className="size-4" />,
         onSelect: () => {},
       },
     ],
@@ -31,14 +31,14 @@ const sampleGroups = [
         id: 'new-doc',
         label: 'Create new document',
         shortcut: 'C',
-        icon: <FilePlus className="size-4" />,
+        icon: <DocumentIcon className="size-4" />,
         onSelect: () => {},
       },
       {
         id: 'settings',
         label: 'Account settings',
         shortcut: 'Ctrl+,',
-        icon: <Settings className="size-4" />,
+        icon: <SettingsIcon className="size-4" />,
         onSelect: () => {},
       },
     ],

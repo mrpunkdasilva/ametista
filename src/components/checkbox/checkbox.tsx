@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { useId } from 'react'
-import { Check, CircleAlert } from 'lucide-react'
+import { AlertCircleIcon, CheckIcon } from '../icon'
 import { cn } from '../../lib/cn'
 
 export interface CheckboxProps extends Omit<
@@ -56,7 +56,7 @@ export function Checkbox({
             'peer-aria-[invalid=true]:border-am-danger',
           )}
         >
-          <Check className="size-3.5 text-am-primary-fg opacity-0" />
+          <CheckIcon className="size-3.5 text-am-primary-fg opacity-0" />
         </span>
         <span>
           {label}
@@ -78,7 +78,7 @@ export function Checkbox({
           role="alert"
           className="flex items-center gap-1.5 pl-7.5 text-xs font-medium text-am-danger"
         >
-          <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" />
+          <AlertCircleIcon aria-hidden="true" className="size-3.5 shrink-0" />
           <span>{error}</span>
         </p>
       ) : null}

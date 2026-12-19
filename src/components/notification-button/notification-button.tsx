@@ -1,5 +1,5 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
-import { Bell, CheckCheck } from 'lucide-react'
+import { BellIcon, CheckCheckIcon } from '../icon'
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../lib/cn'
 import { Box, Inline, List, ListItem, Text, Span } from '../../primitives'
@@ -80,7 +80,7 @@ export function NotificationButton({
             <IconButton
               label={resolvedLabel}
               variant="tertiary"
-              icon={<Bell aria-hidden="true" className="size-5" />}
+              icon={<BellIcon aria-hidden="true" className="size-5" />}
             />
           }
         />
@@ -106,7 +106,7 @@ export function NotificationButton({
                   onClick={handleMarkAllRead}
                   className="inline-flex cursor-pointer items-center gap-1 rounded-am-sm px-2 py-1 text-xs font-medium text-am-primary transition-colors hover:bg-am-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus"
                 >
-                  <CheckCheck aria-hidden="true" className="size-3.5" />
+                  <CheckCheckIcon aria-hidden="true" className="size-3.5" />
                   <Span>{markAllLabel}</Span>
                 </button>
               ) : null}

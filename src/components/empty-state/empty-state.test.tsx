@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { FolderOpen } from 'lucide-react'
+import { FolderIcon } from '../icon'
 import { describe, expect, it } from 'vitest'
 import { Button } from '../button/button'
 import { EmptyState } from './empty-state'
@@ -8,7 +8,7 @@ describe('EmptyState', () => {
   it('renderiza título, descrição e ações', () => {
     render(
       <EmptyState
-        icon={<FolderOpen className="size-6" />}
+        icon={<FolderIcon className="size-6" />}
         title="Nenhum item encontrado"
         description="Adicione um item para começar."
         action={<Button>Adicionar</Button>}
@@ -24,7 +24,7 @@ describe('EmptyState', () => {
 
   it('oculta o contêiner do ícone para leitores de tela', () => {
     const { container } = render(
-      <EmptyState icon={<FolderOpen className="size-6" />} title="Vazio" />,
+      <EmptyState icon={<FolderIcon className="size-6" />} title="Vazio" />,
     )
 
     const iconWrapper = container.querySelector('[aria-hidden="true"]')

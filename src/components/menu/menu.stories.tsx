@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Copy, Sparkles, Trash2 } from 'lucide-react'
+import { CopyIcon, SparklesIcon, TrashIcon } from '../icon'
 import { fn } from 'storybook/test'
 import { Button } from '../button/button'
 import { Menu } from './menu'
@@ -14,19 +14,19 @@ const meta: Meta<typeof Menu> = {
       {
         id: 'summarize',
         label: 'Summarize with AI',
-        icon: <Sparkles aria-hidden="true" className="size-4" />,
+        icon: <SparklesIcon aria-hidden="true" className="size-4" />,
         onSelect: fn(),
       },
       {
         id: 'copy',
         label: 'Copy text',
-        icon: <Copy aria-hidden="true" className="size-4" />,
+        icon: <CopyIcon aria-hidden="true" className="size-4" />,
         onSelect: fn(),
       },
       {
         id: 'delete',
         label: 'Delete item',
-        icon: <Trash2 aria-hidden="true" className="size-4" />,
+        icon: <TrashIcon aria-hidden="true" className="size-4" />,
         danger: true,
         separatorBefore: true,
         onSelect: fn(),

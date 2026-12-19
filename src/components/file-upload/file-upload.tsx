@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, File as FileIcon, Upload, X } from 'lucide-react'
+import { AlertCircleIcon, CheckCircleIcon, CloseIcon, DocumentIcon, UploadIcon } from '../icon'
 import { useId, useRef, useState, type ChangeEvent, type DragEvent } from 'react'
 import { useControllableState } from '../../hooks'
 import { cn } from '../../lib/cn'
@@ -281,7 +281,7 @@ export function FileUpload({
                 radius="full"
                 className="flex size-10 items-center justify-center text-am-muted"
               >
-                <Upload aria-hidden="true" className="size-5" />
+                <UploadIcon aria-hidden="true" className="size-5" />
               </Box>
               <Stack space={1} align="center">
                 <Text variant="body-small" className="font-medium text-am-foreground">
@@ -315,7 +315,7 @@ export function FileUpload({
               <Stack space={1}>
                 {validationErrors.map((reason) => (
                   <Inline key={reason} space={2} align="center" wrap={false}>
-                    <AlertCircle aria-hidden="true" className="size-4 shrink-0" />
+                    <AlertCircleIcon aria-hidden="true" className="size-4 shrink-0" />
                     <Text variant="caption" color="danger" className="font-medium">
                       {reason}
                     </Text>
@@ -356,7 +356,7 @@ export function FileUpload({
                               radius="sm"
                               className="flex size-10 shrink-0 items-center justify-center text-am-muted"
                             >
-                              <FileIcon aria-hidden="true" className="size-5" />
+                              <DocumentIcon aria-hidden="true" className="size-5" />
                             </Box>
                           )}
 
@@ -375,12 +375,12 @@ export function FileUpload({
 
                         <Inline space={2} align="center" wrap={false} className="shrink-0">
                           <Badge tone={badge.tone}>
-                            {status === 'done' ? <CheckCircle2 aria-hidden="true" className="size-3" /> : null}
+                            {status === 'done' ? <CheckCircleIcon aria-hidden="true" className="size-3" /> : null}
                             {badge.label}
                           </Badge>
                           <IconButton
                             label={`Remove ${item.name}`}
-                            icon={<X aria-hidden="true" className="size-4" />}
+                            icon={<CloseIcon aria-hidden="true" className="size-4" />}
                             variant="tertiary"
                             size="sm"
                             disabled={disabled}

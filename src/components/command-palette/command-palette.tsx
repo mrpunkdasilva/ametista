@@ -1,5 +1,5 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
-import { Search, X } from 'lucide-react'
+import { CloseIcon, SearchIcon } from '../icon'
 import {
   isValidElement,
   useEffect,
@@ -167,7 +167,7 @@ export function CommandPalette({
           </DialogPrimitive.Description>
 
           <div className="flex items-center gap-2.5 border-b border-am-border px-3.5 py-2.5">
-            <Search aria-hidden="true" className="size-4 shrink-0 text-am-muted" />
+            <SearchIcon aria-hidden="true" className="size-4 shrink-0 text-am-muted" />
             <input
               ref={inputRef}
               type="text"
@@ -190,7 +190,7 @@ export function CommandPalette({
               aria-label="Fechar paleta de comandos"
               className="rounded-am-sm p-1 text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground"
             >
-              <X aria-hidden="true" className="size-4" />
+              <CloseIcon aria-hidden="true" className="size-4" />
             </DialogPrimitive.Close>
           </div>
 

@@ -1,23 +1,23 @@
-import { AlertCircle, CheckCircle2, Info, TriangleAlert } from 'lucide-react'
+import { AlertCircleIcon, AlertTriangleIcon, CheckCircleIcon, InfoIcon } from '../icon'
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
 const tones = {
   info: {
     wrapper: 'border-am-border bg-am-surface-muted text-am-foreground',
-    Icon: Info,
+    Icon: InfoIcon,
   },
   success: {
     wrapper: 'border-am-success bg-am-success-surface text-am-success',
-    Icon: CheckCircle2,
+    Icon: CheckCircleIcon,
   },
   warning: {
     wrapper: 'border-am-warning bg-am-warning-surface text-am-warning',
-    Icon: TriangleAlert,
+    Icon: AlertTriangleIcon,
   },
   danger: {
     wrapper: 'border-am-danger bg-am-danger-surface text-am-danger',
-    Icon: AlertCircle,
+    Icon: AlertCircleIcon,
   },
 } as const
 

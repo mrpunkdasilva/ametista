@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Check, MoreVertical, Pencil, Sparkles, Trash2 } from 'lucide-react'
+import { CheckIcon, EditIcon, MoreVerticalIcon, SparklesIcon, TrashIcon } from '../icon'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { Badge } from '../badge/badge'
@@ -64,20 +64,20 @@ export const Default: Story = {
                 <IconButton
                   label="Actions for Acetaminophen 500 mg"
                   size="sm"
-                  icon={<MoreVertical aria-hidden="true" className="size-4" />}
+                  icon={<MoreVerticalIcon aria-hidden="true" className="size-4" />}
                 />
               }
               items={[
                 {
                   id: 'edit',
                   label: 'Edit quantity',
-                  icon: <Pencil aria-hidden="true" className="size-4" />,
+                  icon: <EditIcon aria-hidden="true" className="size-4" />,
                   onSelect: fn(),
                 },
                 {
                   id: 'remove',
                   label: 'Remove item',
-                  icon: <Trash2 aria-hidden="true" className="size-4" />,
+                  icon: <TrashIcon aria-hidden="true" className="size-4" />,
                   danger: true,
                   separatorBefore: true,
                   onSelect: fn(),
@@ -109,14 +109,14 @@ export const Default: Story = {
                 <IconButton
                   label="Actions for Vitamin C 1000 mg"
                   size="sm"
-                  icon={<MoreVertical aria-hidden="true" className="size-4" />}
+                  icon={<MoreVerticalIcon aria-hidden="true" className="size-4" />}
                 />
               }
               items={[
                 {
                   id: 'edit',
                   label: 'Edit quantity',
-                  icon: <Pencil aria-hidden="true" className="size-4" />,
+                  icon: <EditIcon aria-hidden="true" className="size-4" />,
                   onSelect: fn(),
                 },
               ]}
@@ -205,14 +205,14 @@ export const AiAudit: Story = {
           <TableCell className="font-medium">Vitamin C 1000 mg</TableCell>
           <TableCell>
             <Badge tone="primary">
-              <Sparkles aria-hidden="true" className="size-3.5" />
+              <SparklesIcon aria-hidden="true" className="size-3.5" />
               High · 3 sources
             </Badge>
           </TableCell>
           <TableCell numeric>+120 units</TableCell>
           <TableCell align="right">
             <div className="inline-flex items-center gap-1.5">
-              <Button size="sm" startIcon={<Check aria-hidden="true" className="size-3.5" />}>
+              <Button size="sm" startIcon={<CheckIcon aria-hidden="true" className="size-3.5" />}>
                 Approve
               </Button>
               <Button size="sm" variant="tertiary">
@@ -229,7 +229,7 @@ export const AiAudit: Story = {
           <TableCell numeric>+60 units</TableCell>
           <TableCell align="right">
             <div className="inline-flex items-center gap-1.5">
-              <Button size="sm" startIcon={<Check aria-hidden="true" className="size-3.5" />}>
+              <Button size="sm" startIcon={<CheckIcon aria-hidden="true" className="size-3.5" />}>
                 Approve
               </Button>
               <Button size="sm" variant="tertiary">

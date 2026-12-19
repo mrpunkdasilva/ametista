@@ -1,4 +1,4 @@
-import { CircleAlert } from 'lucide-react'
+import { AlertCircleIcon } from '../icon'
 import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
@@ -70,7 +70,7 @@ export function Switch({
           role="alert"
           className="flex items-center gap-1.5 text-xs font-medium text-am-danger"
         >
-          <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" />
+          <AlertCircleIcon aria-hidden="true" className="size-3.5 shrink-0" />
           <span>{error}</span>
         </p>
       ) : null}

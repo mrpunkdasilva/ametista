@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeftIcon, ChevronRightIcon } from '../icon'
 import { Children, useCallback, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { Box, Inline, Region } from '../../primitives'
@@ -130,7 +130,7 @@ export function Carousel({
               disabled={activeIndex === 0}
               onClick={() => goTo(activeIndex - 1)}
               className="absolute top-1/2 left-0 z-10 -translate-y-1/2 shadow-am-sm"
-              icon={<ChevronLeft aria-hidden="true" className="size-4" />}
+              icon={<ChevronLeftIcon aria-hidden="true" className="size-4" />}
             />
             <IconButton
               label="Próximo item"
@@ -139,7 +139,7 @@ export function Carousel({
               disabled={activeIndex === total - 1}
               onClick={() => goTo(activeIndex + 1)}
               className="absolute top-1/2 right-0 z-10 -translate-y-1/2 shadow-am-sm"
-              icon={<ChevronRight aria-hidden="true" className="size-4" />}
+              icon={<ChevronRightIcon aria-hidden="true" className="size-4" />}
             />
           </>
         ) : null}

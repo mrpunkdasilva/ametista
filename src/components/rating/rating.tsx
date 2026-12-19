@@ -1,4 +1,4 @@
-import { Star } from 'lucide-react'
+import { StarIcon } from '../icon'
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { cn } from '../../lib/cn'
 
@@ -118,7 +118,7 @@ export function Rating({
                 readOnly && 'cursor-default',
               )}
             >
-              <Star
+              <StarIcon
                 aria-hidden="true"
                 className={cn(
                   'size-5 transition-colors',

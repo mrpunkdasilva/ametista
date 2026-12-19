@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Loader2, X } from 'lucide-react'
+import { CheckIcon, ChevronDownIcon, CloseIcon, LoaderIcon } from '../icon'
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useControllableState, useDisclosure, useDismiss } from '../../hooks'
 import { cn } from '../../lib/cn'
@@ -287,7 +287,7 @@ export function Combobox({
                     onClick={() => removeChip(chip.value)}
                     className="inline-flex size-4 items-center justify-center rounded-am-full text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground focus-visible:outline-2 focus-visible:outline-am-focus disabled:pointer-events-none disabled:opacity-50"
                   >
-                    <X aria-hidden="true" className="size-3" />
+                    <CloseIcon aria-hidden="true" className="size-3" />
                   </button>
                 </Span>
               ))}
@@ -335,7 +335,7 @@ export function Combobox({
               }}
               className="absolute top-1/2 right-2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-am-sm text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground disabled:pointer-events-none disabled:opacity-50"
             >
-              <ChevronDown
+              <ChevronDownIcon
                 aria-hidden="true"
                 className={cn('size-4 transition-transform', isOpen && 'rotate-180')}
               />
@@ -346,7 +346,7 @@ export function Combobox({
             <Box className="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-am-md border border-am-border bg-am-surface p-1 shadow-am-md">
               {loading ? (
                 <Box role="status" className="flex items-center gap-2 px-3 py-2.5 text-sm text-am-muted">
-                  <Loader2 aria-hidden="true" className="size-4 animate-spin text-am-primary" />
+                  <LoaderIcon aria-hidden="true" className="size-4 animate-spin text-am-primary" />
                   <Text variant="body-small" color="muted">
                     Loading options...
                   </Text>
@@ -407,7 +407,7 @@ export function Combobox({
                             ) : null}
                           </Box>
                           {selected ? (
-                            <Check aria-hidden="true" className="size-4 shrink-0 text-am-primary" />
+                            <CheckIcon aria-hidden="true" className="size-4 shrink-0 text-am-primary" />
                           ) : null}
                         </ListItem>
                       )

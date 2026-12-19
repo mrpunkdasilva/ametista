@@ -1,4 +1,4 @@
-import { AlertTriangle, Info } from 'lucide-react'
+import { AlertTriangleIcon, InfoIcon } from '../icon'
 import { useState, type ReactNode } from 'react'
 import { useDisclosure } from '../../hooks'
 import { cn } from '../../lib/cn'
@@ -122,9 +122,9 @@ export function ConfirmDialog({
             )}
           >
             {isDanger ? (
-              <AlertTriangle aria-hidden="true" className="size-5" />
+              <AlertTriangleIcon aria-hidden="true" className="size-5" />
             ) : (
-              <Info aria-hidden="true" className="size-5" />
+              <InfoIcon aria-hidden="true" className="size-5" />
             )}
           </Span>
           <Stack space={2} className="min-w-0 flex-1">

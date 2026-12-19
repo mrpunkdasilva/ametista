@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CreditCard, DollarSign, FileText, Hash, MapPin, Phone as PhoneIcon } from 'lucide-react'
+import {
+  CreditCardIcon,
+  DocumentIcon,
+  DollarSignIcon,
+  MapPinIcon,
+  PhoneIcon,
+  TagIcon,
+} from '../icon'
 import { CurrencyInput, MaskedInput } from './masked-input'
 
 const meta = {
@@ -30,7 +37,7 @@ export const CPF: Story = {
     mask: 'cpf',
     placeholder: '000.000.000-00',
     hint: 'Enter your 11-digit individual taxpayer number.',
-    prefix: <FileText aria-hidden="true" className="size-4" />,
+    prefix: <DocumentIcon aria-hidden="true" className="size-4" />,
   },
 }
 
@@ -40,7 +47,7 @@ export const CNPJ: Story = {
     mask: 'cnpj',
     placeholder: '00.000.000/0000-00',
     hint: 'Enter your 14-digit company registration number.',
-    prefix: <FileText aria-hidden="true" className="size-4" />,
+    prefix: <DocumentIcon aria-hidden="true" className="size-4" />,
   },
 }
 
@@ -59,7 +66,7 @@ export const CEP: Story = {
     label: 'Postal code (CEP)',
     mask: 'cep',
     placeholder: '00000-000',
-    prefix: <MapPin aria-hidden="true" className="size-4" />,
+    prefix: <MapPinIcon aria-hidden="true" className="size-4" />,
   },
 }
 
@@ -68,7 +75,7 @@ export const CardNumber: Story = {
     label: 'Card number',
     mask: 'card',
     placeholder: '0000 0000 0000 0000',
-    prefix: <CreditCard aria-hidden="true" className="size-4" />,
+    prefix: <CreditCardIcon aria-hidden="true" className="size-4" />,
   },
 }
 
@@ -87,7 +94,7 @@ export const CustomPattern: Story = {
     mask: 'AAA-#*##',
     placeholder: 'ABC-1D23',
     hint: 'Custom mask using A (letter), # or 9 (digit), and * (alphanumeric).',
-    prefix: <Hash aria-hidden="true" className="size-4" />,
+    prefix: <TagIcon aria-hidden="true" className="size-4" />,
   },
 }
 
@@ -97,7 +104,7 @@ export const Currency: Story = {
       label="Transfer amount"
       defaultValue="123456"
       hint="Formats digits into BRL currency (R$) and emits numeric values via onNumericChange."
-      prefix={<DollarSign aria-hidden="true" className="size-4" />}
+      prefix={<DollarSignIcon aria-hidden="true" className="size-4" />}
     />
   ),
 }

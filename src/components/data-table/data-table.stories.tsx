@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Download, PackageOpen, Plus, Trash2 } from 'lucide-react'
+import { DownloadIcon, PackageIcon, PlusIcon, TrashIcon } from '../icon'
 import { fn } from 'storybook/test'
 import { Badge } from '../badge/badge'
 import { Button } from '../button/button'
@@ -173,11 +173,11 @@ export const WithBatchSelectionAndStickyColumn: Story = {
     batchActions: (selectedIds) => (
       <>
         <Button size="sm" variant="secondary" onClick={() => fn()(selectedIds)}>
-          <Download aria-hidden="true" className="size-3.5" />
+          <DownloadIcon aria-hidden="true" className="size-3.5" />
           Export ({selectedIds.length})
         </Button>
         <Button size="sm" variant="danger" onClick={() => fn()(selectedIds)}>
-          <Trash2 aria-hidden="true" className="size-3.5" />
+          <TrashIcon aria-hidden="true" className="size-3.5" />
           Remove
         </Button>
       </>
@@ -200,12 +200,12 @@ export const EmptyState: Story = {
   args: {
     data: [],
     columns: baseColumns,
-    emptyIcon: <PackageOpen aria-hidden="true" className="size-6" />,
+    emptyIcon: <PackageIcon aria-hidden="true" className="size-6" />,
     emptyTitle: 'No products found',
     emptyDescription: 'Try adjusting your filters or add a new product to the inventory.',
     emptyAction: (
       <Button onClick={fn()}>
-        <Plus aria-hidden="true" className="size-4" />
+        <PlusIcon aria-hidden="true" className="size-4" />
         Add product
       </Button>
     ),

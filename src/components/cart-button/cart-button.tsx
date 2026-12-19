@@ -1,5 +1,5 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
-import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
+import { BagIcon, MinusIcon, PlusIcon, TrashIcon } from '../icon'
 import { cn } from '../../lib/cn'
 import { Box, Inline, List, ListItem, Text, Span } from '../../primitives'
 import { Button } from '../button/button'
@@ -55,7 +55,7 @@ export function CartButton({
             <IconButton
               label={resolvedLabel}
               variant="tertiary"
-              icon={<ShoppingBag aria-hidden="true" className="size-5" />}
+              icon={<BagIcon aria-hidden="true" className="size-5" />}
             />
           }
         />
@@ -115,7 +115,7 @@ export function CartButton({
                                   ? onRemoveItem?.(item.id)
                                   : onQuantityChange(item.id, item.quantity - 1)
                               }
-                              icon={<Minus aria-hidden="true" className="size-3.5" />}
+                              icon={<MinusIcon aria-hidden="true" className="size-3.5" />}
                             />
                             <Span className="min-w-5 text-center text-xs font-semibold text-am-foreground">
                               {item.quantity}
@@ -125,7 +125,7 @@ export function CartButton({
                               size="sm"
                               variant="tertiary"
                               onClick={() => onQuantityChange(item.id, item.quantity + 1)}
-                              icon={<Plus aria-hidden="true" className="size-3.5" />}
+                              icon={<PlusIcon aria-hidden="true" className="size-3.5" />}
                             />
                           </>
                         ) : (
@@ -139,7 +139,7 @@ export function CartButton({
                             size="sm"
                             variant="tertiary"
                             onClick={() => onRemoveItem(item.id)}
-                            icon={<Trash2 aria-hidden="true" className="size-3.5 text-am-danger" />}
+                            icon={<TrashIcon aria-hidden="true" className="size-3.5 text-am-danger" />}
                           />
                         ) : null}
                       </Inline>

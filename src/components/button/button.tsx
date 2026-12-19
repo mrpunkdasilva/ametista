@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import { LoaderCircle } from 'lucide-react'
+import { LoaderIcon } from '../icon'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { usePressMotion } from '../motion/interactions'
@@ -87,7 +87,7 @@ export function Button({
       className={cn(buttonVariants({ variant, size, fullWidth }), className)}
       {...props}
     >
-      {loading ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : startIcon}
+      {loading ? <LoaderIcon aria-hidden="true" className="size-4 animate-spin" /> : startIcon}
       {children}
       {!loading ? endIcon : null}
     </button>

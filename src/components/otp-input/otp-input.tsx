@@ -1,4 +1,4 @@
-import { CircleAlert } from 'lucide-react'
+import { AlertCircleIcon } from '../icon'
 import {
   useId,
   useRef,
@@ -199,7 +199,7 @@ export function OtpInput({
           role="alert"
           className="flex items-center gap-1.5 text-xs font-medium text-am-danger"
         >
-          <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" />
+          <AlertCircleIcon aria-hidden="true" className="size-3.5 shrink-0" />
           <span>{error}</span>
         </p>
       ) : null}

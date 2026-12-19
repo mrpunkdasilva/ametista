@@ -1,4 +1,4 @@
-import { Check, Copy } from 'lucide-react'
+import { CheckIcon, CopyIcon } from '../icon'
 import { useClipboard } from '../../hooks'
 import { Span, VisuallyHidden } from '../../primitives'
 import { Button } from '../button/button'
@@ -39,12 +39,12 @@ export function CopyButton({
         className={className}
         startIcon={
           copied ? (
-            <Check
+            <CheckIcon
               aria-hidden="true"
               className={variant === 'primary' ? 'size-4' : 'size-4 text-am-success'}
             />
           ) : (
-            <Copy aria-hidden="true" className="size-4" />
+            <CopyIcon aria-hidden="true" className="size-4" />
           )
         }
       >

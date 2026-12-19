@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import { Eye, EyeOff } from 'lucide-react'
+import { EyeIcon, EyeOffIcon } from '../icon'
 import { useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { Field } from '../field/field'
@@ -106,9 +106,9 @@ export function Input({
               className="absolute top-1/2 right-2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-am-sm text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground"
             >
               {showPassword ? (
-                <EyeOff aria-hidden="true" className="size-4" />
+                <EyeOffIcon aria-hidden="true" className="size-4" />
               ) : (
-                <Eye aria-hidden="true" className="size-4" />
+                <EyeIcon aria-hidden="true" className="size-4" />
               )}
             </button>
           ) : suffix ? (

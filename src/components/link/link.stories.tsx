@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRightIcon } from '../icon'
 import { Link } from './link'
 
 const meta = {
@@ -36,7 +36,7 @@ export const External: Story = {
 export const WithIcon: Story = {
   args: {
     underline: 'hover',
-    endIcon: <ArrowRight aria-hidden="true" className="size-4" />,
+    endIcon: <ArrowRightIcon aria-hidden="true" className="size-4" />,
   },
 }
 export const Disabled: Story = {

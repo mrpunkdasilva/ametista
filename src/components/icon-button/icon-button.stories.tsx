@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Search, Trash2 } from 'lucide-react'
+import { SearchIcon, TrashIcon } from '../icon'
 import { IconButton } from './icon-button'
 
 const meta = {
   title: 'Components/Actions/IconButton',
   component: IconButton,
   tags: ['autodocs'],
-  args: { label: 'Search', icon: <Search aria-hidden="true" className="size-5" /> },
+  args: { label: 'Search', icon: <SearchIcon aria-hidden="true" className="size-5" /> },
   parameters: {
     docs: {
       description: {
@@ -25,7 +25,7 @@ export const Danger: Story = {
   args: {
     label: 'Delete item',
     variant: 'danger',
-    icon: <Trash2 aria-hidden="true" className="size-5" />,
+    icon: <TrashIcon aria-hidden="true" className="size-5" />,
   },
 }
 export const Disabled: Story = { args: { disabled: true } }

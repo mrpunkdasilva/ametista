@@ -1,5 +1,5 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
-import { X } from 'lucide-react'
+import { CloseIcon } from '../icon'
 import { isValidElement, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
@@ -60,7 +60,7 @@ export function Drawer({
               aria-label="Fechar painel"
               className="rounded-am-sm p-1.5 text-am-muted hover:bg-am-surface-muted hover:text-am-foreground"
             >
-              <X aria-hidden="true" className="size-5" />
+              <CloseIcon aria-hidden="true" className="size-5" />
             </DialogPrimitive.Close>
           </div>
           {description ? (

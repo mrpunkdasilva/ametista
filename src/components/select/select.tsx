@@ -1,5 +1,5 @@
 import { Select as SelectPrimitive } from '@base-ui/react/select'
-import { Check, ChevronDown } from 'lucide-react'
+import { CheckIcon, ChevronDownIcon } from '../icon'
 import { cn } from '../../lib/cn'
 import { Field } from '../field/field'
 
@@ -66,7 +66,7 @@ export function Select({
           >
             <SelectPrimitive.Value placeholder={placeholder} />
             <SelectPrimitive.Icon aria-hidden="true">
-              <ChevronDown className="size-4 text-am-muted" />
+              <ChevronDownIcon className="size-4 text-am-muted" />
             </SelectPrimitive.Icon>
           </SelectPrimitive.Trigger>
           <SelectPrimitive.Portal>
@@ -81,7 +81,7 @@ export function Select({
                   >
                     <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
                     <SelectPrimitive.ItemIndicator aria-hidden="true">
-                      <Check className="size-4 text-am-primary" />
+                      <CheckIcon className="size-4 text-am-primary" />
                     </SelectPrimitive.ItemIndicator>
                   </SelectPrimitive.Item>
                 ))}

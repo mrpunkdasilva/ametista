@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { CloseIcon } from '../icon'
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { cn } from '../../lib/cn'
 import { Field } from '../field/field'
@@ -126,7 +126,7 @@ export function TagInput({
                 }}
                 className="inline-flex size-4 items-center justify-center rounded-am-full text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-am-focus disabled:pointer-events-none"
               >
-                <X aria-hidden="true" className="size-3" />
+                <CloseIcon aria-hidden="true" className="size-3" />
               </button>
             </span>
           ))}

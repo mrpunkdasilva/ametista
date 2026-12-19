@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Calendar, Globe, Lock, Mail, Phone, Search } from 'lucide-react'
+import { CalendarIcon, GlobeIcon, LockIcon, MailIcon, PhoneIcon, SearchIcon } from '../icon'
 import { Input } from './input'
 
 const meta = {
@@ -52,13 +52,13 @@ export const WithPrefixAndSuffix: Story = {
         label="Email"
         type="email"
         placeholder="you@company.com"
-        prefix={<Mail aria-hidden="true" className="size-4" />}
+        prefix={<MailIcon aria-hidden="true" className="size-4" />}
       />
       <Input
         label="Search catalog"
         type="search"
         placeholder="Type the product name..."
-        prefix={<Search aria-hidden="true" className="size-4" />}
+        prefix={<SearchIcon aria-hidden="true" className="size-4" />}
       />
       <Input
         label="Unit price"
@@ -79,37 +79,37 @@ export const AllHtmlTypes: Story = {
         label="Email (email)"
         type="email"
         placeholder="contact@opala.com"
-        prefix={<Mail aria-hidden="true" className="size-4" />}
+        prefix={<MailIcon aria-hidden="true" className="size-4" />}
       />
       <Input
         label="Password (password)"
         type="password"
         defaultValue="secret123"
-        prefix={<Lock aria-hidden="true" className="size-4" />}
+        prefix={<LockIcon aria-hidden="true" className="size-4" />}
       />
       <Input label="Number (number)" type="number" min={0} max={100} defaultValue={12} />
       <Input
         label="Phone (tel)"
         type="tel"
         placeholder="(555) 123-4567"
-        prefix={<Phone aria-hidden="true" className="size-4" />}
+        prefix={<PhoneIcon aria-hidden="true" className="size-4" />}
       />
       <Input
         label="URL (url)"
         type="url"
         placeholder="https://opala.com"
-        prefix={<Globe aria-hidden="true" className="size-4" />}
+        prefix={<GlobeIcon aria-hidden="true" className="size-4" />}
       />
       <Input
         label="Search (search)"
         type="search"
         placeholder="Search..."
-        prefix={<Search aria-hidden="true" className="size-4" />}
+        prefix={<SearchIcon aria-hidden="true" className="size-4" />}
       />
       <Input
         label="Date (date)"
         type="date"
-        prefix={<Calendar aria-hidden="true" className="size-4" />}
+        prefix={<CalendarIcon aria-hidden="true" className="size-4" />}
       />
       <Input label="Time (time)" type="time" />
       <Input label="Date & time (datetime-local)" type="datetime-local" />
