@@ -40,35 +40,35 @@ Todos os novos itens devem seguir a arquitetura do design system:
 
 Rascunho de referência levantado a partir de **iFood**, **Anota AI**, **Cardápio Web**, **Goomer** e repositórios open source em React/TypeScript/Tailwind no GitHub (`LivioAlvarenga/aluroni`, `FREDVUNI/ReactFoodOrderApp`, `ahmadabdallahh/food-order-app`, `girishlade111/Eatsy`, `tulioanesio/TablEat`):
 
-- [ ] **StoreHeader completo + Informações da Loja**:
+- [x] **StoreHeader completo + Informações da Loja**:
   - Banner de capa, logo, nome, avaliação com contagem, distância, status dinâmico (`Aberto agora` / `Fechado • Abre às ...`), pedido mínimo e modal/dialog de **Informações da Loja** (horários por dia da semana, endereço e formas de pagamento aceitas).
-- [ ] **Modalidades e Agendamento de Pedido**:
+- [x] **Modalidades e Agendamento de Pedido**:
   - Seletor entre **Entrega** (endereço, bairro/taxa e previsão), **Retirada no balcão** (sem frete) e **Salão / Mesa** (QR Code na mesa com número da mesa).
   - Opção de **Agora** ou **Agendar pedido** (data e faixa de horário, funcionando mesmo quando a loja está fechada).
-- [ ] **Navegação Sticky + Destaques ("Mais Pedidos")**:
+- [x] **Navegação Sticky + Destaques ("Mais Pedidos")**:
   - Seção de **Mais Pedidos / Promoções** no topo para reduzir fadiga de escolha.
   - Barra sticky com busca interna no cardápio, filtros dietéticos (`Vegetariano`, `Sem glúten`, `Sem lactose`) e pílulas de categoria com scroll-spy / navegação por teclado.
-- [ ] **MenuItemCard escaneável (Comida, Bebida & Adega)**:
+- [x] **MenuItemCard escaneável (Comida, Bebida & Adega)**:
   - Layout enxuto padrão cardápio web: título, descrição de até 2 linhas, preço (com preço original riscado) à esquerda e miniatura quadrada alinhada à direita (`loading="lazy"`, `decoding="async"`).
   - Suporte específico para **Adega & Bebidas**: variações de volume (`350 ml`, `600 ml`, `750 ml`, `2 L`), temperatura (`Gelada` / `Natural`), selo `18+`, combos de bebida (*Whisky + Energético + Gelo*) e estado `Esgotado`.
-- [ ] **MenuItemModal (Personalização padrão iFood / Anota AI)**:
+- [x] **MenuItemModal (Personalização padrão iFood / Anota AI)**:
   - Grupos de complementos com regras `min` / `max`, tag **`Obrigatório`** vs **`Opcional`**, contador dinâmico (`0 de 1`, `2 de 3`) e suporte a quantidade por adicional (ex.: `+2 Bacon`, `+1 Gelo e Limão`).
   - Regras reais de **Pizza Meio a Meio** (2+ sabores sem repetição, cálculo por maior valor ou média proporcional), tamanho, massa e borda recheada.
   - Campo de **Observações** e botão `Adicionar • R$ XX,XX` bloqueado até cumprir todas as obrigatoriedades.
-- [ ] **OrderBagPanel (Sacola Fixa + Barra Mobile) + Checkout & Tracking**:
+- [x] **OrderBagPanel (Sacola Fixa + Barra Mobile) + Checkout & Tracking**:
   - Coluna fixa à direita no desktop e barra flutuante no mobile com **barra de progresso de Pedido Mínimo** (*"Faltam R$ X,XX para o pedido mínimo"*), cupons de desconto, lista de itens com adicionais/observações e cálculo transparente (`Subtotal`, `Taxa`, `Desconto`, `Total`).
   - Checkout com dados do cliente (nome + WhatsApp), endereço/mesa/retirada, pagamento (**Pix copia-e-cola**, **Cartão na entrega**, **Dinheiro com "Troco para quanto?"**) e acompanhamento em tempo real com `Timeline` (*Recebido -> Em preparo -> Saiu para entrega -> Entregue*).
-- [ ] **Upsell & Cross-sell Inteligente ("Complete seu pedido")**:
+- [x] **Upsell & Cross-sell Inteligente ("Complete seu pedido")**:
   - Carrossel compacto dentro da sacola/checkout sugerindo bebidas geladas, sobremesas, gelo/carvão (para adega) ou molhos extras com adição em 1 clique.
-- [ ] **Calculadora de Frete por Bairro / CEP & Gorjeta**:
+- [x] **Calculadora de Frete por Bairro / CEP & Gorjeta**:
   - Seleção de bairro ou busca por CEP (`MaskedInput` `cep`) atualizando taxa de entrega e prazo estimado na hora, além de seleção opcional de gorjeta para o entregador (`Sem gorjeta`, `R$ 3`, `R$ 5`, `R$ 10`).
-- [ ] **Fidelidade & Cashback**:
+- [x] **Fidelidade & Cashback**:
   - Cartão de fidelidade visual (ex.: *7 de 10 pedidos para ganhar R$ 25,00*) e opção de aplicar saldo de cashback disponível diretamente no resumo da sacola.
-- [ ] **Salão, Comanda & Divisão de Conta (`TableOrderPanel` — padrão Goomer / TablEat)**:
+- [x] **Salão, Comanda & Divisão de Conta (`TableOrderPanel` — padrão Goomer / TablEat)**:
   - Visão de comanda aberta na mesa (QR Code): adicionar novos pedidos à mesma mesa, botões rápidos de **Chamar garçom** e **Pedir a conta**, e calculadora simples de **Dividir conta** por número de pessoas.
-- [ ] **Alérgenos, Porções & Happy Hour**:
+- [x] **Alérgenos, Porções & Happy Hour**:
   - Selos de porção (`Serve 1 pessoa`, `Serve 2–3 pessoas`), alertas claros de alérgenos (`Contém glúten`, `Lactose`, `Amendoim`) e faixa de **Happy Hour / Oferta relâmpago** com horário de validade.
-- [ ] **Integração WhatsApp & Visão de Cozinha / KDS (padrão Anota AI / Cardápio Web)**:
+- [x] **Integração WhatsApp & Visão de Cozinha / KDS (padrão Anota AI / Cardápio Web)**:
   - Gerador de resumo formatado do pedido pronto para enviar via WhatsApp (com `CopyButton` e link direto) e card de comanda para painel de cozinha (`KdsOrderCard` com tempo decorrido e mudança de status).
 
 ---
@@ -77,21 +77,21 @@ Rascunho de referência levantado a partir de **iFood**, **Anota AI**, **Cardáp
 
 Rascunho de referência baseado em motores de reserva (**Airbnb**, **Booking**, **Stays**, **Cloudbeds**, **Artax**) e projetos open source de hotelaria/temporada no GitHub (`CodeWithAlamin/HotelBytezz`, `javigong/travel-nextjs-typescript-tailwind-mapbox-calendar-date-picker`, `akbarfai-blub/web-hotel`, `laribright/hotel-management`):
 
-- [ ] **StaySearchBar & Categorias de Hospedagem**:
+- [x] **StaySearchBar & Categorias de Hospedagem**:
   - Busca por destino/praia, **Check-in / Check-out** (`DateRangePicker` com bloqueio de datas ocupadas e estadia mínima sazonal) e seletor granular de **Hóspedes** (`Adultos`, `Crianças`, `Pets`).
   - Barra horizontal de categorias (*Frente mar*, *Pousadas*, *Apartamentos*, *Coberturas*, *Piscina*, *Pet-friendly*, *Café da manhã*, *Garagem*).
-- [ ] **AccommodationCard & RoomRateSelector (Pousadas e Prédios na Praia)**:
+- [x] **AccommodationCard & RoomRateSelector (Pousadas e Prédios na Praia)**:
   - Card escaneável com foto/galeria (`aspect-[4/3]`, `loading="lazy"`), botão favoritar (`aria-pressed`), selos (*Frente mar*, *Superhost*, *Cancelamento grátis*), capacidade (*hóspedes • quartos • banheiros*), comodidades em ícones e diária vs. total.
   - Seletor comparativo de unidades/quartos (*Suíte Vista Mar*, *Apto 201 Frente Praia*) com opções de tarifa (*Só diária*, *Com café da manhã*, *Reembolsável*).
-- [ ] **BookingCalculatorCard (Calculadora de Estadia — padrão Airbnb / Booking)**:
+- [x] **BookingCalculatorCard (Calculadora de Estadia — padrão Airbnb / Booking)**:
   - Cálculo em tempo real de `N noites × tarifa` (alta/baixa temporada e fim de semana), **Taxa de limpeza**, **Caução**, desconto automático para estadias longas (`7+ noites`) e adicionais (*Café da manhã*, *Kit praia*, *Vaga extra*, *Late check-out*).
-- [ ] **BookingCheckoutFlow, Web Check-in & Voucher**:
+- [x] **BookingCheckoutFlow, Web Check-in & Voucher**:
   - Ficha do hóspede titular e acompanhantes (CPF via `MaskedInput`, WhatsApp), horário estimado de chegada e pedidos especiais.
   - Pagamento adaptado ao mercado brasileiro: **Sinal via Pix (30%/50%) + restante no check-in**, **Cartão parcelado** ou **Garantia**.
   - Voucher final com `CopyButton`, instruções de acesso (portaria/fechadura eletrônica) e `Timeline` da estadia (*Reserva confirmada -> Web Check-in -> Check-in -> Check-out*).
-- [ ] **HostUnitBoard (Visão do Anfitrião / Gestor do Prédio na Praia)**:
+- [x] **HostUnitBoard (Visão do Anfitrião / Gestor do Prédio na Praia)**:
   - Quadro de unidades (`Apto 101`, `102`, `201`) com status de ocupação e limpeza (*Disponível*, *Hospedado*, *Aguardando faxina*, *Manutenção*), lista de check-ins/check-outs do dia e bloqueio de datas / sincronização iCal (Airbnb/Booking).
-- [ ] **MapListingView, Comodidades Categorizadas & Portal do Hóspede**:
+- [x] **MapListingView, Comodidades Categorizadas & Portal do Hóspede**:
   - Visão **Split Mapa + Lista** sincronizada com pins de preço, clustering, destaque bidirecional entre card e pin e opção *"Pesquisar ao mover o mapa"*.
   - Modal categorizado de **Comodidades & Proximidade (POI)** (*Praia*, *Trabalho remoto*, *Cozinha*, *Segurança* e distâncias até pontos de interesse).
   - **MyBookingsPanel** para o hóspede visualizar reservas ativas/passadas, alterar datas ou número de hóspedes (com cálculo da diferença) e cancelar conforme regra de reembolso.
@@ -102,41 +102,41 @@ Rascunho de referência baseado em motores de reserva (**Airbnb**, **Booking**, 
 
 Rascunho de referência baseado em plataformas líderes de agendamento e gestão de beleza (**Fresha**, **Booksy**, **Trinks**, **Avec**, **Vagaro**, **AppBarber**) e projetos open source no GitHub (`clawnify/OpenSalon`, `quangshuynh/salonflow`, `openshiporg/openfront-salon`, `MacroMaster101/Vero_Salon_Website`, `calcom/cal.com`) para salões de beleza, clínicas de estética avançada, barbearias, esmalterias, spas, clínicas de depilação a laser e estúdios de sobrancelha/cílios:
 
-- [ ] **SalonHeader, Multiunidade & Informações do Espaço**:
+- [x] **SalonHeader, Multiunidade & Informações do Espaço**:
   - Seletor de unidade/filial para redes e franquias, banner/galeria do espaço (`aspect-[16/9]`), logo, nota média com contagem de avaliações (`Rating`) e status em tempo real (*Aberto agora • Próximo horário hoje às 14h30*).
   - Selos de perfil (*Atendimento feminino/masculino/unissex*, *Estacionamento*, *Acessível*, *Produtos veganos*, *Ambiente climatizado*) e modal de **Informações da Unidade** (endereço, horários por dia, política de tolerância de atraso, cancelamento e formas de pagamento).
-- [ ] **ServiceCatalog, Variações & ComboBuilder**:
+- [x] **ServiceCatalog, Variações & ComboBuilder**:
   - Barra sticky de busca, filtro por faixa de preço/duração e categorias (*Cabelo*, *Barba*, *Unhas*, *Estética Facial*, *Estética Corporal*, *Depilação / Laser*, *Sobrancelha & Cílios*, *Spa & Massagem*).
   - **ServiceCard** escaneável com duração (`45 min`, `1h30`), variação por porte/região (ex.: *Cabelo curto / médio / longo*, *Buço / Axila / Corpo inteiro*), preço fixo ou *"A partir de R$ ..."*, selo de **Promoção / Dia de Desconto** (ex.: *Terça da Escova*) e botão **Selecionar**.
   - **Resumo Flutuante / Lateral do Agendamento** com soma automática de duração total e valor ao combinar serviços, além de suporte a **Pacotes & Sessões** (ex.: *5 sessões de drenagem linfática*, *Dia da Noiva / Formanda*) com barra de progresso de sessões utilizadas.
-- [ ] **ProfessionalSelector, Equipe & Portfólio (*Antes e Depois*)**:
+- [x] **ProfessionalSelector, Equipe & Portfólio (*Antes e Depois*)**:
   - Seleção de profissional com avatar, cargo/especialidade (*Visagista*, *Biomédica Esteta*, *Barbeiro Master*), nota, próximo horário livre e opção **"Sem preferência (primeiro disponível)"**.
   - Suporte a **atendimento simultâneo ou sequencial** quando o combo envolve áreas distintas (ex.: *Mão + Pé ao mesmo tempo* vs. *Coloração + Escova em sequência*).
   - Mini portfólio com carrossel de trabalhos e comparador acessível **Antes & Depois** (slider via teclado + descrição alternativa para leitores de tela).
-- [ ] **AppointmentSlotPicker & Lista de Espera**:
+- [x] **AppointmentSlotPicker & Lista de Espera**:
   - Calendário com indicação visual de dias disponíveis (`DatePicker`) e grade de horários por turno (**Manhã**, **Tarde**, **Noite**) calculada automaticamente pela soma das durações e intervalos de preparo/higienização da sala.
   - Indicação de **Horário com desconto (Off-peak)** (ex.: *10% off às 10h de terça*), bloqueio de conflito e botão **"Entrar na lista de espera"** com alerta caso abra desistência.
-- [ ] **BookingConfirmation, Sinal via Pix & Reagendamento**:
+- [x] **BookingConfirmation, Sinal via Pix & Reagendamento**:
   - Identificação rápida do cliente (nome, WhatsApp via `MaskedInput`, e-mail), observações técnicas (*cabelo com química*, *pele sensível*, *preferência de profissional silencioso*) e aceite obrigatório da **Política de Cancelamento / No-show**.
   - Pagamento flexível: **Pagar no local**, **Sinal de reserva via Pix (copia-e-cola com `CopyButton`)**, **Cartão online** ou **Saldo de pacote/clube**, além de campo de **Cupom / Vale-presente**.
   - Confirmação com exportação `.ics` (calendário), resumo pronto para WhatsApp, `Timeline` de status (*Agendado -> Confirmado -> Em atendimento -> Concluído*) e ações diretas de **Reagendar** ou **Cancelar dentro do prazo**.
-- [ ] **Clínica de Estética — Anamnese, Contraindicações & Evolução**:
+- [x] **Clínica de Estética — Anamnese, Contraindicações & Evolução**:
   - Ficha de **Anamnese Digital** segmentada por procedimento (alergias, gestação/lactação, uso de isotretinoína/ácidos, marca-passo, cirurgias recentes) e upload de exames ou fotos prévias via `FileUpload`.
   - Alertas de **Contraindicação e Cuidados Pré/Pós-procedimento** (ex.: *Evitar exposição solar por 48h*, *Comparecer sem maquiagem*) exibidos antes e depois da sessão.
   - Termo de consentimento com aceite explícito e **Timeline de Evolução / Retorno** (ex.: *Sessão 2/6 concluída • Retorno recomendado em 21 dias*).
-- [ ] **Vale-Presente (Gift Card), Clube de Assinaturas & Fidelidade**:
+- [x] **Vale-Presente (Gift Card), Clube de Assinaturas & Fidelidade**:
   - Emissão e resgate de **Vale-Presente digital** com escolha de valor ou serviço específico (*Day Spa*, *Combo Barba & Cerveja*), dedicatória e código copiável (`CopyButton`).
   - Planos recorrentes (**Clube da Barba Ilimitada**, **Clube da Esmaltação**, **Clube do Laser**) com tabela comparativa de benefícios, controle de créditos mensais e cartão fidelidade (*9 de 10 atendimentos*).
-- [ ] **Home Care & Cross-sell Pós-Atendimento**:
+- [x] **Home Care & Cross-sell Pós-Atendimento**:
   - Vitrine de produtos recomendados conforme o serviço escolhido (*shampoo pós-progressiva*, *protetor solar pós-peeling*, *balm para barba*) com opção de **Retirar no dia do atendimento** ou entrega.
-- [ ] **Avaliações Verificadas & Feedback Pós-Sessão**:
+- [x] **Avaliações Verificadas & Feedback Pós-Sessão**:
   - Fluxo pós-atendimento com avaliação separada por critérios (*Pontualidade*, *Higiene*, *Resultado*, *Atendimento*), opção de anexar foto do resultado e resposta pública do estúdio.
-- [ ] **Ficha do Cliente, Agenda do Profissional & Comanda (Visão Interna)**:
+- [x] **Ficha do Cliente, Agenda do Profissional & Comanda (Visão Interna)**:
   - Grade **multi-coluna por profissional** ou por **Sala / Cabine / Cadeira** com alternância **Dia / Semana / Mês**, blocos de pausa/folga, criação rápida por clique no slot, **override explícito de conflito (*double-booking*)** e status em tempo real (*Confirmado*, *Cliente chegou*, *Em atendimento*, *Finalizado*, *Faltou*).
   - **Routing Forms, Round Robin & Collective Booking** (padrão `calcom/cal.com`): triagem condicional antes da agenda, distribuição equilibrada quando o cliente escolhe *"Sem preferência"*, atendimento simultâneo com dois especialistas (ex.: *Dia da Noiva*) e fuso horário explícito para avaliações online.
   - **Ficha Técnica de Atendimento** (fórmula de coloração utilizada, numeração de lâmina, potência do laser, observações de pele) e fechamento de **Comanda** com **baixa automática de estoque de cabine/revenda** (alerta de estoque baixo), gorjeta e divisão de comissão.
   - Mini painel de métricas operacionais (`MetricStrip` + `Chart`): **Taxa de ocupação**, **No-show (%)**, **Ticket médio** e **Retorno de clientes**.
-- [ ] **Nichos Específicos (Cílios & Sobrancelhas, Tatuagem/Piercing e Podologia)**:
+- [x] **Nichos Específicos (Cílios & Sobrancelhas, Tatuagem/Piercing e Podologia)**:
   - **Estúdio de Cílios & Sobrancelhas (*Lash & Brow Design*)**: seletor de técnica (*Fio a Fio*, *Volume Brasileiro*, *Volume Russo*, *Mega Volume*, *Lash Lifting*, *Brow Lamination*, *Design com Henna*), ficha de **Mapping** (curvatura `J/B/C/CC/D`, espessura, tamanhos por quadrante e estilo *Boneca / Gatinho / Esquilo*), ciclo de **Manutenção (15 ou 21 dias)** com cálculo automático de elegibilidade e guia de retenção (*24h sem molhar*, *evitar demaquilante bifásico*).
   - **Estúdio de Tatuagem & Piercing**: filtro por estilo (*Fine Line*, *Blackwork*, *Old School*, *Realismo*), formulário de **Orçamento Personalizado** com local do corpo, tamanho estimado (`cm`), envio de referências via `FileUpload`, escolha de joia/material (*Titânio grau implante*, *Ouro*) e termo de autorização/maioridade + cuidados de cicatrização.
   - **Podologia & Saúde dos Pés**: triagem de queixas (*unha encravada*, *calosidade*, *pé diabético*, *órtese ungueal*, *laserterapia*), registro podológico por região e lembrete de retorno preventivo mensal.
@@ -147,34 +147,34 @@ Rascunho de referência baseado em plataformas líderes de agendamento e gestão
 
 Rascunho de referência baseado em plataformas líderes (**Shopify**, **VTEX**, **Nuvemshop**, **Mercado Livre**, **Amazon**, **Tray**) e repositórios open source no GitHub (`medusajs/b2b-starter-medusa`, `mercurjs/mercur`, `spree/storefront`, `saleor/storefront`, `alokai/storefront-ui`, `Shopify/hydrogen`, `vmnog/nextjs-stripe-store`, `joschonarth/mundo-pet`, `alekstar79/favorit-parts-lookup`, `fapi-dev/auto-parts-cross-reference`, `Miloua91/ArtistryNest`) expandindo a base já existente em `src/sections/ecommerce/` (`faceted-filter-sidebar`, `product-comparator`, `product-quick-view-modal`):
 
-- [ ] **StorefrontHeader, MegaMenu & Busca Inteligente (`Combobox`)**:
+- [x] **StorefrontHeader, MegaMenu & Busca Inteligente (`Combobox`)**:
   - Faixa superior de avisos (*Frete grátis acima de R$ 199 • 10% off no Pix*), menu por departamentos com subcategorias, busca com autocomplete exibindo termos recentes, categorias e miniaturas de produtos com preço, além do gatilho da sacola conectado ao `CartProvider`.
-- [ ] **ProductCard & Vitrine Conectada aos Filtros Facetados**:
+- [x] **ProductCard & Vitrine Conectada aos Filtros Facetados**:
   - Card de produto com troca de foto no hover/foco, swatches interativos de cor/variação, selos (*Lançamento*, *Mais vendido*, *25% OFF*, *Frete grátis*), destaque de **preço à vista no Pix** vs. **parcelamento** (`10x sem juros`), favoritar (`aria-pressed`), comparar e compra rápida.
   - Barra superior da vitrine com chips de filtros ativos removíveis, ordenação (*Relevância*, *Menor preço*, *Mais vendidos*, *Melhor avaliados*) e alternância Grade / Lista.
-- [ ] **ProductDetailPage (PDP), Variações & Guia de Medidas**:
+- [x] **ProductDetailPage (PDP), Variações & Guia de Medidas**:
   - Galeria com zoom e miniaturas acessíveis (`MediaGallery`), seletores de variação (**Cor**, **Tamanho**, **Voltagem**, **Kit/Unidade**) com estado `Esgotado` e fluxo **"Avise-me quando chegar"** por e-mail/WhatsApp.
   - Modal de **Guia de Medidas / Dimensões**, indicador de estoque baixo (*"Restam apenas 3 unidades"*) e tabela de especificações técnicas (`KeyValueList`).
-- [ ] **Calculadora de Frete por CEP & Retirada Omnichannel**:
+- [x] **Calculadora de Frete por CEP & Retirada Omnichannel**:
   - Consulta de frete por CEP (`MaskedInput` `cep`) comparando prazos e valores (**Normal**, **Expresso / Mesmo Dia**, **Retirar na loja em 2h** com mapa/estoque por filial).
   - **Barra de Progresso de Frete Grátis** dentro do `CartDrawer` e resumo lateral (*"Faltam R$ 34,90 para ganhar frete grátis"*).
-- [ ] **Compre Junto (Bundle Builder) & Desconto Progressivo**:
+- [x] **Compre Junto (Bundle Builder) & Desconto Progressivo**:
   - Bloco *"Compre junto"* / *"Complete o kit"* com seleção individual por checkbox, recálculo imediato do pacote e regras de **Desconto Progressivo** (*Leve 2 ganhe 10%, Leve 3 ganhe 15%*).
-- [ ] **Checkout Transparente & Pagamentos Brasileiros**:
+- [x] **Checkout Transparente & Pagamentos Brasileiros**:
   - Fluxo em etapas (`Stepper`): **Identificação** (CPF/CNPJ via `MaskedInput`) -> **Entrega** (preenchimento automático via CEP + agendamento se aplicável) -> **Pagamento** (**Pix copia-e-cola com `CopyButton` e desconto instantâneo**, **Cartão com simulação de parcelas e opção de 2 cartões**, **Boleto**) -> **Confirmação**.
   - Aplicação de **Cupom**, **Cashback**, **Vale-presente** e resumo sticky do pedido.
-- [ ] **Pós-venda — Meus Pedidos, Rastreamento & Trocas/Devoluções**:
+- [x] **Pós-venda — Meus Pedidos, Rastreamento & Trocas/Devoluções**:
   - Histórico de pedidos com `Timeline` de entrega (*Aprovado -> Nota Fiscal emitida -> Em transporte -> Saiu para entrega -> Entregue*), código de rastreio com `CopyButton` e botão de **Recomprar com 1 clique**.
   - Fluxo de **Troca ou Devolução (7 dias / Garantia)** com escolha de motivo, envio de fotos do produto via `FileUpload`, opção entre **Vale-troca instantâneo** ou **Estorno** e geração de código de postagem.
-- [ ] **Avaliações Verificadas, Fotos & Perguntas ao Vendedor**:
+- [x] **Avaliações Verificadas, Fotos & Perguntas ao Vendedor**:
   - Distribuição de notas por estrela (`Rating`), filtro por avaliações **Com foto**, selo de **Compra Verificada**, votação de utilidade (*Útil (18)*) e bloco de **Perguntas e Respostas** na página do produto.
-- [ ] **Portal B2B & Atacado Corporativo (padrão `medusajs/b2b-starter-medusa` / `spree/storefront`)**:
+- [x] **Portal B2B & Atacado Corporativo (padrão `medusajs/b2b-starter-medusa` / `spree/storefront`)**:
   - Gestão de **Conta Corporativa** com hierarquia de compradores, **Limites de Gasto** por usuário, **Aprovação de Carrinho / Pedido** com bloqueio para revisão do gestor e catálogo/tabelas de preço por contrato (*Product Gating*).
   - Fluxo de **Cotação / Orçamento (`RFQ`)** direto do carrinho com contraproposta e **Pedido Rápido em Lote (`Quick Order Matrix`)** por lista de SKUs.
-- [ ] **Marketplace Multi-Vendedor & Multi-Moeda (padrão `mercurjs/mercur` / `saleor/storefront`)**:
+- [x] **Marketplace Multi-Vendedor & Multi-Moeda (padrão `mercurjs/mercur` / `saleor/storefront`)**:
   - **Seletor de Múltiplas Ofertas na PDP** comparando vendedores (preço, frete, prazo e reputação), **Split Cart & Split Checkout** (itens agrupados por lojista no `CartDrawer` com rastreamento independente) e **Vitrine do Vendedor (`Seller Storefront`)**.
   - Seletor de **Região / Moeda / Idioma** adaptando preços, impostos e métodos de pagamento, além de **Portal do Assinante** (pausar, pular entrega, trocar itens ou periodicidade).
-- [ ] **Nichos Específicos de E-commerce**:
+- [x] **Nichos Específicos de E-commerce**:
   - **Moda & Calçados**: grade numérica (`34` a `44`), indicador de modelagem (*Forma normal / Pequena / Oversized*), vitrine *Compre o Look* e troca simplificada de tamanho.
   - **Eletrônicos & Informática**: comparativo técnico lado a lado (`product-comparator`), seleção de **Voltagem (`110V` / `220V` / `Bivolt`)**, garantia estendida e cross-sell de acessórios compatíveis.
   - **Supermercado & Atacarejo**: venda por unidade ou peso (`un` / `kg`), tabela de **Preço de Atacado** por faixa de quantidade (*A partir de 6 un*), lista recorrente (*Recomprar lista mensal*) e janela de entrega agendada.
@@ -194,28 +194,28 @@ Rascunho de referência baseado em plataformas líderes (**Shopify**, **VTEX**, 
 
 Rascunho de referência baseado em plataformas jurídicas (**Astrea**, **Projuris ADV**, **Jusbrasil**, **DocuSign**) e projetos open source no GitHub (`documenso/documenso`, `deedbox-maintainers/deedbox-app`, `matheusmongarde/rito`, `tpt-solutions/tpt-court`, `Steviewonders99/signcraft`, `wbizmo/covenant`, `lucianoedipo/react-lgpd-consent`):
 
-- [ ] **CaseList & ProcessSearchToolbar (Gestão de Processos)**:
+- [x] **CaseList & ProcessSearchToolbar (Gestão de Processos)**:
   - `DataToolbar` + `Combobox` para busca por número **CNJ** (com máscara via `MaskedInput` `0000000-00.0000.0.00.0000`), nome da parte, CPF/CNPJ ou OAB, com filtros por tribunal (`TJSP`, `TRT-2`, `TRF-3`, `STJ`), área (*Cível*, *Trabalhista*, *Tributário*, *Família*, *Empresarial*), fase e status (*Ativo*, *Suspenso*, *Arquivado*, *Em recurso*).
   - `DataTable` com colunas fixas, seleção em lote, indicador de **prazo fatal próximo**, último andamento sincronizado (DataJud/DJEN), responsável e `Drawer` lateral de visualização rápida.
-- [ ] **CaseDetailHeader & ProceduralTimeline (Acompanhamento Processual)**:
+- [x] **CaseDetailHeader & ProceduralTimeline (Acompanhamento Processual)**:
   - Cabeçalho com número CNJ copiável (`CopyButton`), `KeyValueList` de dados processuais (classe, assunto, vara/comarca, valor da causa, segredo de justiça) e partes/advogados (Polo Ativo vs. Polo Passivo).
   - `Timeline` cronológica de movimentações e publicações em Diário Oficial com filtros (*Intimações*, *Despachos*, *Sentenças*, *Petições*) e vínculo de precedentes com `CitationBadge`.
-- [ ] **DeadlineCalculator & LegalCalendar (Cálculo de Prazos CPC/CLT & Audiências)**:
+- [x] **DeadlineCalculator & LegalCalendar (Cálculo de Prazos CPC/CLT & Audiências)**:
   - Calculadora de prazos (`DatePicker` de disponibilização/publicação + regra de **dias úteis CPC** vs. dias corridos, recesso forense e feriados locais) exibindo data de início, prazo fatal e contagem regressiva.
   - Agenda jurídica separando **Prazos Fatais**, **Audiências (Presencial / Telepresencial com link)** e **Perícias/Diligências**, com alertas visuais (`Alert` / `Badge`).
-- [ ] **LegalIntakeFlow & ConsultationBooking (Triagem Jurídica & Agendamento)**:
+- [x] **LegalIntakeFlow & ConsultationBooking (Triagem Jurídica & Agendamento)**:
   - Fluxo em etapas (`Stepper`) para captação do cliente: área do problema, relato, verificação preliminar de **conflito de interesses**, coleta de dados (`MaskedInput`) e envio de documentos iniciais via `FileUpload` (RG/CNH, contratos, notificações).
   - Agendamento de consulta (online/presencial) com `DatePicker`, pagamento de consulta via Pix (`CopyButton`) e exportação `.ics`.
-- [ ] **ClientPortalView (Portal do Cliente Simplificado)**:
+- [x] **ClientPortalView (Portal do Cliente Simplificado)**:
   - Visão acessível para clientes acompanharem processos sem jargão excessivo: tradução amigável da fase atual em `Timeline` simplificada (*Petição protocolada -> Aguardando manifestação -> Audiência marcada -> Sentença*), caixa de pendências com `FileUpload` e resumo financeiro.
-- [ ] **ContractLifecyclePanel & ClauseDiffViewer (Contratos, Minutas & Assinatura Eletrônica)**:
+- [x] **ContractLifecyclePanel & ClauseDiffViewer (Contratos, Minutas & Assinatura Eletrônica)**:
   - Ciclo de vida contratual em `Stepper` (`Rascunho -> Em revisão -> Aguardando assinaturas -> Assinado -> Vigente / Encerrado`).
   - Comparador de versões e redlines de cláusulas reutilizando **`DiffViewer`** (`src/sections/ai/`), lista de signatários (ordem, papel, status), trilha de auditoria (`ActivityFeed` com IP, data/hora e hash SHA-256 via `CopyButton`) e assinatura confirmada por **`OtpInput`**.
-- [ ] **FeeAndTimeBillingPanel (Honorários, Timesheet & Prestação de Contas)**:
+- [x] **FeeAndTimeBillingPanel (Honorários, Timesheet & Prestação de Contas)**:
   - Apontamento de horas faturáveis por processo/cliente, contratos de honorários (*Fixo*, *Êxito / Ad exitum*, *Recorrente / Partido*, *Por hora*), parcelas em `DataTable` e prestação de contas de alvarás/custas com `MetricStrip` + `Chart`.
-- [ ] **LgpdPrivacyCenter (Conformidade LGPD & Direitos do Titular)**:
+- [x] **LgpdPrivacyCenter (Conformidade LGPD & Direitos do Titular)**:
   - Banner e modal de preferências por finalidade (`Necessários`, `Analíticos`, `Comunicações jurídicas`), fluxo de **Requisição do Titular (DSAR)** (`ConfirmDialog` + `Stepper` para exportação, retificação ou eliminação de dados) e registro de consentimento em `ActivityFeed`.
-- [ ] **JurisprudenceSearch & LegalAiAssistant (Pesquisa de Precedentes & Revisão Assistida)**:
+- [x] **JurisprudenceSearch & LegalAiAssistant (Pesquisa de Precedentes & Revisão Assistida)**:
   - Busca de jurisprudência/súmulas com `Combobox`, exibição de ementa com `CitationBadge`, `CopyButton` para citação formatada e revisão de minutas integrada ao `DiffViewer`.
 
 ---
@@ -224,27 +224,27 @@ Rascunho de referência baseado em plataformas jurídicas (**Astrea**, **Projuri
 
 Rascunho de referência baseado em plataformas de ensino e LMS (**Coursera**, **Udemy**, **Alura**, **Hotmart Club**, **Kiwify**, **Google Classroom**) e projetos open source no GitHub (`0xshariq/edulearn-lms`, `shounoop/learning-management-system`, `tmtuan04/lms-project2-20242`, `Awais512/LMS`):
 
-- [ ] **CourseCatalog & SyllabusLanding (Vitrine de Cursos & Trilhas)**:
+- [x] **CourseCatalog & SyllabusLanding (Vitrine de Cursos & Trilhas)**:
   - Catálogo com busca (`Combobox`), filtros por categoria, nível (*Iniciante / Intermediário / Avançado*), carga horária, idioma e certificado.
   - Página do curso com trilha/ementa expansível (`Accordion` com aulas gratuitas de prévia), perfil do instrutor, avaliações (`Rating`) e **Plano de Estudos / Carreira** (*Trilha Frontend -> Backend -> DevOps*).
-- [ ] **CoursePlayerLayout (Sala de Aula & Player Acessível)**:
+- [x] **CoursePlayerLayout (Sala de Aula & Player Acessível)**:
   - Layout focado em estudo: player de vídeo com capítulos, controle de velocidade (`1x` a `2x`), legendas e **transcrição pesquisável**, ao lado da árvore de módulos com barra de progresso e marcação de aula concluída.
   - Abas inferiores de **Materiais complementares** (PDFs, repositórios, slides), **Anotações do aluno** vinculadas ao timestamp da aula e botão **Próxima aula / Modo foco**.
-- [ ] **QuizEngine & PracticeAssessments (Provas, Simulados & Gabarito)**:
+- [x] **QuizEngine & PracticeAssessments (Provas, Simulados & Gabarito)**:
   - Motor de questionários com questões de escolha única, múltipla escolha, verdadeiro/falso e resposta curta, cronômetro opcional, navegação entre questões e barra de progresso (`Stepper`).
   - Tela de resultado com pontuação, nota mínima de corte, **Gabarito comentado** por questão e opção de nova tentativa.
-- [ ] **AssignmentSubmission & RubricFeedback (Entrega de Tarefas & Projetos)**:
+- [x] **AssignmentSubmission & RubricFeedback (Entrega de Tarefas & Projetos)**:
   - Envio de arquivos (`FileUpload`) ou links externos com `Timeline` de status (*Não enviado -> Enviado -> Em correção -> Aprovado / Necessita ajustes*).
   - Painel de correção para tutores com critérios de **Rubrica** (nota por competência) e comentários detalhados.
-- [ ] **LessonQnA & StudyCommunity (Dúvidas por Aula & Fórum)**:
+- [x] **LessonQnA & StudyCommunity (Dúvidas por Aula & Fórum)**:
   - Fórum contextualizado à aula atual com vínculo opcional ao minuto do vídeo, destaque para **Resposta do Instrutor / Solução aceita**, votos de utilidade e filtro por *Sem resposta*.
-- [ ] **CertificateViewer & PublicValidator (Certificados & Autenticidade)**:
+- [x] **CertificateViewer & PublicValidator (Certificados & Autenticidade)**:
   - Emissão automática ao cumprir carga horária e aprovação mínima, exibição de **Certificado Digital** com carga horária, data e código verificador copiável (`CopyButton`) + tela pública de validação de autenticidade.
-- [ ] **LiveCohorts & MentoringCalendar (Aulas ao Vivo, Turmas & Chamada)**:
+- [x] **LiveCohorts & MentoringCalendar (Aulas ao Vivo, Turmas & Chamada)**:
   - Calendário de aulas síncronas e mentorias (`DatePicker`) com fuso horário, contagem regressiva para entrada na sala ao vivo, repositório de gravações e registro de **presença / frequência**.
-- [ ] **StudentProgressDashboard & Gamification (Painel do Aluno)**:
+- [x] **StudentProgressDashboard & Gamification (Painel do Aluno)**:
   - Bloco *"Continuar de onde parou"*, sequência de dias estudados (*streak*), conquistas/badges, horas concluídas na semana (`MetricStrip` + `Chart`) e boletim de notas por disciplina.
-- [ ] **InstructorStudio & AcademicManagement (Visão do Professor / Escola)**:
+- [x] **InstructorStudio & AcademicManagement (Visão do Professor / Escola)**:
   - Construtor de currículo (módulos, aulas, anexos e publicação por agendamento/gotejamento *drip content*), `DataTable` de alunos com filtro por progresso/inadimplência e gráfico de **retenção por aula** (*drop-off analytics*) + receita do instrutor.
 
 ---
@@ -253,33 +253,33 @@ Rascunho de referência baseado em plataformas de ensino e LMS (**Coursera**, **
 
 Mapeamento direto dos projetos ativos da Opala Consultoria para transformar o `@opala/ametista` na base reutilizável de todos eles (MVPs para comércio e serviços locais com foco em conversão via WhatsApp, SEO e gestão enxuta):
 
-- [ ] **Catálogo de Orçamento via WhatsApp + Multiunidade (`QuoteListCatalog` — caso *Depósito Ebenezer*)**:
+- [x] **Catálogo de Orçamento via WhatsApp + Multiunidade (`QuoteListCatalog` — caso *Depósito Ebenezer*)**:
   - Seletor de **unidade/loja mais próxima** (ex.: *3 lojas* com endereço, telefone e horário independente) logo no topo.
   - Navegação por categorias de materiais de construção com **calculadora de quantidade** (m², caixas, sacos, metros) e adição à **Lista de Orçamento** (em vez de carrinho com pagamento online).
   - Geração automática da mensagem estruturada com unidade escolhida, itens, quantidades e envio direto pelo **WhatsApp** + botão de cópia (`CopyButton`).
-- [ ] **Vitrine SEO + Checkout Externo (`ExternalShowcaseTemplate` — caso *Bafini Ofertas*)**:
+- [x] **Vitrine SEO + Checkout Externo (`ExternalShowcaseTemplate` — caso *Bafini Ofertas*)**:
   - Template enxuto para clientes que já possuem checkout terceiro (ex.: ggCheckout / link de pagamento) e precisam de domínio próprio, SEO local/orgânico, prova social verificável, regras claras de frete e CTA direto para o link externo ou WhatsApp.
-- [ ] **Catálogo Local sem Login + Painel `/gestao` Enxuto (`LocalStoreAdmin` — caso *Farma Naldo*)**:
+- [x] **Catálogo Local sem Login + Painel `/gestao` Enxuto (`LocalStoreAdmin` — caso *Farma Naldo*)**:
   - Fluxo público 100% sem login para o cliente montar a sacola e enviar pelo WhatsApp (a loja confirma estoque, preço e entrega no atendimento).
   - Área administrativa `/gestao` reutilizável para pequenos lojistas: CRUD rápido de produtos (`DataTable` + `Drawer`), alternância de disponibilidade/destaque, fila simples de pedidos recebidos e métricas básicas (`MetricStrip`).
-- [ ] **Cardápio Web de Pizzaria com WhatsApp (`PizzeriaMenuTemplate` — caso *Pizzaria Vila Trieste*)**:
+- [x] **Cardápio Web de Pizzaria com WhatsApp (`PizzeriaMenuTemplate` — caso *Pizzaria Vila Trieste*)**:
   - Aplicação direta da Seção 5 focada em pizzaria local: montagem meio a meio, bordas, tamanhos, taxa por bairro e envio do pedido formatado no WhatsApp.
-- [ ] **CRM Comercial & Curadoria 4P (`OpalaCrmWorkspace` — caso *`app-crm`*)**:
+- [x] **CRM Comercial & Curadoria 4P (`OpalaCrmWorkspace` — caso *`app-crm`*)**:
   - Componentes específicos para o funil interno da Opala: badge/seletor de **Matriz 0–6** (`P1 / P2 / P3`), **Veredito** (`GO / NURTURE / NO-GO`), exibição de **Score/Grade** separado da prioridade, bloqueio visual e funcional para **`nao-contatar`** (opt-out LGPD), cartão de dossiê com etiquetas **`[fato]` / `[hipótese]` / `[a confirmar]`** e cadência de abordagem consultiva no WhatsApp.
-- [ ] **Landing Institucional de Consultoria Local (`AgencyLandingKit` — caso *`landing-opala`*)**:
+- [x] **Landing Institucional de Consultoria Local (`AgencyLandingKit` — caso *`landing-opala`*)**:
   - Seções prontas para apresentar portfólio por segmento (*Farmácia*, *Depósito*, *Pizzaria*, *Estética*), comparativo de planos/MVPs, prova local e qualificação rápida antes de abrir conversa no WhatsApp.
 
 ---
 
 ## 12. Saúde, Clínicas, Odontologia & Psicologia (`src/sections/health/` + `HealthDomain`)
 
-- [ ] **DoctorDirectory & InsuranceSelector (Especialidades & Convênios)**:
+- [x] **DoctorDirectory & InsuranceSelector (Especialidades & Convênios)**:
   - Busca por especialidade, nome do profissional (CRM / CRO / CRP), unidade e filtro de **Convênio / Plano de Saúde** vs. **Particular** com exibição de cobertura ou valor da consulta.
-- [ ] **ClinicAppointmentFlow (Agendamento & Triagem Pré-Consulta)**:
+- [x] **ClinicAppointmentFlow (Agendamento & Triagem Pré-Consulta)**:
   - Escolha de modalidade (**Presencial** vs. **Teleconsulta**), seleção de horário (`DatePicker`), ficha de triagem inicial (queixa principal, alergias, medicamentos em uso) e confirmação com lembrete WhatsApp + exportação `.ics`.
-- [ ] **PatientPortal & DigitalDocuments (Portal do Paciente)**:
+- [x] **PatientPortal & DigitalDocuments (Portal do Paciente)**:
   - Histórico de consultas, acesso a **Receituário / Atestado / Solicitação de Exames** para download e envio de resultados prévios via `FileUpload`.
-- [ ] **TelehealthRoomShell & ClinicalRecord (Teleconsulta & Prontuário / Odontograma)**:
+- [x] **TelehealthRoomShell & ClinicalRecord (Teleconsulta & Prontuário / Odontograma)**:
   - Sala de espera digital com teste de áudio/câmera e chat lateral, além de visão clínica interna com **Timeline de Evolução**, **Odontograma** simplificado e registro de retorno.
 
 ---
@@ -332,11 +332,11 @@ Mapeamento direto dos projetos ativos da Opala Consultoria para transformar o `@
 
 ## 17. Contabilidade, BPO Financeiro & Despachante (`src/sections/accounting/` + `AccountingDomain`)
 
-- [ ] **TaxObligationsCalendar & GuiaCard (Calendário Fiscal & Guias)**:
+- [x] **TaxObligationsCalendar & GuiaCard (Calendário Fiscal & Guias)**:
   - Painel mensal de obrigações (*DAS*, *DARF*, *FGTS*, *INSS*, *IPTU/Licenciamento*) com status (*A vencer*, *Pago*, *Atrasado*), linha digitável / Pix copiável (`CopyButton`) e download do PDF da guia.
-- [ ] **MonthlyDocumentDropzone (Portal de Envio Mensal do Cliente)**:
+- [x] **MonthlyDocumentDropzone (Portal de Envio Mensal do Cliente)**:
   - Checklist guiado por competência (*Extratos bancários*, *Notas fiscais*, *Folha de ponto*) com envio em lote via `FileUpload` e `Timeline` de fechamento contábil.
-- [ ] **CompanyOpeningTracker & FinancialSnapshot (Abertura/Regularização & DRE)**:
+- [x] **CompanyOpeningTracker & FinancialSnapshot (Abertura/Regularização & DRE)**:
   - Acompanhamento em `Stepper` de abertura de CNPJ, alvarás ou transferência veicular (despachante), além de visão executiva simples de **Receitas x Despesas x Impostos** (`MetricStrip` + `Chart`).
 
 ---
@@ -349,3 +349,11 @@ Mapeamento direto dos projetos ativos da Opala Consultoria para transformar o `@
   - Rastreamento público por número da OS + CPF (`MaskedInput`), aprovação de orçamento de peças/serviço e emissão de **Termo de Garantia** digital após conclusão.
 - [ ] **TechnicianDispatchBoard (Agenda de Técnicos em Campo)**:
   - Quadro diário de visitas por técnico e bairro com status (*Agendado -> Em deslocamento -> No local -> Concluído*) e checklist de encerramento com foto e assinatura do cliente.
+
+---
+
+## 19. Sistema de Ícones Próprios (`src/components/icon/`)
+
+- [x] **Wrapper `<Icon />` & Fábrica `createAmetistaIcon`**: componente acessível com `size` (`xs`–`xl`), `tone` por tokens das skins e `aria-hidden="true"` vs. `role="img"` + `aria-label`.
+- [x] **150 Ícones Próprios em Pastas Individuais (`src/components/icon/icons/<nome>/<nome>.icon.tsx`)**: divididos em 7 categorias (`Core UI`, `Core Controls`, `Commerce & Payments`, `Media & Files`, `Communication & Time`, `Domains`, `Data & Niches`) com galeria pesquisável e exemplos de código no Storybook (`Foundations/Icons`).
+- [x] **Migração de `src/components/*`**: substituição completa dos imports de `lucide-react` nos componentes base pelos ícones próprios do Ametista.
