@@ -107,12 +107,18 @@ function createFileItem(file: File, fallbackIndex: number): UploadedFileItem {
       ? crypto.randomUUID()
       : `${Date.now()}-${fallbackIndex}`
 
-  const previewUrl =
+  let previewUrl: string | undefined
+  if (
     file.type.startsWith('image/') &&
     typeof URL !== 'undefined' &&
     typeof URL.createObjectURL === 'function'
-      ? URL.createObjectURL(file)
-      : undefined
+  ) {
+    try {
+      previewUrl = URL.createObjectURL(file as unknown as Blob)
+    } catch {
+      previewUrl = undefined
+    }
+  }
 
   return {
     id: `${file.name}-${file.size}-${uniqueSuffix}`,
