@@ -29,6 +29,7 @@ jobs:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
@@ -47,5 +48,4 @@ jobs:
             npm version patch -m "chore(release): v%s [skip ci]"
             git push origin HEAD:main --follow-tags
           fi
-      - run: npm install -g npm@latest
       - run: npm publish --provenance --access public
