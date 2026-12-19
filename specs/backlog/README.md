@@ -286,46 +286,46 @@ Mapeamento direto dos projetos ativos da Opala Consultoria para transformar o `@
 
 ## 13. Imobiliária & Corretores (`src/sections/real-estate/` + `RealEstateDomain`)
 
-- [ ] **PropertySearch & MapSplitView (Compra, Aluguel & Lançamentos)**:
+- [x] **PropertySearch & MapSplitView (Compra, Aluguel & Lançamentos)**:
   - Filtros avançados por finalidade (*Comprar / Alugar / Lançamento*), faixa de preço + **Condomínio + IPTU**, quartos, vagas, área (`m²`), *Pet-friendly*, *Aceita financiamento* e visão sincronizada com mapa.
-- [ ] **PropertyDetailPage (Imóvel, Planta Baixa & Custos Mensais)**:
+- [x] **PropertyDetailPage (Imóvel, Planta Baixa & Custos Mensais)**:
   - Galeria (`MediaGallery`), separação de **Planta Baixa** / tour virtual, tabela transparente de custo mensal (*Aluguel + Condomínio + IPTU + Seguro incêndio*) e pontos de proximidade (metrô, escolas, mercados).
-- [ ] **MortgageSimulatorCard (Simulador de Financiamento SAC / Price)**:
+- [x] **MortgageSimulatorCard (Simulador de Financiamento SAC / Price)**:
   - Cálculo interativo de entrada, prazo em anos, taxa de juros, valor estimado da parcela inicial/final e renda mínima recomendada.
-- [ ] **VisitScheduler & CreditProposalFlow (Visitas & Envio de Documentos)**:
+- [x] **VisitScheduler & CreditProposalFlow (Visitas & Envio de Documentos)**:
   - Agendamento de visita presencial ou por vídeo (`DatePicker`) e fluxo guiado (`Stepper`) de proposta de compra/locação com upload de documentos (RG, comprovante de renda via `FileUpload`) e `Timeline` de aprovação.
 
 ---
 
 ## 14. Oficinas Mecânicas, Funilaria & Estética Automotiva (`src/sections/automotive/` + `AutomotiveDomain`)
 
-- [ ] **VehicleCheckInCard & InspectionChecklist (Entrada & Checklist de Avarias)**:
+- [x] **VehicleCheckInCard & InspectionChecklist (Entrada & Checklist de Avarias)**:
   - Identificação do veículo (placa via `MaskedInput`, modelo, ano, quilometragem e nível de combustível) e checklist visual de entrada com registro de fotos de avarias prévias (`FileUpload`).
-- [ ] **InteractiveServiceQuote (Orçamento Interativo com Aprovação Item a Item)**:
+- [x] **InteractiveServiceQuote (Orçamento Interativo com Aprovação Item a Item)**:
   - Lista transparente separando **Peças** vs. **Mão de obra** com status *Obrigatório / Recomendado / Preventivo*, permitindo ao cliente marcar/aprovar itens individualmente e enviar a aprovação direto pelo WhatsApp ou assinatura por `OtpInput`.
-- [ ] **ServiceBayTracker & MaintenanceReminder (Andamento no Box & Revisões)**:
+- [x] **ServiceBayTracker & MaintenanceReminder (Andamento no Box & Revisões)**:
   - `Timeline` para o cliente acompanhar o carro (*Check-in -> Diagnóstico -> Aguardando aprovação -> Em execução -> Teste de rodagem -> Pronto para retirada*) e histórico/alerta de próximas revisões por data ou quilometragem.
 
 ---
 
 ## 15. Fitness, Academias, Pilates & Personal (`src/sections/fitness/` + `FitnessDomain`)
 
-- [ ] **ClassScheduleBoard & SpotBooking (Grade de Aulas & Check-in)**:
+- [x] **ClassScheduleBoard & SpotBooking (Grade de Aulas & Check-in)**:
   - Grade semanal filtrável por modalidade (*Musculação*, *Pilates*, *CrossFit / WOD*, *Spinning*, *Lutas*), professor e unidade, com contador de vagas restantes, reserva em 1 clique e fila de espera.
-- [ ] **WorkoutPlanSheet & RestTimer (Ficha de Treino Interativa)**:
+- [x] **WorkoutPlanSheet & RestTimer (Ficha de Treino Interativa)**:
   - Treinos divididos (`Treino A / B / C`) com séries, repetições, carga registrada, vídeo/orientação de execução, marcação de série concluída e **timer de descanso** integrado.
-- [ ] **BodyAssessment & MembershipPortal (Avaliação Física & Planos)**:
+- [x] **BodyAssessment & MembershipPortal (Avaliação Física & Planos)**:
   - Evolução corporal (`Chart` de peso, percentual de gordura, massa magra e medidas), comparativo de avaliações (`KeyValueList`) e gestão de plano/matrícula (*Anual*, *Recorrente*, *Wellhub / TotalPass*).
 
 ---
 
 ## 16. Eventos, Ingressos, Buffets & Casas de Festa (`src/sections/events/` + `EventsDomain`)
 
-- [ ] **EventLanding & TicketTierSelector (Ingressos por Lote & Setor)**:
+- [x] **EventLanding & TicketTierSelector (Ingressos por Lote & Setor)**:
   - Página de evento com contagem regressiva, line-up/palestrantes, seleção de setor/lote (*Pista*, *VIP*, *Meia-entrada*, *Combo*), mapa simplificado e checkout rápido com geração de **Voucher QR Code** copiável (`CopyButton`).
-- [ ] **CheckInValidator & AttendeeList (Credenciamento na Portaria)**:
+- [x] **CheckInValidator & AttendeeList (Credenciamento na Portaria)**:
   - Busca rápida de participante (`DataTable` / código do ingresso), validação de entrada e métricas em tempo real (`MetricStrip` de credenciados vs. ausentes).
-- [ ] **BanquetQuoteSimulator (Orçamento de Buffet & Espaço de Festas)**:
+- [x] **BanquetQuoteSimulator (Orçamento de Buffet & Espaço de Festas)**:
   - Simulador para casamentos, formaturas e eventos corporativos: escolha de data (`DatePicker`), número de convidados, tipo de cardápio/open bar, adicionais (*DJ*, *Decoração*, *Fotografia*) e envio do orçamento formatado no WhatsApp.
 
 ---
@@ -343,11 +343,11 @@ Mapeamento direto dos projetos ativos da Opala Consultoria para transformar o `@
 
 ## 18. Assistência Técnica & Serviços em Campo (`src/sections/field-service/` + `FieldServiceDomain`)
 
-- [ ] **TicketIntakeForm & SymptomSelector (Abertura de Chamado / OS)**:
+- [x] **TicketIntakeForm & SymptomSelector (Abertura de Chamado / OS)**:
   - Seleção de equipamento/serviço (*Celular*, *Notebook*, *Refrigeração*, *Energia Solar*, *Redes*), descrição do defeito, número de série, envio de foto/vídeo do problema (`FileUpload`) e escolha entre **Levar na loja** ou **Visita técnica** (`DatePicker` + janela de horário).
-- [ ] **RepairBenchTimeline & QuoteApproval (Bancada, Orçamento & Garantia)**:
+- [x] **RepairBenchTimeline & QuoteApproval (Bancada, Orçamento & Garantia)**:
   - Rastreamento público por número da OS + CPF (`MaskedInput`), aprovação de orçamento de peças/serviço e emissão de **Termo de Garantia** digital após conclusão.
-- [ ] **TechnicianDispatchBoard (Agenda de Técnicos em Campo)**:
+- [x] **TechnicianDispatchBoard (Agenda de Técnicos em Campo)**:
   - Quadro diário de visitas por técnico e bairro com status (*Agendado -> Em deslocamento -> No local -> Concluído*) e checklist de encerramento com foto e assinatura do cliente.
 
 ---
