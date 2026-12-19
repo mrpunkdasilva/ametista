@@ -36,7 +36,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const overviewSnippet = `import { Icon, PixIcon, SearchIcon, WhatsAppIcon } from '@opala/ametista'
+const overviewSnippet = `import { Icon, PixIcon, SearchIcon, WhatsAppIcon } from '@opalacorp/ametista'
 
 // Decorative icon (aria-hidden="true")
 <Icon icon={SearchIcon} size="sm" tone="muted" />
@@ -125,7 +125,7 @@ function AmetistaGalleryDemo() {
     [selectedName],
   )
 
-  const selectedSnippet = `import { Icon, ${selectedEntry.name} } from '@opala/ametista'\n\n<Icon icon={${selectedEntry.name}} size="${size}" tone="${tone}" />`
+  const selectedSnippet = `import { Icon, ${selectedEntry.name} } from '@opalacorp/ametista'\n\n<Icon icon={${selectedEntry.name}} size="${size}" tone="${tone}" />`
 
   return (
     <Stack space={6}>

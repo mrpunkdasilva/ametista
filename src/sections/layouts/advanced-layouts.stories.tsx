@@ -433,7 +433,7 @@ function DocsDemo() {
         />
       }
       eyebrow="Getting Started"
-      title="Installing @opala/ametista"
+      title="Installing @opalacorp/ametista"
       description="Set up semantic design tokens, accessible components, and multi-skin theming in minutes."
       activeTocId={activeToc}
       onSelectToc={setActiveToc}
@@ -483,7 +483,7 @@ function DocsDemo() {
           Install the package and its peer dependencies using your preferred package manager:
         </p>
         <pre className="overflow-x-auto rounded-am-lg border border-am-border bg-am-surface-muted p-4 font-mono text-sm text-am-foreground">
-          <code>npm install @opala/ametista</code>
+          <code>npm install @opalacorp/ametista</code>
         </pre>
       </section>
 

@@ -6,7 +6,7 @@ const meta = {
   component: CopyButton,
   tags: ['autodocs'],
   args: {
-    value: 'npm install @opala/ametista',
+    value: 'npm install @opalacorp/ametista',
     label: 'Copy command',
     copiedLabel: 'Copied',
     variant: 'secondary',

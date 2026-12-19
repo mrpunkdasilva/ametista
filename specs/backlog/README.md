@@ -1,6 +1,6 @@
 # Backlog de Evolução — Ametista
 
-Este documento registra as próximas entregas planejadas para o `@opala/ametista`, partindo da base atual composta por primitivos semânticos (`src/primitives/`), componentes (`src/components/`), seções (`src/sections/`), hooks (`src/hooks/`), providers (`src/providers/`), domínios (`src/domains/`) e 9 skins em CSS tokens (`src/styles/tokens.css`).
+Este documento registra as próximas entregas planejadas para o `@opalacorp/ametista`, partindo da base atual composta por primitivos semânticos (`src/primitives/`), componentes (`src/components/`), seções (`src/sections/`), hooks (`src/hooks/`), providers (`src/providers/`), domínios (`src/domains/`) e 9 skins em CSS tokens (`src/styles/tokens.css`).
 
 Todos os novos itens devem seguir a arquitetura do design system:
 - Composição exclusiva via primitivos semânticos (`Region`, `Article`, `Heading`, `Text`, `Span`, `List`, `Box`, `Stack`, `Inline`, `Grid`), sem prop polimórfica `as`.
@@ -251,7 +251,7 @@ Rascunho de referência baseado em plataformas de ensino e LMS (**Coursera**, **
 
 ## 11. Aceleradores Reais — Projetos da Opala Consultoria (`opala-consultoria`)
 
-Mapeamento direto dos projetos ativos da Opala Consultoria para transformar o `@opala/ametista` na base reutilizável de todos eles (MVPs para comércio e serviços locais com foco em conversão via WhatsApp, SEO e gestão enxuta):
+Mapeamento direto dos projetos ativos da Opala Consultoria para transformar o `@opalacorp/ametista` na base reutilizável de todos eles (MVPs para comércio e serviços locais com foco em conversão via WhatsApp, SEO e gestão enxuta):
 
 - [x] **Catálogo de Orçamento via WhatsApp + Multiunidade (`QuoteListCatalog` — caso *Depósito Ebenezer*)**:
   - Seletor de **unidade/loja mais próxima** (ex.: *3 lojas* com endereço, telefone e horário independente) logo no topo.
@@ -360,10 +360,10 @@ Mapeamento direto dos projetos ativos da Opala Consultoria para transformar o `@
 
 ---
 
-## 20. CLI Oficial (`@opala/ametista` CLI / `bin/ametista.mjs`)
+## 20. CLI Oficial (`@opalacorp/ametista` CLI / `bin/ametista.mjs`)
 
 - [ ] **`ametista init` (Setup Automático no Projeto Consumidor)**:
-  - Detecta o framework (`Next.js`, `Vite`, `Astro`), injeta o import de `@opala/ametista/styles.css`, cria `ametista.config.json` e gera o wrapper inicial com `AmetistaProvider` (`skin`, `brand`, `font` e `density` escolhidos).
+  - Detecta o framework (`Next.js`, `Vite`, `Astro`), injeta o import de `@opalacorp/ametista/styles.css`, cria `ametista.config.json` e gera o wrapper inicial com `AmetistaProvider` (`skin`, `brand`, `font` e `density` escolhidos).
 - [ ] **`ametista add <component|section|domain|icon>` (Scaffold & Copy)**:
   - Permite adicionar templates prontos de página/domínio (ex.: `pharmacy`, `quote-list-catalog`, `pizzeria`, `opala-crm`) ou copiar componentes/ícones específicos para customização local no projeto destino.
 - [ ] **`ametista list` (Catálogo no Terminal)**:

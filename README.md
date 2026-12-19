@@ -80,12 +80,12 @@ styles/ & theme/   ──▶  CSS custom properties, 9 skins, brand/font presets
 ### 1. Install & Import Styles
 
 ```bash
-npm install @opala/ametista react react-dom
+npm install @opalacorp/ametista react react-dom
 ```
 
 ```tsx
-import '@opala/ametista/styles.css'
-import { AmetistaProvider, Button, Input } from '@opala/ametista'
+import '@opalacorp/ametista/styles.css'
+import { AmetistaProvider, Button, Input } from '@opalacorp/ametista'
 
 export function App() {
   return (
@@ -103,7 +103,7 @@ export function App() {
 ### 2. Build Accessible Forms
 
 ```tsx
-import { CurrencyInput, DatePicker, MaskedInput, Stack } from '@opala/ametista'
+import { CurrencyInput, DatePicker, MaskedInput, Stack } from '@opalacorp/ametista'
 
 export function TransferForm() {
   return (
@@ -122,7 +122,7 @@ export function TransferForm() {
 ### 3. White-Label Storefronts & Domain Flows
 
 ```tsx
-import { AmetistaProvider, CartDrawer, PharmacyCheckoutFlow } from '@opala/ametista'
+import { AmetistaProvider, CartDrawer, PharmacyCheckoutFlow } from '@opalacorp/ametista'
 
 export function PharmacyPage() {
   return (
@@ -144,7 +144,7 @@ export function PharmacyPage() {
 ### 4. Responsive Layouts
 
 ```tsx
-import { Box, Grid, Stack } from '@opala/ametista'
+import { Box, Grid, Stack } from '@opalacorp/ametista'
 
 <Grid columns={{ mobile: 1, tablet: 2, desktop: 3 }} space={{ mobile: 2, desktop: 6 }}>
   <Box padding={4} background="surface" radius="md" border>
@@ -160,7 +160,7 @@ import { Box, Grid, Stack } from '@opala/ametista'
 ### 5. Use Custom Ametista Icons
 
 ```tsx
-import { Icon, PixIcon, SearchIcon, WhatsAppIcon } from '@opala/ametista'
+import { Icon, PixIcon, SearchIcon, WhatsAppIcon } from '@opalacorp/ametista'
 
 // Decorative icon (automatically sets aria-hidden="true")
 <Icon icon={SearchIcon} size="sm" tone="muted" />
