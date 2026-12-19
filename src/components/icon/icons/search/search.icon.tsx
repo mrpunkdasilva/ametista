@@ -1,0 +1,8 @@
+import { createAmetistaIcon } from '../../icon'
+
+export const SearchIcon = createAmetistaIcon('SearchIcon', () => (
+  <>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M16 16L20.5 20.5" />
+  </>
+))
