@@ -357,3 +357,61 @@ Mapeamento direto dos projetos ativos da Opala Consultoria para transformar o `@
 - [x] **Wrapper `<Icon />` & Fábrica `createAmetistaIcon`**: componente acessível com `size` (`xs`–`xl`), `tone` por tokens das skins e `aria-hidden="true"` vs. `role="img"` + `aria-label`.
 - [x] **150 Ícones Próprios em Pastas Individuais (`src/components/icon/icons/<nome>/<nome>.icon.tsx`)**: divididos em 7 categorias (`Core UI`, `Core Controls`, `Commerce & Payments`, `Media & Files`, `Communication & Time`, `Domains`, `Data & Niches`) com galeria pesquisável e exemplos de código no Storybook (`Foundations/Icons`).
 - [x] **Migração de `src/components/*`**: substituição completa dos imports de `lucide-react` nos componentes base pelos ícones próprios do Ametista.
+
+---
+
+## 20. CLI Oficial (`@opala/ametista` CLI / `bin/ametista.mjs`)
+
+- [ ] **`ametista init` (Setup Automático no Projeto Consumidor)**:
+  - Detecta o framework (`Next.js`, `Vite`, `Astro`), injeta o import de `@opala/ametista/styles.css`, cria `ametista.config.json` e gera o wrapper inicial com `AmetistaProvider` (`skin`, `brand`, `font` e `density` escolhidos).
+- [ ] **`ametista add <component|section|domain|icon>` (Scaffold & Copy)**:
+  - Permite adicionar templates prontos de página/domínio (ex.: `pharmacy`, `quote-list-catalog`, `pizzeria`, `opala-crm`) ou copiar componentes/ícones específicos para customização local no projeto destino.
+- [ ] **`ametista list` (Catálogo no Terminal)**:
+  - Lista componentes, seções, domínios, skins, brand presets e os 150 ícones próprios com filtro por categoria.
+- [ ] **`ametista tokens export` (Exportação de Design Tokens)**:
+  - Gera arquivos de CSS variables, JSON ou formato Figma (`exportTokensAsCss`, `exportTokensAsJson`, `exportFigmaVariablesJson`) direto no repositório consumidor.
+- [ ] **`ametista doctor` (Diagnóstico de Integração)**:
+  - Verifica versões de `react`, `tailwindcss`, `@base-ui/react`, imports de CSS e configuração do provider para evitar erros comuns de setup.
+
+---
+
+## 21. Expansões Especializadas — Corretores, Receita Federal, Hotelaria PMS, Cinemas & Secretaria Escolar
+
+- [x] **Corretores de Seguros, Consórcios & Planos (`src/sections/insurance/` + `InsuranceDomain`)**:
+  - **MultiInsurerQuote**: cotador comparativo entre seguradoras (*Auto*, *Vida*, *Residencial*, *Empresarial*, *Consórcio*, *Plano de Saúde*) com coberturas, franquia e parcelamento.
+  - **PolicyAndEndorsementPanel**: gestão de apólices vigentes, renovação, endossos e download de carteirinha/boletos.
+  - **ClaimTracker & BrokerCommissionDashboard**: abertura e `Timeline` de sinistro com `FileUpload` (BO/fotos) e painel de comissões/carteira do corretor (`MetricStrip` + `Chart`).
+- [x] **Receita Federal & Obrigações Fiscais (`src/sections/tax-authority/` + `TaxAuthorityDomain`)**:
+  - **IrpfStatusTracker**: acompanhamento de declaração IRPF/IRPJ (*Transmitida -> Em processamento -> Fila de restituição -> Malha fina -> Processada*), lote de restituição e recibo copiável (`CopyButton`).
+  - **DarfCarneLeaoCalculator**: apuração mensal de Carnê-Leão / Ganho de Capital / exterior com cálculo de imposto, multa/SELIC e geração de DARF com código de barras/Pix.
+  - **MalhaFinaAndCndPanel**: checklist de pendências/divergências de informes, envio de comprovações via `FileUpload` e emissão de Certidão Negativa Federal (CND).
+- [x] **Hotelaria PMS — Recepção, Folio & Governança (`src/sections/hospitality/hotel-operations.tsx`)**:
+  - **HotelFrontDeskPanel**: check-in/check-out na recepção, mapa de quartos por andar/ala (*Room Rack*) e bloqueio de manutenção.
+  - **GuestFolioCard**: extrato detalhado da estadia (diárias + frigobar + restaurante + lavanderia + ISS) com fechamento de conta.
+  - **HousekeepingBoard**: quadro de governança com checklist de limpeza, reposição de enxoval e prioridade por próximo check-in.
+- [x] **Cinemas & Teatros — Sessões, Mapa de Assentos & Bomboniere (`src/sections/events/cinema-showtimes.tsx`)**:
+  - **CinemaShowtimeSelector**: grade de sessões por cinema, sala e formato (`2D`, `3D`, `IMAX`, `VIP`, `Legendado` / `Dublado`).
+  - **SeatMapSelector**: mapa interativo e acessível por teclado (fileiras `A–H`, disponível, ocupada, selecionada, **PCD/Cadeirante**, **Acompanhante** e **Poltrona VIP**).
+  - **ConcessionComboBuilder**: seleção de combos de bomboniere (pipoca, bebida, balde) integrada ao resumo de ingressos.
+- [x] **Educação — Secretaria Escolar, Boletim & Mensalidades (`src/sections/education/school-academic.tsx`)**:
+  - **SchoolEnrollmentFlow**: fluxo de matrícula/rematrícula (`Stepper` com dados do aluno/responsável, turno/turma e documentos via `FileUpload`).
+  - **AcademicReportCard**: boletim escolar (`DataTable` com N1/N2/Média, faltas e situação *Aprovado / Recuperação*) e grade horária semanal.
+  - **TuitionPortalCard**: controle financeiro de mensalidades com bolsa/desconto e boleto/Pix copiável (`CopyButton`).
+
+---
+
+## 22. Blog & Conteúdo Editorial (`src/sections/blog/` + `BlogDomain`)
+
+- [x] **EditorialFeaturedHero & BlogPostGrid (Vitrine de Artigos & Categorias)**:
+  - Artigo em destaque com capa, categoria, autor, data e tempo de leitura, seguido de grade filtrável por categoria/tags e busca.
+- [x] **BlogArticleLayout (Leitura Editorial, Sumário & Compartilhamento)**:
+  - Barra de progresso de leitura, sumário lateral (*Neste artigo*), cartão do autor, botões de compartilhamento (`CopyButton`), newsletter e artigos relacionados.
+
+---
+
+## 23. Agendamentos Gerais & Links de Reserva (`src/sections/scheduling/` + `SchedulingDomain`)
+
+- [x] **BookingEventTypes & PublicBookingScheduler (Estilo Cal.com / Calendly)**:
+  - Lista de tipos de atendimento (15 min, 30 min, 60 min — online/presencial), seleção de data (`DatePicker`), fuso horário, grade de horários, perguntas de qualificação e confirmação com exportação `.ics`.
+- [x] **AvailabilityRulesEditor & ScheduledEventsPanel (Disponibilidade & Agenda)**:
+  - Editor de disponibilidade semanal (dias ativos, faixas de horário, buffer entre reuniões e datas bloqueadas) + painel de agendamentos futuros com reagendamento e cancelamento.
