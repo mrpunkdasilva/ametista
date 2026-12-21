@@ -284,7 +284,7 @@ export function Combobox({
                     disabled={disabled}
                     aria-label={`Remove ${chip.label}`}
                     onClick={() => removeChip(chip.value)}
-                    className="inline-flex size-4 items-center justify-center rounded-am-full text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground focus-visible:outline-2 focus-visible:outline-am-focus disabled:pointer-events-none disabled:opacity-50"
+                    className="inline-flex size-6 items-center justify-center rounded-am-full text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground focus-visible:outline-2 focus-visible:outline-am-focus disabled:pointer-events-none disabled:opacity-50"
                   >
                     <CloseIcon aria-hidden="true" className="size-3" />
                   </button>
@@ -348,7 +348,10 @@ export function Combobox({
                   role="status"
                   className="flex items-center gap-2 px-3 py-2.5 text-sm text-am-muted"
                 >
-                  <LoaderIcon aria-hidden="true" className="size-4 animate-spin text-am-primary" />
+                  <LoaderIcon
+                    aria-hidden="true"
+                    className="size-4 motion-safe:animate-spin text-am-primary"
+                  />
                   <Text variant="body-small" color="muted">
                     Loading options...
                   </Text>

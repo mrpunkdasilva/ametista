@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'CSS tokens switched via `data-skin`, industry `brand` presets (`pharmacy`, `grocery`, `burger`, `fashion`, `fintech`, `tech`), and white-label `tokens` overrides. Use the Storybook "Skin" toolbar to preview any story across all 9 skins.',
+          'CSS tokens switched via `data-skin`, industry `brand` presets (`pharmacy`, `grocery`, `burger`, `fashion`, `fintech`, `tech`), and white-label `tokens` overrides. Use the Storybook "Skin" toolbar to preview any story across all 13 skins.',
       },
     },
   },

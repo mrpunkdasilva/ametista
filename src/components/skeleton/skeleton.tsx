@@ -30,7 +30,7 @@ export function Skeleton({
         {Array.from({ length: lines }, (_, index) => (
           <span
             key={index}
-            className={cn('block animate-pulse bg-am-border/60', radiusClass)}
+            className={cn('block motion-safe:animate-pulse bg-am-border/60', radiusClass)}
             style={{
               width: index === lines - 1 ? '70%' : '100%',
               height,
@@ -44,7 +44,7 @@ export function Skeleton({
   return (
     <span
       aria-hidden="true"
-      className={cn('block animate-pulse bg-am-border/60', radiusClass, className)}
+      className={cn('block motion-safe:animate-pulse bg-am-border/60', radiusClass, className)}
       style={{ width, height }}
     />
   )

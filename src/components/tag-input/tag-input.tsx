@@ -124,7 +124,7 @@ export function TagInput({
                   event.stopPropagation()
                   removeTag(index)
                 }}
-                className="inline-flex size-4 items-center justify-center rounded-am-full text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-am-focus disabled:pointer-events-none"
+                className="inline-flex size-6 items-center justify-center rounded-am-full text-am-muted transition-colors hover:bg-am-surface-muted hover:text-am-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-am-focus disabled:pointer-events-none"
               >
                 <CloseIcon aria-hidden="true" className="size-3" />
               </button>

@@ -45,11 +45,13 @@ const toneClasses: Record<AiStatusState, string> = {
 function StatusIcon({ state }: { state: AiStatusState }) {
   switch (state) {
     case 'thinking':
-      return <LoaderIcon aria-hidden="true" className="size-4 shrink-0 animate-spin" />
+      return <LoaderIcon aria-hidden="true" className="size-4 shrink-0 motion-safe:animate-spin" />
     case 'searching':
-      return <SearchIcon aria-hidden="true" className="size-4 shrink-0 animate-pulse" />
+      return <SearchIcon aria-hidden="true" className="size-4 shrink-0 motion-safe:animate-pulse" />
     case 'streaming':
-      return <SparklesIcon aria-hidden="true" className="size-4 shrink-0 animate-pulse" />
+      return (
+        <SparklesIcon aria-hidden="true" className="size-4 shrink-0 motion-safe:animate-pulse" />
+      )
     case 'done':
       return <CheckCircleIcon aria-hidden="true" className="size-4 shrink-0" />
     case 'error':

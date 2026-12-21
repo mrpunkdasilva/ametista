@@ -10,7 +10,7 @@ import {
 import { skins } from './skins'
 
 describe('export-tokens', () => {
-  it('registra todos os 9 skins no skinTokenRegistry', () => {
+  it('registra todos os 13 skins no skinTokenRegistry', () => {
     expect(Object.keys(skinTokenRegistry).sort()).toEqual([...skins].sort())
 
     for (const skin of skins) {

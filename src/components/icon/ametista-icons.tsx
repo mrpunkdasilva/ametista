@@ -148,6 +148,121 @@ import { ChefHatIcon } from './icons/chef-hat/chef-hat.icon'
 import { SnowflakeIcon } from './icons/snowflake/snowflake.icon'
 import { BikeIcon } from './icons/bike/bike.icon'
 import { WavesIcon } from './icons/waves/waves.icon'
+import { AccessibilityIcon } from './icons/accessibility/accessibility.icon'
+import { BotIcon } from './icons/bot/bot.icon'
+import { BrainCircuitIcon } from './icons/brain-circuit/brain-circuit.icon'
+import { ContrastIcon } from './icons/contrast/contrast.icon'
+import { CpuIcon } from './icons/cpu/cpu.icon'
+import { GaugeIcon } from './icons/gauge/gauge.icon'
+import { GitBranchIcon } from './icons/git-branch/git-branch.icon'
+import { HistoryIcon } from './icons/history/history.icon'
+import { NetworkIcon } from './icons/network/network.icon'
+import { PaletteIcon } from './icons/palette/palette.icon'
+import { TerminalSquareIcon } from './icons/terminal-square/terminal-square.icon'
+import { TypeIcon } from './icons/type/type.icon'
+import { WandSparklesIcon } from './icons/wand-sparkles/wand-sparkles.icon'
+import { WorkflowIcon } from './icons/workflow/workflow.icon'
+import { ZapIcon } from './icons/zap/zap.icon'
+import { AlignCenterIcon } from './icons/align-center/align-center.icon'
+import { AlignLeftIcon } from './icons/align-left/align-left.icon'
+import { AlignRightIcon } from './icons/align-right/align-right.icon'
+import { AnchorIcon } from './icons/anchor/anchor.icon'
+import { ArchiveIcon } from './icons/archive/archive.icon'
+import { ArrowDownLeftIcon } from './icons/arrow-down-left/arrow-down-left.icon'
+import { ArrowDownRightIcon } from './icons/arrow-down-right/arrow-down-right.icon'
+import { ArrowUpLeftIcon } from './icons/arrow-up-left/arrow-up-left.icon'
+import { ArrowUpRightIcon } from './icons/arrow-up-right/arrow-up-right.icon'
+import { AtSignIcon } from './icons/at-sign/at-sign.icon'
+import { BatteryIcon } from './icons/battery/battery.icon'
+import { BatteryChargingIcon } from './icons/battery-charging/battery-charging.icon'
+import { BellOffIcon } from './icons/bell-off/bell-off.icon'
+import { BluetoothIcon } from './icons/bluetooth/bluetooth.icon'
+import { BoldIcon } from './icons/bold/bold.icon'
+import { BookmarkIcon } from './icons/bookmark/bookmark.icon'
+import { BoxIcon } from './icons/box/box.icon'
+import { BriefcaseIcon } from './icons/briefcase/briefcase.icon'
+import { BugIcon } from './icons/bug/bug.icon'
+import { CastIcon } from './icons/cast/cast.icon'
+import { CheckSquareIcon } from './icons/check-square/check-square.icon'
+import { CircleDotIcon } from './icons/circle-dot/circle-dot.icon'
+import { ClipboardIcon } from './icons/clipboard/clipboard.icon'
+import { CloudIcon } from './icons/cloud/cloud.icon'
+import { CloudDownloadIcon } from './icons/cloud-download/cloud-download.icon'
+import { CloudUploadIcon } from './icons/cloud-upload/cloud-upload.icon'
+import { CodeIcon } from './icons/code/code.icon'
+import { Code2Icon } from './icons/code-2/code-2.icon'
+import { ColumnsIcon } from './icons/columns/columns.icon'
+import { CommandIcon } from './icons/command/command.icon'
+import { CompassIcon } from './icons/compass/compass.icon'
+import { CornerDownLeftIcon } from './icons/corner-down-left/corner-down-left.icon'
+import { CornerDownRightIcon } from './icons/corner-down-right/corner-down-right.icon'
+import { CornerUpLeftIcon } from './icons/corner-up-left/corner-up-left.icon'
+import { CornerUpRightIcon } from './icons/corner-up-right/corner-up-right.icon'
+import { CrosshairIcon } from './icons/crosshair/crosshair.icon'
+import { DatabaseIcon } from './icons/database/database.icon'
+import { DiscIcon } from './icons/disc/disc.icon'
+import { DropletIcon } from './icons/droplet/droplet.icon'
+import { Edit2Icon } from './icons/edit-2/edit-2.icon'
+import { FeatherIcon } from './icons/feather/feather.icon'
+import { FileMinusIcon } from './icons/file-minus/file-minus.icon'
+import { FilePlusIcon } from './icons/file-plus/file-plus.icon'
+import { FileTextIcon } from './icons/file-text/file-text.icon'
+import { FilmIcon } from './icons/film/film.icon'
+import { FlagIcon } from './icons/flag/flag.icon'
+import { FolderMinusIcon } from './icons/folder-minus/folder-minus.icon'
+import { FolderPlusIcon } from './icons/folder-plus/folder-plus.icon'
+import { FrownIcon } from './icons/frown/frown.icon'
+import { GitCommitIcon } from './icons/git-commit/git-commit.icon'
+import { GitMergeIcon } from './icons/git-merge/git-merge.icon'
+import { GitPullRequestIcon } from './icons/git-pull-request/git-pull-request.icon'
+import { HardDriveIcon } from './icons/hard-drive/hard-drive.icon'
+import { HashIcon } from './icons/hash/hash.icon'
+import { HeadphonesIcon } from './icons/headphones/headphones.icon'
+import { HelpCircleIcon } from './icons/help-circle/help-circle.icon'
+import { InboxIcon } from './icons/inbox/inbox.icon'
+import { ItalicIcon } from './icons/italic/italic.icon'
+import { KeyRoundIcon } from './icons/key-round/key-round.icon'
+import { LaptopIcon } from './icons/laptop/laptop.icon'
+import { LifeBuoyIcon } from './icons/life-buoy/life-buoy.icon'
+import { LightbulbIcon } from './icons/lightbulb/lightbulb.icon'
+import { ListChecksIcon } from './icons/list-checks/list-checks.icon'
+import { ListOrderedIcon } from './icons/list-ordered/list-ordered.icon'
+import { LocateIcon } from './icons/locate/locate.icon'
+import { MailOpenIcon } from './icons/mail-open/mail-open.icon'
+import { MapIcon } from './icons/map/map.icon'
+import { Maximize2Icon } from './icons/maximize-2/maximize-2.icon'
+import { MehIcon } from './icons/meh/meh.icon'
+import { MessageSquareIcon } from './icons/message-square/message-square.icon'
+import { MicOffIcon } from './icons/mic-off/mic-off.icon'
+import { MinimizeIcon } from './icons/minimize/minimize.icon'
+import { Minimize2Icon } from './icons/minimize-2/minimize-2.icon'
+import { MonitorIcon } from './icons/monitor/monitor.icon'
+import { MusicIcon } from './icons/music/music.icon'
+import { NavigationIcon } from './icons/navigation/navigation.icon'
+import { OctagonIcon } from './icons/octagon/octagon.icon'
+import { PaperPlaneIcon } from './icons/paper-plane/paper-plane.icon'
+import { PauseCircleIcon } from './icons/pause-circle/pause-circle.icon'
+import { PenToolIcon } from './icons/pen-tool/pen-tool.icon'
+import { PhoneCallIcon } from './icons/phone-call/phone-call.icon'
+import { PhoneOffIcon } from './icons/phone-off/phone-off.icon'
+import { PieChartIcon } from './icons/pie-chart/pie-chart.icon'
+import { PlayCircleIcon } from './icons/play-circle/play-circle.icon'
+import { PocketIcon } from './icons/pocket/pocket.icon'
+import { PowerIcon } from './icons/power/power.icon'
+import { PrinterIcon } from './icons/printer/printer.icon'
+import { RadioIcon } from './icons/radio/radio.icon'
+import { RefreshCcwIcon } from './icons/refresh-ccw/refresh-ccw.icon'
+import { RepeatIcon } from './icons/repeat/repeat.icon'
+import { RewindIcon } from './icons/rewind/rewind.icon'
+import { RssIcon } from './icons/rss/rss.icon'
+import { SaveIcon } from './icons/save/save.icon'
+import { ServerIcon } from './icons/server/server.icon'
+import { ShieldIcon } from './icons/shield/shield.icon'
+import { ShuffleIcon } from './icons/shuffle/shuffle.icon'
+import { SidebarIcon } from './icons/sidebar/sidebar.icon'
+import { SlidersIcon } from './icons/sliders/sliders.icon'
+import { SmartphoneIcon } from './icons/smartphone/smartphone.icon'
+import { SmileIcon } from './icons/smile/smile.icon'
 import type { IconComponent } from './icon'
 
 export * from './icons'
@@ -160,6 +275,7 @@ export type AmetistaIconCategory =
   | 'Communication & Time'
   | 'Domains'
   | 'Data & Niches'
+  | 'AI & Agents'
 
 export interface AmetistaIconCatalogEntry {
   name: string
@@ -318,4 +434,119 @@ export const ametistaIconCatalog: AmetistaIconCatalogEntry[] = [
   { name: 'SnowflakeIcon', category: 'Data & Niches', icon: SnowflakeIcon },
   { name: 'BikeIcon', category: 'Data & Niches', icon: BikeIcon },
   { name: 'WavesIcon', category: 'Data & Niches', icon: WavesIcon },
+  { name: 'AccessibilityIcon', category: 'Core UI', icon: AccessibilityIcon },
+  { name: 'ContrastIcon', category: 'Core UI', icon: ContrastIcon },
+  { name: 'PaletteIcon', category: 'Core UI', icon: PaletteIcon },
+  { name: 'TypeIcon', category: 'Core UI', icon: TypeIcon },
+  { name: 'BotIcon', category: 'AI & Agents', icon: BotIcon },
+  { name: 'BrainCircuitIcon', category: 'AI & Agents', icon: BrainCircuitIcon },
+  { name: 'CpuIcon', category: 'AI & Agents', icon: CpuIcon },
+  { name: 'GaugeIcon', category: 'AI & Agents', icon: GaugeIcon },
+  { name: 'GitBranchIcon', category: 'AI & Agents', icon: GitBranchIcon },
+  { name: 'HistoryIcon', category: 'AI & Agents', icon: HistoryIcon },
+  { name: 'NetworkIcon', category: 'AI & Agents', icon: NetworkIcon },
+  { name: 'TerminalSquareIcon', category: 'AI & Agents', icon: TerminalSquareIcon },
+  { name: 'WandSparklesIcon', category: 'AI & Agents', icon: WandSparklesIcon },
+  { name: 'WorkflowIcon', category: 'AI & Agents', icon: WorkflowIcon },
+  { name: 'ZapIcon', category: 'AI & Agents', icon: ZapIcon },
+  { name: 'AlignCenterIcon', category: 'Core UI', icon: AlignCenterIcon },
+  { name: 'AlignLeftIcon', category: 'Core UI', icon: AlignLeftIcon },
+  { name: 'AlignRightIcon', category: 'Core UI', icon: AlignRightIcon },
+  { name: 'AnchorIcon', category: 'Core UI', icon: AnchorIcon },
+  { name: 'ArchiveIcon', category: 'Media & Files', icon: ArchiveIcon },
+  { name: 'ArrowDownLeftIcon', category: 'Core Controls', icon: ArrowDownLeftIcon },
+  { name: 'ArrowDownRightIcon', category: 'Core Controls', icon: ArrowDownRightIcon },
+  { name: 'ArrowUpLeftIcon', category: 'Core Controls', icon: ArrowUpLeftIcon },
+  { name: 'ArrowUpRightIcon', category: 'Core Controls', icon: ArrowUpRightIcon },
+  { name: 'AtSignIcon', category: 'Communication & Time', icon: AtSignIcon },
+  { name: 'BatteryIcon', category: 'Core UI', icon: BatteryIcon },
+  { name: 'BatteryChargingIcon', category: 'Core UI', icon: BatteryChargingIcon },
+  { name: 'BellOffIcon', category: 'Communication & Time', icon: BellOffIcon },
+  { name: 'BluetoothIcon', category: 'Core Controls', icon: BluetoothIcon },
+  { name: 'BoldIcon', category: 'Core Controls', icon: BoldIcon },
+  { name: 'BookmarkIcon', category: 'Core UI', icon: BookmarkIcon },
+  { name: 'BoxIcon', category: 'Commerce & Payments', icon: BoxIcon },
+  { name: 'BriefcaseIcon', category: 'Domains', icon: BriefcaseIcon },
+  { name: 'BugIcon', category: 'AI & Agents', icon: BugIcon },
+  { name: 'CastIcon', category: 'Media & Files', icon: CastIcon },
+  { name: 'CheckSquareIcon', category: 'Core Controls', icon: CheckSquareIcon },
+  { name: 'CircleDotIcon', category: 'Core Controls', icon: CircleDotIcon },
+  { name: 'ClipboardIcon', category: 'Media & Files', icon: ClipboardIcon },
+  { name: 'CloudIcon', category: 'Core UI', icon: CloudIcon },
+  { name: 'CloudDownloadIcon', category: 'Media & Files', icon: CloudDownloadIcon },
+  { name: 'CloudUploadIcon', category: 'Media & Files', icon: CloudUploadIcon },
+  { name: 'CodeIcon', category: 'AI & Agents', icon: CodeIcon },
+  { name: 'Code2Icon', category: 'AI & Agents', icon: Code2Icon },
+  { name: 'ColumnsIcon', category: 'Core UI', icon: ColumnsIcon },
+  { name: 'CommandIcon', category: 'Core Controls', icon: CommandIcon },
+  { name: 'CompassIcon', category: 'Domains', icon: CompassIcon },
+  { name: 'CornerDownLeftIcon', category: 'Core Controls', icon: CornerDownLeftIcon },
+  { name: 'CornerDownRightIcon', category: 'Core Controls', icon: CornerDownRightIcon },
+  { name: 'CornerUpLeftIcon', category: 'Core Controls', icon: CornerUpLeftIcon },
+  { name: 'CornerUpRightIcon', category: 'Core Controls', icon: CornerUpRightIcon },
+  { name: 'CrosshairIcon', category: 'Core Controls', icon: CrosshairIcon },
+  { name: 'DatabaseIcon', category: 'Data & Niches', icon: DatabaseIcon },
+  { name: 'DiscIcon', category: 'Media & Files', icon: DiscIcon },
+  { name: 'DropletIcon', category: 'Domains', icon: DropletIcon },
+  { name: 'Edit2Icon', category: 'Core Controls', icon: Edit2Icon },
+  { name: 'FeatherIcon', category: 'Domains', icon: FeatherIcon },
+  { name: 'FileMinusIcon', category: 'Media & Files', icon: FileMinusIcon },
+  { name: 'FilePlusIcon', category: 'Media & Files', icon: FilePlusIcon },
+  { name: 'FileTextIcon', category: 'Media & Files', icon: FileTextIcon },
+  { name: 'FilmIcon', category: 'Media & Files', icon: FilmIcon },
+  { name: 'FlagIcon', category: 'Core UI', icon: FlagIcon },
+  { name: 'FolderMinusIcon', category: 'Media & Files', icon: FolderMinusIcon },
+  { name: 'FolderPlusIcon', category: 'Media & Files', icon: FolderPlusIcon },
+  { name: 'FrownIcon', category: 'Core UI', icon: FrownIcon },
+  { name: 'GitCommitIcon', category: 'AI & Agents', icon: GitCommitIcon },
+  { name: 'GitMergeIcon', category: 'AI & Agents', icon: GitMergeIcon },
+  { name: 'GitPullRequestIcon', category: 'AI & Agents', icon: GitPullRequestIcon },
+  { name: 'HardDriveIcon', category: 'Data & Niches', icon: HardDriveIcon },
+  { name: 'HashIcon', category: 'Core Controls', icon: HashIcon },
+  { name: 'HeadphonesIcon', category: 'Media & Files', icon: HeadphonesIcon },
+  { name: 'HelpCircleIcon', category: 'Core UI', icon: HelpCircleIcon },
+  { name: 'InboxIcon', category: 'Communication & Time', icon: InboxIcon },
+  { name: 'ItalicIcon', category: 'Core Controls', icon: ItalicIcon },
+  { name: 'KeyRoundIcon', category: 'Core Controls', icon: KeyRoundIcon },
+  { name: 'LaptopIcon', category: 'Core UI', icon: LaptopIcon },
+  { name: 'LifeBuoyIcon', category: 'Domains', icon: LifeBuoyIcon },
+  { name: 'LightbulbIcon', category: 'AI & Agents', icon: LightbulbIcon },
+  { name: 'ListChecksIcon', category: 'Core Controls', icon: ListChecksIcon },
+  { name: 'ListOrderedIcon', category: 'Core Controls', icon: ListOrderedIcon },
+  { name: 'LocateIcon', category: 'Core Controls', icon: LocateIcon },
+  { name: 'MailOpenIcon', category: 'Communication & Time', icon: MailOpenIcon },
+  { name: 'MapIcon', category: 'Domains', icon: MapIcon },
+  { name: 'Maximize2Icon', category: 'Core Controls', icon: Maximize2Icon },
+  { name: 'MehIcon', category: 'Core UI', icon: MehIcon },
+  { name: 'MessageSquareIcon', category: 'Communication & Time', icon: MessageSquareIcon },
+  { name: 'MicOffIcon', category: 'Media & Files', icon: MicOffIcon },
+  { name: 'MinimizeIcon', category: 'Core Controls', icon: MinimizeIcon },
+  { name: 'Minimize2Icon', category: 'Core Controls', icon: Minimize2Icon },
+  { name: 'MonitorIcon', category: 'Core UI', icon: MonitorIcon },
+  { name: 'MusicIcon', category: 'Media & Files', icon: MusicIcon },
+  { name: 'NavigationIcon', category: 'Domains', icon: NavigationIcon },
+  { name: 'OctagonIcon', category: 'Core UI', icon: OctagonIcon },
+  { name: 'PaperPlaneIcon', category: 'Communication & Time', icon: PaperPlaneIcon },
+  { name: 'PauseCircleIcon', category: 'Media & Files', icon: PauseCircleIcon },
+  { name: 'PenToolIcon', category: 'Core Controls', icon: PenToolIcon },
+  { name: 'PhoneCallIcon', category: 'Communication & Time', icon: PhoneCallIcon },
+  { name: 'PhoneOffIcon', category: 'Communication & Time', icon: PhoneOffIcon },
+  { name: 'PieChartIcon', category: 'Data & Niches', icon: PieChartIcon },
+  { name: 'PlayCircleIcon', category: 'Media & Files', icon: PlayCircleIcon },
+  { name: 'PocketIcon', category: 'Commerce & Payments', icon: PocketIcon },
+  { name: 'PowerIcon', category: 'Core Controls', icon: PowerIcon },
+  { name: 'PrinterIcon', category: 'Media & Files', icon: PrinterIcon },
+  { name: 'RadioIcon', category: 'Media & Files', icon: RadioIcon },
+  { name: 'RefreshCcwIcon', category: 'Core Controls', icon: RefreshCcwIcon },
+  { name: 'RepeatIcon', category: 'Media & Files', icon: RepeatIcon },
+  { name: 'RewindIcon', category: 'Media & Files', icon: RewindIcon },
+  { name: 'RssIcon', category: 'Communication & Time', icon: RssIcon },
+  { name: 'SaveIcon', category: 'Core Controls', icon: SaveIcon },
+  { name: 'ServerIcon', category: 'Data & Niches', icon: ServerIcon },
+  { name: 'ShieldIcon', category: 'Core UI', icon: ShieldIcon },
+  { name: 'ShuffleIcon', category: 'Media & Files', icon: ShuffleIcon },
+  { name: 'SidebarIcon', category: 'Core UI', icon: SidebarIcon },
+  { name: 'SlidersIcon', category: 'Core Controls', icon: SlidersIcon },
+  { name: 'SmartphoneIcon', category: 'Core UI', icon: SmartphoneIcon },
+  { name: 'SmileIcon', category: 'Core UI', icon: SmileIcon },
 ]

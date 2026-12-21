@@ -4,9 +4,13 @@ export const skins = [
   'esmeralda',
   'safira',
   'quartzo',
+  'rubi',
+  'ambar',
+  'carbon-light',
   'midnight',
   'obsidian',
   'ocean-dark',
+  'aurora-dark',
   'high-contrast',
 ] as const
 
@@ -18,9 +22,13 @@ export const skinLabels: Record<Skin, string> = {
   esmeralda: 'Esmeralda',
   safira: 'Safira',
   quartzo: 'Quartzo',
+  rubi: 'Rubi',
+  ambar: 'Âmbar',
+  'carbon-light': 'Carbon Light',
   midnight: 'Midnight',
   obsidian: 'Obsidian',
   'ocean-dark': 'Ocean Dark',
+  'aurora-dark': 'Aurora Dark',
   'high-contrast': 'High Contrast',
 }
 

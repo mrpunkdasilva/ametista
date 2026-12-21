@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { ThemeProvider, useTheme } from './ThemeProvider'
+import { skins, skinLabels } from './skins'
 import { createBrandTheme } from './tokens'
 
 function CurrentTheme() {
@@ -21,6 +22,22 @@ describe('ThemeProvider', () => {
     expect(root).toHaveAttribute('data-density', 'compact')
     expect(root).toHaveAttribute('lang', 'pt-BR')
   })
+
+  it.each(['rubi', 'ambar', 'carbon-light', 'aurora-dark'] as const)(
+    'suporta o skin %s com atributos e label registrados',
+    (skin) => {
+      render(
+        <ThemeProvider skin={skin}>
+          <CurrentTheme />
+        </ThemeProvider>,
+      )
+
+      const root = screen.getByText(`${skin}/comfortable/pt-BR/none`).parentElement
+      expect(root).toHaveAttribute('data-skin', skin)
+      expect(skins).toContain(skin)
+      expect(skinLabels[skin]).toBeTruthy()
+    },
+  )
 
   it('herda valores do provider pai quando não recebe override', () => {
     render(

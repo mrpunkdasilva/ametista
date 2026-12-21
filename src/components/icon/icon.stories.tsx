@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '150 custom Ametista SVG icons built with `createAmetistaIcon` on a 24x24 grid and rendered through the accessible `<Icon />` wrapper.',
+          '265 custom Ametista SVG icons built with `createAmetistaIcon` on a 24x24 grid and rendered through the accessible `<Icon />` wrapper.',
       },
     },
   },
@@ -141,14 +141,15 @@ function AmetistaGalleryDemo() {
           value={category}
           onValueChange={(value) => setCategory(value as 'All' | AmetistaIconCategory)}
           options={[
-            { label: 'All (150)', value: 'All' },
-            { label: 'Core UI (25)', value: 'Core UI' },
-            { label: 'Core Controls (25)', value: 'Core Controls' },
-            { label: 'Commerce & Payments (20)', value: 'Commerce & Payments' },
-            { label: 'Media & Files (15)', value: 'Media & Files' },
-            { label: 'Communication & Time (15)', value: 'Communication & Time' },
-            { label: 'Domains (25)', value: 'Domains' },
-            { label: 'Data & Niches (25)', value: 'Data & Niches' },
+            { label: 'All (265)', value: 'All' },
+            { label: 'Core UI (49)', value: 'Core UI' },
+            { label: 'Core Controls (54)', value: 'Core Controls' },
+            { label: 'Commerce & Payments (22)', value: 'Commerce & Payments' },
+            { label: 'Media & Files (37)', value: 'Media & Files' },
+            { label: 'Communication & Time (24)', value: 'Communication & Time' },
+            { label: 'Domains (32)', value: 'Domains' },
+            { label: 'Data & Niches (29)', value: 'Data & Niches' },
+            { label: 'AI & Agents (18)', value: 'AI & Agents' },
           ]}
         />
         <Select

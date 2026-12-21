@@ -81,8 +81,34 @@ export function tokensToCssVars(tokens?: ThemeTokens): CSSProperties {
   return vars as CSSProperties
 }
 
-export type FontPreset = 'inter' | 'plus-jakarta' | 'dm-sans' | 'editorial' | 'system' | 'mono'
+/**
+ * Recommended CSS `font-display` strategies for webfont loading.
+ * Prefer `'swap'` or `'optional'` (never `'block'`) to avoid render-blocking text and minimize CLS.
+ */
+export type FontDisplayStrategy = 'swap' | 'optional' | 'fallback'
 
+/** Default `font-display` strategy for `@font-face` declarations paired with `fontPresets`. */
+export const FONT_DISPLAY_DEFAULT: FontDisplayStrategy = 'swap'
+
+export type FontPreset =
+  | 'inter'
+  | 'plus-jakarta'
+  | 'dm-sans'
+  | 'geist'
+  | 'humanist'
+  | 'accessible'
+  | 'lexend'
+  | 'editorial'
+  | 'luxury-serif'
+  | 'technical'
+  | 'system'
+  | 'mono'
+
+/**
+ * Curated typography presets with zero-CLS system font fallback stacks.
+ * Presets do not trigger external font requests on their own; pair with `@font-face`
+ * using `FONT_DISPLAY_DEFAULT` (`'swap'`) or `'optional'`.
+ */
 export const fontPresets: Record<
   FontPreset,
   Required<Pick<ThemeTokens, 'fontSans' | 'fontDisplay' | 'fontMono'>>
@@ -102,10 +128,49 @@ export const fontPresets: Record<
     fontDisplay: "'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif",
     fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   },
+  geist: {
+    fontSans: "'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontDisplay: "'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontMono: "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
+  humanist: {
+    fontSans:
+      "'Source Sans 3', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontDisplay:
+      "'Source Sans 3', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
+  accessible: {
+    fontSans:
+      "'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontDisplay:
+      "'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontMono:
+      "'Atkinson Hyperlegible Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
+  lexend: {
+    fontSans: "'Lexend', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontDisplay:
+      "'Lexend', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
   editorial: {
     fontSans: "'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif",
     fontDisplay: "'Playfair Display', Georgia, Cambria, 'Times New Roman', serif",
     fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
+  'luxury-serif': {
+    fontSans:
+      "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+    fontDisplay: "'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif",
+    fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  },
+  technical: {
+    fontSans:
+      "'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontDisplay:
+      "'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontMono: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   },
   system: {
     fontSans: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
@@ -119,6 +184,9 @@ export const fontPresets: Record<
     fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   },
 }
+
+/** Ordered list of all available `FontPreset` keys. */
+export const fontPresetNames = Object.keys(fontPresets) as FontPreset[]
 
 export type BrandPreset =
   | 'pharmacy'

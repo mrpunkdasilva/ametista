@@ -87,7 +87,11 @@ export function Button({
       className={cn(buttonVariants({ variant, size, fullWidth }), className)}
       {...props}
     >
-      {loading ? <LoaderIcon aria-hidden="true" className="size-4 animate-spin" /> : startIcon}
+      {loading ? (
+        <LoaderIcon aria-hidden="true" className="size-4 motion-safe:animate-spin" />
+      ) : (
+        startIcon
+      )}
       {children}
       {!loading ? endIcon : null}
     </button>
