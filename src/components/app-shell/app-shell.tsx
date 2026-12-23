@@ -2,10 +2,10 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { useControllableState } from '../../hooks'
 import { cn } from '../../lib/cn'
-import { CloseIcon, MenuIcon } from '../icon'
+import { PanelLeftIcon, CloseIcon, MenuIcon } from '../icon'
 
 const sidebarWidthVariants = cva(
-  'hidden shrink-0 border-r border-am-border bg-am-surface lg:block',
+  'shrink-0 border-r border-am-border bg-am-surface max-lg:hidden lg:flex lg:flex-col',
   {
     variants: {
       sidebarWidth: {
@@ -47,6 +47,16 @@ export interface AppShellProps extends VariantProps<typeof sidebarWidthVariants>
   mobileToggleLabel?: string
   /** Accessible label for the mobile menu close button. */
   mobileCloseLabel?: string
+  /** Enables a native toggle button in the header to collapse/expand the desktop sidebar. Defaults to `true`. */
+  desktopCollapsible?: boolean
+  /** Accessible label for the desktop sidebar toggle button. */
+  desktopToggleLabel?: string
+  /** Controlled open state for the desktop sidebar. */
+  desktopSidebarOpen?: boolean
+  /** Initial uncontrolled open state for the desktop sidebar. Defaults to `true`. */
+  defaultDesktopSidebarOpen?: boolean
+  /** Callback fired when the desktop sidebar opens or closes. */
+  onDesktopSidebarOpenChange?: (open: boolean) => void
   /** Maximum width constraint applied to the inner `<main>` content wrapper. */
   maxWidth?: keyof typeof maxWidthClasses
   /** Keeps the top header sticky while scrolling and reserves top scroll padding for focused elements. */
@@ -79,6 +89,11 @@ export function AppShell({
   sidebarLabel = 'Sidebar navigation',
   mobileToggleLabel = 'Open navigation menu',
   mobileCloseLabel = 'Close navigation menu',
+  desktopCollapsible = true,
+  desktopToggleLabel = 'Toggle navigation sidebar',
+  desktopSidebarOpen,
+  defaultDesktopSidebarOpen = true,
+  onDesktopSidebarOpenChange,
   sidebarWidth = 'md',
   maxWidth = 'wide',
   stickyHeader = true,
@@ -97,7 +112,14 @@ export function AppShell({
     onChange: onSidebarOpenChange,
   })
 
+  const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = useControllableState<boolean>({
+    value: desktopSidebarOpen,
+    defaultValue: defaultDesktopSidebarOpen,
+    onChange: onDesktopSidebarOpenChange,
+  })
+
   const mobileDrawerId = useId()
+  const desktopAsideId = useId()
   const mainRef = useRef<HTMLElement>(null)
   const toggleBtnRef = useRef<HTMLButtonElement>(null)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
@@ -154,7 +176,7 @@ export function AppShell({
           className={cn(
             'shrink-0 border-b border-am-border bg-am-surface',
             stickyHeader && 'sticky top-0 z-30',
-            !hasHeader && 'lg:hidden',
+            !hasHeader && !desktopCollapsible && 'lg:hidden',
             headerClassName,
           )}
         >
@@ -172,21 +194,34 @@ export function AppShell({
                 <MenuIcon aria-hidden="true" className="size-5" />
               </button>
             ) : null}
+            {hasSidebar && desktopCollapsible ? (
+              <button
+                type="button"
+                aria-expanded={isDesktopSidebarOpen}
+                aria-controls={desktopAsideId}
+                aria-label={desktopToggleLabel}
+                onClick={() => setIsDesktopSidebarOpen(!isDesktopSidebarOpen)}
+                className="max-lg:hidden inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-am-md border border-am-border bg-am-surface text-am-foreground transition-colors hover:bg-am-surface-muted lg:inline-flex"
+              >
+                <PanelLeftIcon aria-hidden="true" className="size-5" />
+              </button>
+            ) : null}
             {header ? <div className="min-w-0 flex-1">{header}</div> : null}
           </div>
         </header>
       ) : null}
 
       <div className="flex min-h-0 flex-1">
-        {hasSidebar ? (
+        {hasSidebar && isDesktopSidebarOpen ? (
           <aside
+            id={desktopAsideId}
             aria-label={sidebarLabel}
             className={cn(sidebarWidthVariants({ sidebarWidth }), sidebarClassName)}
           >
             <div
               className={cn(
-                'overflow-y-auto p-4',
-                stickyHeader && 'lg:sticky lg:top-16 lg:max-h-[calc(100dvh-4rem)]',
+                'flex min-h-0 flex-1 flex-col overflow-y-auto p-4',
+                stickyHeader ? 'lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)]' : 'lg:h-dvh',
               )}
             >
               {sidebar}

@@ -80,6 +80,8 @@ export function Chart({
   height = 240,
   showGrid = true,
   showLegend = true,
+  showInspectHint = true,
+  inspectHint = 'Hover or focus a data point to inspect its value.',
   formatValue = defaultFormatValue,
   emptyMessage = 'No data available.',
   series,
@@ -170,32 +172,34 @@ export function Chart({
               })}
             </Box>
 
-            <Box
-              paddingX={3}
-              paddingY={2}
-              radius="sm"
-              background="muted"
-              aria-live="polite"
-              className="min-h-8 flex items-center"
-            >
-              {activeDatum && activeInspection !== null ? (
-                <Inline space={2} align="center">
-                  <Span
-                    aria-hidden="true"
-                    className="inline-block size-2.5 rounded-am-full shrink-0"
-                    style={{ backgroundColor: inspectedColor }}
-                  />
-                  <Span className="text-xs font-medium text-am-foreground">{inspectedLabel}</Span>
-                  <Span className="text-xs font-semibold text-am-foreground">
-                    {formatValue(inspectedValue)}
-                  </Span>
-                </Inline>
-              ) : (
-                <Text variant="caption" color="muted">
-                  Hover or focus a data point to inspect its value.
-                </Text>
-              )}
-            </Box>
+            {showInspectHint ? (
+              <Box
+                paddingX={3}
+                paddingY={2}
+                radius="sm"
+                background="muted"
+                aria-live="polite"
+                className="min-h-8 flex items-center"
+              >
+                {activeDatum && activeInspection !== null ? (
+                  <Inline space={2} align="center">
+                    <Span
+                      aria-hidden="true"
+                      className="inline-block size-2.5 rounded-am-full shrink-0"
+                      style={{ backgroundColor: inspectedColor }}
+                    />
+                    <Span className="text-xs font-medium text-am-foreground">{inspectedLabel}</Span>
+                    <Span className="text-xs font-semibold text-am-foreground">
+                      {formatValue(inspectedValue)}
+                    </Span>
+                  </Inline>
+                ) : (
+                  <Text variant="caption" color="muted">
+                    {inspectHint}
+                  </Text>
+                )}
+              </Box>
+            ) : null}
 
             {showLegend && (
               <List className="flex flex-wrap gap-x-4 gap-y-1.5 list-none m-0 p-0">

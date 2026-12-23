@@ -284,8 +284,8 @@ export function SidebarNav({
       aria-label={label}
       data-collapsed={isCollapsed ? 'true' : 'false'}
       className={cn(
-        'flex shrink-0 flex-col border-r border-am-border bg-am-surface text-am-foreground transition-[width]',
-        isCollapsed ? 'w-16' : 'w-64',
+        'flex h-full shrink-0 flex-col border-r border-am-border bg-am-surface text-am-foreground transition-[width]',
+        isCollapsed ? 'w-16' : 'w-full max-w-64',
         className,
       )}
     >

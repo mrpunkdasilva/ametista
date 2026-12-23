@@ -1,4 +1,11 @@
-import { createContext, useContext, useMemo, type HTMLAttributes, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react'
 import { cn } from '../lib/cn'
 import type { Density, Skin } from './skins'
 import {
@@ -28,6 +35,7 @@ export const defaultTheme: Theme = {
 }
 
 const ThemeContext = createContext<Theme>(defaultTheme)
+const NestedThemeContext = createContext(false)
 
 export interface ThemeProviderProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode
@@ -41,6 +49,12 @@ export interface ThemeProviderProps extends HTMLAttributes<HTMLDivElement> {
   font?: FontPreset
   /** Optional custom CSS token overrides for white-label / store branding. */
   tokens?: ThemeTokens
+  /**
+   * Syncs skin, density, brand, locale, direction, and custom CSS variables to `document.documentElement`
+   * so portals rendered in `document.body` (Drawer, Dialog, Select, Toast) inherit the active theme.
+   * Defaults to `true` for the outermost `ThemeProvider` and `false` for nested providers.
+   */
+  syncToDocument?: boolean
 }
 
 export function ThemeProvider({
@@ -52,11 +66,14 @@ export function ThemeProvider({
   brand,
   font,
   tokens,
+  syncToDocument,
   className,
   style,
   ...props
 }: ThemeProviderProps) {
   const parent = useContext(ThemeContext)
+  const isNested = useContext(NestedThemeContext)
+  const shouldSyncToDocument = syncToDocument ?? !isNested
   const preset = brand ? brandPresets[brand] : undefined
   const fontPreset = font ? fontPresets[font] : undefined
 
@@ -84,22 +101,75 @@ export function ThemeProvider({
 
   const tokenStyle = useMemo(() => tokensToCssVars(mergedTokens), [mergedTokens])
 
+  useEffect(() => {
+    if (!shouldSyncToDocument || typeof document === 'undefined') {
+      return
+    }
+
+    const root = document.documentElement
+    const prevAttrs = {
+      'data-skin': root.getAttribute('data-skin'),
+      'data-density': root.getAttribute('data-density'),
+      'data-brand': root.getAttribute('data-brand'),
+      dir: root.getAttribute('dir'),
+      lang: root.getAttribute('lang'),
+    }
+
+    root.setAttribute('data-skin', theme.skin)
+    root.setAttribute('data-density', theme.density)
+    if (theme.brand) {
+      root.setAttribute('data-brand', theme.brand)
+    } else {
+      root.removeAttribute('data-brand')
+    }
+    root.setAttribute('dir', theme.direction)
+    root.setAttribute('lang', theme.locale)
+
+    const tokenEntries = Object.entries(tokenStyle as Record<string, string | undefined>)
+    const prevStyles: Array<[string, string]> = []
+    for (const [prop, val] of tokenEntries) {
+      if (val !== undefined) {
+        prevStyles.push([prop, root.style.getPropertyValue(prop)])
+        root.style.setProperty(prop, String(val))
+      }
+    }
+
+    return () => {
+      for (const [attr, prevVal] of Object.entries(prevAttrs)) {
+        if (prevVal === null) {
+          root.removeAttribute(attr)
+        } else {
+          root.setAttribute(attr, prevVal)
+        }
+      }
+      for (const [prop, prevVal] of prevStyles) {
+        if (prevVal) {
+          root.style.setProperty(prop, prevVal)
+        } else {
+          root.style.removeProperty(prop)
+        }
+      }
+    }
+  }, [shouldSyncToDocument, theme.skin, theme.density, theme.brand, theme.direction, theme.locale, tokenStyle])
+
   return (
-    <ThemeContext.Provider value={theme}>
-      <div
-        data-am-root=""
-        data-skin={theme.skin}
-        data-density={theme.density}
-        data-brand={theme.brand}
-        dir={theme.direction}
-        lang={theme.locale}
-        style={{ ...tokenStyle, ...style }}
-        className={cn('bg-am-background text-am-foreground font-am-sans', className)}
-        {...props}
-      >
-        {children}
-      </div>
-    </ThemeContext.Provider>
+    <NestedThemeContext.Provider value={true}>
+      <ThemeContext.Provider value={theme}>
+        <div
+          data-am-root=""
+          data-skin={theme.skin}
+          data-density={theme.density}
+          data-brand={theme.brand}
+          dir={theme.direction}
+          lang={theme.locale}
+          style={{ ...tokenStyle, ...style }}
+          className={cn('bg-am-background text-am-foreground font-am-sans', className)}
+          {...props}
+        >
+          {children}
+        </div>
+      </ThemeContext.Provider>
+    </NestedThemeContext.Provider>
   )
 }
 

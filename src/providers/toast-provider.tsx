@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { Snackbar } from '../components/snackbar/snackbar'
+import { Snackbar, type SnackbarTone } from '../components/snackbar/snackbar'
 import { Box, Stack } from '../primitives'
 
 const DEFAULT_DURATION_MS = 4000
@@ -22,7 +22,7 @@ export interface ToastOptions {
   /** Optional action element rendered next to the message. */
   action?: ReactNode
   /** Visual and ARIA live-region tone. */
-  tone?: 'default' | 'danger'
+  tone?: SnackbarTone
   /** Auto-dismiss delay in ms. Defaults to 4000; pass `0` to disable auto-dismiss. */
   durationMs?: number
 }

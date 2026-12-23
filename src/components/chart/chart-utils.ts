@@ -50,6 +50,10 @@ export interface ChartProps {
   height?: number
   showGrid?: boolean
   showLegend?: boolean
+  /** Shows or hides the interactive inspection bar below the chart. Defaults to `true`. */
+  showInspectHint?: boolean
+  /** Custom hint text shown in the inspection bar before a data point is focused or hovered. */
+  inspectHint?: string
   formatValue?: (value: number) => string
   emptyMessage?: string
   series?: ChartSeries[]
@@ -69,10 +73,12 @@ export interface Point {
 
 export const DEFAULT_COLORS = [
   'var(--am-color-primary)',
+  'var(--am-color-focus)',
   'var(--am-color-success)',
   'var(--am-color-warning)',
-  'var(--am-color-danger)',
   'var(--am-color-secondary-fg)',
+  '#0891b2',
+  '#7c3aed',
 ] as const
 
 export const VIEWBOX_WIDTH = 600

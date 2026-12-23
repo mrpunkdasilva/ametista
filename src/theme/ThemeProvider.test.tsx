@@ -84,4 +84,24 @@ describe('ThemeProvider', () => {
       '--am-font-mono': "'Fira Code', monospace",
     })
   })
+
+  it('sincroniza tokens e atributos no documentElement para portais e limpa ao desmontar', () => {
+    const { unmount } = render(
+      <ThemeProvider skin="opala" brand="fashion" tokens={{ primary: '#dc2626' }}>
+        <ThemeProvider skin="rubi" tokens={{ primary: '#991b1b' }}>
+          <CurrentTheme />
+        </ThemeProvider>
+      </ThemeProvider>,
+    )
+
+    // O provider raiz sincroniza no documentElement; o aninhado não sobrescreve por padrão
+    expect(document.documentElement).toHaveAttribute('data-skin', 'opala')
+    expect(document.documentElement).toHaveAttribute('data-brand', 'fashion')
+    expect(document.documentElement.style.getPropertyValue('--am-color-primary')).toBe('#dc2626')
+
+    unmount()
+
+    expect(document.documentElement).not.toHaveAttribute('data-skin')
+    expect(document.documentElement.style.getPropertyValue('--am-color-primary')).toBe('')
+  })
 })

@@ -99,4 +99,38 @@ describe('AppShell', () => {
 
     await expectNoA11yViolations(container)
   })
+
+  it('toggles desktop sidebar visibility and uses fixed height flex-col aside without hidden/lg:block conflict', async () => {
+    const user = userEvent.setup()
+    const onDesktopSidebarOpenChange = vi.fn()
+
+    const { container } = render(
+      <AppShell
+        header={<span>Brand</span>}
+        sidebar={<a href="#inventory">Inventory</a>}
+        onDesktopSidebarOpenChange={onDesktopSidebarOpenChange}
+      >
+        <h1>Catalog</h1>
+      </AppShell>,
+    )
+
+    const aside = screen.getByRole('complementary', { name: 'Sidebar navigation' })
+    expect(aside).toHaveClass('max-lg:hidden', 'lg:flex', 'lg:flex-col')
+    expect(aside).not.toHaveClass('hidden', 'lg:block')
+    expect(aside.firstElementChild).toHaveClass('flex-col', 'lg:h-[calc(100dvh-4rem)]')
+
+    const desktopToggle = screen.getByRole('button', { name: 'Toggle navigation sidebar' })
+    expect(desktopToggle).toHaveAttribute('aria-expanded', 'true')
+
+    await user.click(desktopToggle)
+    expect(onDesktopSidebarOpenChange).toHaveBeenCalledWith(false)
+    expect(screen.queryByRole('complementary')).not.toBeInTheDocument()
+    expect(desktopToggle).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(desktopToggle)
+    expect(onDesktopSidebarOpenChange).toHaveBeenLastCalledWith(true)
+    expect(screen.getByRole('complementary', { name: 'Sidebar navigation' })).toBeInTheDocument()
+
+    await expectNoA11yViolations(container)
+  })
 })

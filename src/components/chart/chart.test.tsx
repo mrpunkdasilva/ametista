@@ -183,4 +183,38 @@ describe('Chart', () => {
       await expectNoA11yViolations(container)
     },
   )
+
+  it('permite traduzir ou ocultar a barra de inspeção com inspectHint e showInspectHint', () => {
+    const { rerender } = render(
+      <Chart
+        type="bar"
+        title="Vendas"
+        data={sampleData}
+        inspectHint="Passe o mouse ou foque um ponto para inspecionar."
+      />,
+    )
+
+    expect(
+      screen.getByText('Passe o mouse ou foque um ponto para inspecionar.'),
+    ).toBeInTheDocument()
+
+    rerender(
+      <Chart type="bar" title="Vendas" data={sampleData} showInspectHint={false} />,
+    )
+
+    expect(
+      screen.queryByText('Hover or focus a data point to inspect its value.'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('usa cores distintas sem repetir --am-color-danger no índice 3 em gráficos donut com 4+ itens', () => {
+    const { container } = render(<Chart type="donut" title="Estoque" data={sampleData} />)
+
+    const legendDots = Array.from(container.querySelectorAll('ul li span[aria-hidden="true"]'))
+    const colors = legendDots.map((dot) => (dot as HTMLElement).style.backgroundColor)
+
+    expect(colors).toHaveLength(4)
+    expect(new Set(colors).size).toBe(4)
+    expect(colors[3]).not.toBe('var(--am-color-danger)')
+  })
 })

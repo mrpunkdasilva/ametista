@@ -8,6 +8,7 @@ import {
   useBankingPrivacy,
   useCart,
   useTheme,
+  useToast,
 } from './index'
 
 describe('BankingPrivacyProvider e useBankingPrivacy', () => {
@@ -186,5 +187,21 @@ describe('AmetistaProvider', () => {
       '--am-color-primary': '#0f766e',
       '--am-radius-md': '0.75rem',
     })
+  })
+
+  it('useToast suporta tones success, warning, danger e default', () => {
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <AmetistaProvider>{children}</AmetistaProvider>
+    )
+
+    const { result } = renderHook(() => useToast(), { wrapper })
+
+    act(() => {
+      result.current.toast({ message: 'Veículo salvo', tone: 'success' })
+      result.current.toast({ message: 'Documento pendente', tone: 'warning' })
+      result.current.toast({ message: 'Falha ao enviar', tone: 'danger' })
+    })
+
+    expect(result.current.toasts.map((t) => t.tone)).toEqual(['success', 'warning', 'danger'])
   })
 })
