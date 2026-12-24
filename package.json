@@ -1,6 +1,6 @@
 {
   "name": "@opalacorp/ametista",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Design system da Opala: componentes acessíveis, responsivos e baseados em shadcn/Base UI.",
   "license": "MIT",
   "repository": {
