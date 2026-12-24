@@ -198,9 +198,7 @@ describe('Chart', () => {
       screen.getByText('Passe o mouse ou foque um ponto para inspecionar.'),
     ).toBeInTheDocument()
 
-    rerender(
-      <Chart type="bar" title="Vendas" data={sampleData} showInspectHint={false} />,
-    )
+    rerender(<Chart type="bar" title="Vendas" data={sampleData} showInspectHint={false} />)
 
     expect(
       screen.queryByText('Hover or focus a data point to inspect its value.'),

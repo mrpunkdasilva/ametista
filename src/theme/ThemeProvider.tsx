@@ -150,7 +150,15 @@ export function ThemeProvider({
         }
       }
     }
-  }, [shouldSyncToDocument, theme.skin, theme.density, theme.brand, theme.direction, theme.locale, tokenStyle])
+  }, [
+    shouldSyncToDocument,
+    theme.skin,
+    theme.density,
+    theme.brand,
+    theme.direction,
+    theme.locale,
+    tokenStyle,
+  ])
 
   return (
     <NestedThemeContext.Provider value={true}>

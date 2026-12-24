@@ -70,14 +70,7 @@ describe('Img', () => {
   })
 
   it('shows skeleton while loading and reveals image on load', () => {
-    render(
-      <Img
-        src="/cars/accord.jpg"
-        alt="Honda Accord"
-        aspectRatio="16/9"
-        skeleton
-      />,
-    )
+    render(<Img src="/cars/accord.jpg" alt="Honda Accord" aspectRatio="16/9" skeleton />)
 
     expect(screen.getByTestId('img-skeleton')).toBeInTheDocument()
     const img = screen.getByRole('img', { name: 'Honda Accord' })

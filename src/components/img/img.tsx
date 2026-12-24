@@ -33,9 +33,7 @@ export const imgVariants = cva('block max-w-full', {
   },
 })
 
-function normalizeAspectRatio(
-  ratio: AspectRatioPreset | number | `${number}/${number}`,
-): string {
+function normalizeAspectRatio(ratio: AspectRatioPreset | number | `${number}/${number}`): string {
   if (typeof ratio === 'number') {
     return Number.isFinite(ratio) && ratio > 0 ? String(ratio) : '16 / 9'
   }
@@ -107,8 +105,7 @@ export const Img = forwardRef<HTMLImageElement, ImgProps>(function Img(
 
   const resolvedSrc = hasSrcError ? (fallbackUrlFailed ? undefined : stringFallback) : src
   const showNodeFallback =
-    (hasSrcError && Boolean(nodeFallback)) ||
-    (!resolvedSrc && Boolean(nodeFallback))
+    (hasSrcError && Boolean(nodeFallback)) || (!resolvedSrc && Boolean(nodeFallback))
 
   const normalizedRatio = aspectRatio !== undefined ? normalizeAspectRatio(aspectRatio) : undefined
   const mergedStyle = normalizedRatio ? { aspectRatio: normalizedRatio, ...style } : style
@@ -187,7 +184,10 @@ export const Img = forwardRef<HTMLImageElement, ImgProps>(function Img(
         <div
           aria-hidden="true"
           data-testid="img-skeleton"
-          className={cn('absolute inset-0 animate-pulse bg-am-surface-muted', imgVariants({ radius }))}
+          className={cn(
+            'absolute inset-0 animate-pulse bg-am-surface-muted',
+            imgVariants({ radius }),
+          )}
         />
       ) : null}
       {imgElement}
