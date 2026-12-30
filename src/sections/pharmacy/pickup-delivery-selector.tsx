@@ -63,7 +63,7 @@ export function PickupVsDeliverySelector({
         className={cn(
           'flex flex-col items-start gap-2 rounded-am-lg border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus',
           selected === 'pickup'
-            ? 'border-am-primary bg-am-secondary/40 text-am-foreground'
+            ? 'border-am-primary bg-am-surface-selected text-am-surface-selected-fg'
             : 'border-am-border bg-am-surface text-am-foreground hover:bg-am-surface-muted',
         )}
       >
@@ -91,7 +91,7 @@ export function PickupVsDeliverySelector({
         className={cn(
           'flex flex-col items-start gap-2 rounded-am-lg border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus',
           selected === 'delivery'
-            ? 'border-am-primary bg-am-secondary/40 text-am-foreground'
+            ? 'border-am-primary bg-am-surface-selected text-am-surface-selected-fg'
             : 'border-am-border bg-am-surface text-am-foreground hover:bg-am-surface-muted',
         )}
       >

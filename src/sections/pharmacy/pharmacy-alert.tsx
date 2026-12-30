@@ -34,7 +34,7 @@ const alertStyles: Record<
     role: 'status',
   },
   pharmacist: {
-    wrapper: 'border-am-primary/40 bg-am-secondary/50 text-am-secondary-fg',
+    wrapper: 'border-am-surface-selected-border bg-am-surface-selected text-am-surface-selected-fg',
     Icon: Stethoscope,
     role: 'status',
   },

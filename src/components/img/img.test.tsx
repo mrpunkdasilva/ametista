@@ -74,11 +74,47 @@ describe('Img', () => {
 
     expect(screen.getByTestId('img-skeleton')).toBeInTheDocument()
     const img = screen.getByRole('img', { name: 'Honda Accord' })
+    expect(img).toHaveAttribute('loading', 'eager')
     expect(img).toHaveClass('opacity-0')
 
     fireEvent.load(img)
     expect(screen.queryByTestId('img-skeleton')).not.toBeInTheDocument()
     expect(img).not.toHaveClass('opacity-0')
+  })
+
+  it('reveals cached image immediately via callback ref when complete and naturalWidth > 0', () => {
+    const origComplete = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'complete')
+    const origNaturalWidth = Object.getOwnPropertyDescriptor(
+      HTMLImageElement.prototype,
+      'naturalWidth',
+    )
+
+    Object.defineProperty(HTMLImageElement.prototype, 'complete', {
+      configurable: true,
+      get: () => true,
+    })
+    Object.defineProperty(HTMLImageElement.prototype, 'naturalWidth', {
+      configurable: true,
+      get: () => 320,
+    })
+
+    try {
+      render(<Img src="/cars/cached.jpg" alt="Cached car" aspectRatio="16/9" skeleton />)
+      const img = screen.getByRole('img', { name: 'Cached car' })
+      expect(screen.queryByTestId('img-skeleton')).not.toBeInTheDocument()
+      expect(img).not.toHaveClass('opacity-0')
+    } finally {
+      if (origComplete) {
+        Object.defineProperty(HTMLImageElement.prototype, 'complete', origComplete)
+      } else {
+        Reflect.deleteProperty(HTMLImageElement.prototype, 'complete')
+      }
+      if (origNaturalWidth) {
+        Object.defineProperty(HTMLImageElement.prototype, 'naturalWidth', origNaturalWidth)
+      } else {
+        Reflect.deleteProperty(HTMLImageElement.prototype, 'naturalWidth')
+      }
+    }
   })
 })
 

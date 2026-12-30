@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ThemeProvider, useTheme } from './ThemeProvider'
 import { skins, skinLabels } from './skins'
 import { createBrandTheme } from './tokens'
@@ -103,5 +103,21 @@ describe('ThemeProvider', () => {
 
     expect(document.documentElement).not.toHaveAttribute('data-skin')
     expect(document.documentElement.style.getPropertyValue('--am-color-primary')).toBe('')
+  })
+
+  it('aplica colorScheme sem emitir warning de propriedade kebab-case no React', () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    const { unmount } = render(
+      <ThemeProvider tokens={{ colorScheme: 'dark' }}>
+        <CurrentTheme />
+      </ThemeProvider>,
+    )
+
+    expect(errorSpy).not.toHaveBeenCalled()
+    expect(document.documentElement.style.getPropertyValue('color-scheme')).toBe('dark')
+
+    unmount()
+    errorSpy.mockRestore()
   })
 })

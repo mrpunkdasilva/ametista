@@ -12,6 +12,17 @@
   --am-color-background: #ffffff;
   --am-color-surface: #ffffff;
   --am-color-surface-muted: #f6f4fb;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 8%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 45%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #201733;
   --am-color-muted: #6b6280;
   --am-color-border: #ded8ea;
@@ -51,6 +62,17 @@
   --am-color-background: #fffaf7;
   --am-color-surface: #ffffff;
   --am-color-surface-muted: #fff1eb;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 8%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 45%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #3d2029;
   --am-color-muted: #7c5e68;
   --am-color-border: #efd8d0;
@@ -73,6 +95,13 @@
   --am-color-background: #000000;
   --am-color-surface: #000000;
   --am-color-surface-muted: #121212;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 16%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: var(--am-color-primary);
   --am-color-foreground: #ffffff;
   --am-color-muted: #e5e5e5;
   --am-color-border: #ffffff;
@@ -107,6 +136,17 @@
   --am-color-background: #f7fcfa;
   --am-color-surface: #ffffff;
   --am-color-surface-muted: #eaf7f2;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 8%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 45%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #0f2e24;
   --am-color-muted: #476c60;
   --am-color-border: #cce8dd;
@@ -129,6 +169,17 @@
   --am-color-background: #f8fafc;
   --am-color-surface: #ffffff;
   --am-color-surface-muted: #eff6ff;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 8%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 45%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #0f172a;
   --am-color-muted: #475569;
   --am-color-border: #cbd5e1;
@@ -151,6 +202,17 @@
   --am-color-background: #fdfbf7;
   --am-color-surface: #ffffff;
   --am-color-surface-muted: #f7f0e6;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 8%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 45%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #292018;
   --am-color-muted: #6d5c4d;
   --am-color-border: #e8dccb;
@@ -173,6 +235,17 @@
   --am-color-background: #0b0f19;
   --am-color-surface: #111827;
   --am-color-surface-muted: #1f2937;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 16%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 55%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #f9fafb;
   --am-color-muted: #9ca3af;
   --am-color-border: #273244;
@@ -207,6 +280,17 @@
   --am-color-background: #0d0d10;
   --am-color-surface: #16161b;
   --am-color-surface-muted: #22222a;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 16%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 55%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #f5f5f7;
   --am-color-muted: #a1a1aa;
   --am-color-border: #2e2e38;
@@ -241,6 +325,17 @@
   --am-color-background: #071521;
   --am-color-surface: #0c2030;
   --am-color-surface-muted: #132c40;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 16%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 55%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #f0f9ff;
   --am-color-muted: #93c5fd;
   --am-color-border: #1e425e;
@@ -275,6 +370,17 @@
   --am-color-background: #fffafb;
   --am-color-surface: #ffffff;
   --am-color-surface-muted: #fdf2f4;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 8%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 45%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #2b1218;
   --am-color-muted: #6e4c54;
   --am-color-border: #ebd0d6;
@@ -298,6 +404,17 @@
   --am-color-background: #fffdf7;
   --am-color-surface: #ffffff;
   --am-color-surface-muted: #fef7e6;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 8%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 45%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #291d09;
   --am-color-muted: #6b5839;
   --am-color-border: #e8d9bd;
@@ -323,6 +440,17 @@
   --am-color-background: #fafafa;
   --am-color-surface: #ffffff;
   --am-color-surface-muted: #f4f4f5;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 8%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 45%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #18181b;
   --am-color-muted: #52525b;
   --am-color-border: #d4d4d8;
@@ -346,6 +474,17 @@
   --am-color-background: #061311;
   --am-color-surface: #0b1f1c;
   --am-color-surface-muted: #122c27;
+  --am-color-surface-selected: color-mix(
+    in srgb,
+    var(--am-color-primary) 16%,
+    var(--am-color-surface)
+  );
+  --am-color-surface-selected-fg: var(--am-color-foreground);
+  --am-color-surface-selected-border: color-mix(
+    in srgb,
+    var(--am-color-primary) 55%,
+    var(--am-color-border)
+  );
   --am-color-foreground: #ecfdf5;
   --am-color-muted: #86efac;
   --am-color-border: #1b433b;
@@ -388,6 +527,9 @@
   --color-am-background: var(--am-color-background);
   --color-am-surface: var(--am-color-surface);
   --color-am-surface-muted: var(--am-color-surface-muted);
+  --color-am-surface-selected: var(--am-color-surface-selected);
+  --color-am-surface-selected-fg: var(--am-color-surface-selected-fg);
+  --color-am-surface-selected-border: var(--am-color-surface-selected-border);
   --color-am-foreground: var(--am-color-foreground);
   --color-am-muted: var(--am-color-muted);
   --color-am-border: var(--am-color-border);

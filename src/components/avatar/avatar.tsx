@@ -25,11 +25,13 @@ export function Avatar({ src, alt, initials, size = 'md', className }: AvatarPro
   const [failed, setFailed] = useState(false)
   const showImage = Boolean(src) && !failed
   const dimension = sizePx[size]
+  const safeAlt = alt ?? ''
+  const fallbackText = (initials ?? safeAlt.trim().slice(0, 2)).toUpperCase()
 
   return (
     <span
       role={showImage ? undefined : 'img'}
-      aria-label={showImage ? undefined : alt}
+      aria-label={showImage ? undefined : safeAlt || undefined}
       className={cn(
         'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-am-full bg-am-secondary text-am-secondary-fg font-semibold',
         sizes[size],
@@ -39,7 +41,7 @@ export function Avatar({ src, alt, initials, size = 'md', className }: AvatarPro
       {showImage ? (
         <img
           src={src}
-          alt={alt}
+          alt={safeAlt}
           width={dimension}
           height={dimension}
           decoding="async"
@@ -47,7 +49,7 @@ export function Avatar({ src, alt, initials, size = 'md', className }: AvatarPro
           className="size-full object-cover"
         />
       ) : (
-        <span aria-hidden="true">{initials ?? alt.slice(0, 2).toUpperCase()}</span>
+        <span aria-hidden="true">{fallbackText}</span>
       )}
     </span>
   )

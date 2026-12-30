@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { Text } from '../../primitives'
 import { Footer } from './footer'
 
 describe('Footer', () => {
@@ -30,5 +31,14 @@ describe('Footer', () => {
       '#privacidade',
     )
     expect(screen.getByText('© 2026 Opala')).toBeInTheDocument()
+  })
+
+  it('não aninha <p> dentro de <p> quando description recebe um componente Text', () => {
+    const { container } = render(
+      <Footer brand={<span>Ametista</span>} description={<Text>Descrição rica em Text.</Text>} />,
+    )
+
+    expect(screen.getByText('Descrição rica em Text.')).toBeInTheDocument()
+    expect(container.querySelectorAll('p p')).toHaveLength(0)
   })
 })

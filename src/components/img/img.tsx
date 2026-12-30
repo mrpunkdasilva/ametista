@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useState,
   type ImgHTMLAttributes,
@@ -80,7 +81,7 @@ export const Img = forwardRef<HTMLImageElement, ImgProps>(function Img(
     fallback,
     skeleton = false,
     isLoading,
-    loading = 'lazy',
+    loading,
     onLoad,
     onError,
     style,
@@ -109,6 +110,22 @@ export const Img = forwardRef<HTMLImageElement, ImgProps>(function Img(
 
   const normalizedRatio = aspectRatio !== undefined ? normalizeAspectRatio(aspectRatio) : undefined
   const mergedStyle = normalizedRatio ? { aspectRatio: normalizedRatio, ...style } : style
+
+  const resolvedLoading = loading ?? (skeleton ? 'eager' : 'lazy')
+
+  const setImgRef = useCallback(
+    (node: HTMLImageElement | null) => {
+      if (typeof ref === 'function') {
+        ref(node)
+      } else if (ref) {
+        ref.current = node
+      }
+      if (node && node.complete && node.naturalWidth > 0 && resolvedSrc) {
+        setLoadedSrc(resolvedSrc)
+      }
+    },
+    [ref, resolvedSrc],
+  )
 
   const handleLoad: ReactEventHandler<HTMLImageElement> = (event) => {
     setLoadedSrc(resolvedSrc)
@@ -149,10 +166,10 @@ export const Img = forwardRef<HTMLImageElement, ImgProps>(function Img(
 
   const imgElement = (
     <img
-      ref={ref}
+      ref={setImgRef}
       src={resolvedSrc}
       alt={alt}
-      loading={loading}
+      loading={resolvedLoading}
       onLoad={handleLoad}
       onError={handleError}
       style={mergedStyle}

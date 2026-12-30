@@ -222,6 +222,9 @@ export const skinTokenRegistry: Record<Skin, CoreSkinTokens> = {
 const baseThemeTokens: ThemeTokens = {
   colorScheme: 'light',
   fontSans: "'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+  surfaceSelected: 'color-mix(in srgb, var(--am-color-primary) 8%, var(--am-color-surface))',
+  surfaceSelectedFg: 'var(--am-color-foreground)',
+  surfaceSelectedBorder: 'color-mix(in srgb, var(--am-color-primary) 45%, var(--am-color-border))',
   secondaryHover: '#ddd6fe',
   success: '#15803d',
   successSurface: '#ecfdf3',
@@ -336,7 +339,10 @@ export function exportTokensAsCss(
   selector = `[data-skin='${skin}']`,
 ): string {
   const cssVars = tokensToCssVars(getSkinTokens(skin, overrides)) as Record<string, string>
-  const declarations = Object.entries(cssVars).map(([prop, value]) => `  ${prop}: ${value};`)
+  const declarations = Object.entries(cssVars).map(([prop, value]) => {
+    const cssProp = prop === 'colorScheme' ? 'color-scheme' : prop
+    return `  ${cssProp}: ${value};`
+  })
   return `${selector} {\n${declarations.join('\n')}\n}`
 }
 
