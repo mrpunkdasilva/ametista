@@ -14,9 +14,9 @@ export const inputVariants = cva(
           'border-transparent bg-am-surface-muted hover:border-am-border focus-visible:bg-am-surface',
       },
       size: {
-        sm: 'h-9 px-3 py-1.5 text-xs',
-        md: 'h-[var(--am-control-height)] px-3.5 py-2',
-        lg: 'h-12 px-4 py-2.5 text-base',
+        sm: 'h-9 pl-3 pr-3 py-1.5 text-xs',
+        md: 'h-[var(--am-control-height)] pl-3.5 pr-3.5 py-2',
+        lg: 'h-12 pl-4 pr-4 py-2.5 text-base',
       },
     },
     defaultVariants: {

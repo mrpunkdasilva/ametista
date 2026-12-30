@@ -9,6 +9,9 @@ export interface ThemeTokens {
   background?: string
   surface?: string
   surfaceMuted?: string
+  surfaceSelected?: string
+  surfaceSelectedFg?: string
+  surfaceSelectedBorder?: string
   foreground?: string
   muted?: string
   border?: string
@@ -34,13 +37,16 @@ export interface ThemeTokens {
 }
 
 const TOKEN_TO_CSS_VAR: Record<keyof ThemeTokens, string> = {
-  colorScheme: 'color-scheme',
+  colorScheme: 'colorScheme',
   fontSans: '--am-font-sans',
   fontDisplay: '--am-font-display',
   fontMono: '--am-font-mono',
   background: '--am-color-background',
   surface: '--am-color-surface',
   surfaceMuted: '--am-color-surface-muted',
+  surfaceSelected: '--am-color-surface-selected',
+  surfaceSelectedFg: '--am-color-surface-selected-fg',
+  surfaceSelectedBorder: '--am-color-surface-selected-border',
   foreground: '--am-color-foreground',
   muted: '--am-color-muted',
   border: '--am-color-border',

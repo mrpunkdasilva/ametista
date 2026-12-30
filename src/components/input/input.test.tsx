@@ -44,4 +44,19 @@ describe('Input', () => {
       'true',
     )
   })
+
+  it('mantém pl-10 e pr-10 quando prefix e suffix são informados sem conflito com px-*', () => {
+    render(
+      <Input
+        label="Buscar"
+        size="sm"
+        prefix={<span data-testid="prefix-icon">@</span>}
+        suffix={<span data-testid="suffix-icon">✓</span>}
+      />,
+    )
+
+    const input = screen.getByRole('textbox', { name: 'Buscar' })
+    expect(input).toHaveClass('pl-10', 'pr-10')
+    expect(input).not.toHaveClass('pl-3', 'pr-3', 'px-3')
+  })
 })

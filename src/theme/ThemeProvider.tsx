@@ -129,8 +129,9 @@ export function ThemeProvider({
     const prevStyles: Array<[string, string]> = []
     for (const [prop, val] of tokenEntries) {
       if (val !== undefined) {
-        prevStyles.push([prop, root.style.getPropertyValue(prop)])
-        root.style.setProperty(prop, String(val))
+        const cssProp = prop === 'colorScheme' ? 'color-scheme' : prop
+        prevStyles.push([cssProp, root.style.getPropertyValue(cssProp)])
+        root.style.setProperty(cssProp, String(val))
       }
     }
 

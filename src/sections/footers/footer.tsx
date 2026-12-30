@@ -93,9 +93,13 @@ export function Footer({
           <Stack space={5} align="center" className="text-center">
             {brand ? <Inline space={0}>{brand}</Inline> : null}
             {description ? (
-              <Text variant="body-small" color="muted" className="max-w-md leading-relaxed">
-                {description}
-              </Text>
+              typeof description === 'string' || typeof description === 'number' ? (
+                <Text variant="body-small" color="muted" className="max-w-md leading-relaxed">
+                  {description}
+                </Text>
+              ) : (
+                <Box className="max-w-md text-sm leading-relaxed text-am-muted">{description}</Box>
+              )
             ) : null}
             {columns && columns.length > 0 ? (
               <List className="flex flex-wrap items-center justify-center gap-6">
@@ -126,9 +130,15 @@ export function Footer({
               <Stack space={3} className="md:col-span-4">
                 {brand ? <Inline space={0}>{brand}</Inline> : null}
                 {description ? (
-                  <Text variant="body-small" color="muted" className="max-w-xs leading-relaxed">
-                    {description}
-                  </Text>
+                  typeof description === 'string' || typeof description === 'number' ? (
+                    <Text variant="body-small" color="muted" className="max-w-xs leading-relaxed">
+                      {description}
+                    </Text>
+                  ) : (
+                    <Box className="max-w-xs text-sm leading-relaxed text-am-muted">
+                      {description}
+                    </Box>
+                  )
                 ) : null}
                 {social ? (
                   <Inline space={2} className="mt-1">
