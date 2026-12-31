@@ -18,7 +18,7 @@ export const calloutVariants = cva(
     variants: {
       tone: {
         neutral: 'border-am-border bg-am-surface-muted',
-        info: 'border-am-primary/30 bg-am-secondary/45',
+        info: 'border-am-surface-selected-border bg-am-surface-selected',
         success: 'border-am-success/35 bg-am-success-surface',
         warning: 'border-am-warning/35 bg-am-warning-surface',
         danger: 'border-am-danger/35 bg-am-danger-surface',

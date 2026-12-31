@@ -234,7 +234,7 @@ export function AiModelSelector({
                 className={cn(
                   'inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-am-md border px-3 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50',
                   isSelected
-                    ? 'border-am-primary bg-am-secondary/55 text-am-foreground shadow-am-sm'
+                    ? 'border-am-primary bg-am-surface-selected text-am-surface-selected-fg shadow-am-sm'
                     : 'border-am-border bg-am-surface text-am-foreground hover:border-am-primary/60 hover:bg-am-surface-muted/60',
                 )}
               >
@@ -271,7 +271,7 @@ export function AiModelSelector({
               className={cn(
                 'flex w-full cursor-pointer flex-col items-start gap-2 rounded-am-lg border p-3.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50',
                 isSelected
-                  ? 'border-am-primary bg-am-secondary/45 shadow-am-sm'
+                  ? 'border-am-primary bg-am-surface-selected shadow-am-sm'
                   : 'border-am-border bg-am-surface hover:border-am-primary/60 hover:bg-am-surface-muted/60',
               )}
             >

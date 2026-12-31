@@ -115,7 +115,7 @@ export function KanbanBoardLayout({ columns, onMoveCard, className }: KanbanBoar
             className={cn(
               'flex w-80 shrink-0 flex-col rounded-am-lg border p-3 transition-colors',
               isDropTarget
-                ? 'border-am-primary bg-am-secondary/35 ring-2 ring-am-primary/25'
+                ? 'border-am-primary bg-am-surface-selected ring-2 ring-am-primary/25'
                 : 'border-am-border bg-am-surface-muted',
             )}
           >

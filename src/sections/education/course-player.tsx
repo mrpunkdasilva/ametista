@@ -519,7 +519,7 @@ export function CoursePlayerLayout({
                                 className={cn(
                                   'rounded-am-md border p-2.5 transition-colors',
                                   isActive
-                                    ? 'border-am-primary bg-am-secondary/40'
+                                    ? 'border-am-primary bg-am-surface-selected'
                                     : 'border-am-border bg-am-surface',
                                 )}
                               >

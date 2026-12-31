@@ -161,7 +161,7 @@ export function ExpandableText({
           aria-expanded={isExpanded}
           aria-controls={contentId}
           onClick={() => setIsExpanded(!isExpanded)}
-          className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-am-sm px-1.5 py-1 text-xs font-semibold text-am-primary transition-colors hover:bg-am-secondary/50 hover:text-am-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-am-focus"
+          className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-am-sm px-1.5 py-1 text-xs font-semibold text-am-primary transition-colors hover:bg-am-surface-selected hover:text-am-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-am-focus"
         >
           <span>{isExpanded ? readLessLabel : readMoreLabel}</span>
           {isExpanded ? (

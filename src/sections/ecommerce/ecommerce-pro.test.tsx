@@ -10,7 +10,12 @@ import {
 } from './b2b-and-marketplace'
 import { CheckoutFlow, OrderHistoryPanel, ProductReviewsAndQA } from './checkout-and-orders'
 import { ProductDetailPanel } from './product-detail-panel'
-import { StorefrontHeader, StorefrontShowcase, type StorefrontProduct } from './storefront-showcase'
+import {
+  ProductCard,
+  StorefrontHeader,
+  StorefrontShowcase,
+  type StorefrontProduct,
+} from './storefront-showcase'
 
 const productsFixture: StorefrontProduct[] = [
   {
@@ -70,6 +75,29 @@ describe('E-commerce Pro Sections', () => {
     expect(onRemoveFilter).toHaveBeenCalledWith('audio')
 
     await expectNoA11yViolations(container)
+  })
+
+  it('renders ProductCard layout="list" with 3 distinct areas and no badges overlaid on the image', () => {
+    render(
+      <CartProvider>
+        <ProductCard
+          layout="list"
+          product={productsFixture[0]}
+          onQuickView={vi.fn()}
+          onCompare={vi.fn()}
+        />
+      </CartProvider>,
+    )
+
+    const media = screen.getByTestId('product-card-media')
+    const meta = screen.getByTestId('product-card-meta')
+    const actions = screen.getByTestId('product-card-actions')
+
+    expect(media).not.toHaveTextContent('Mais vendido')
+    expect(media.querySelector('button')).toBeNull()
+    expect(meta).toHaveTextContent('Mais vendido')
+    expect(actions).toHaveTextContent('Adicionar à sacola')
+    expect(actions.querySelector('button[aria-label*="Favoritar"]')).not.toBeNull()
   })
 
   it('handles ProductDetailPanel variants, out-of-stock notify-me, CEP shipping, and bundle discount', async () => {

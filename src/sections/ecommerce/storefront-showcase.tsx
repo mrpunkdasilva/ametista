@@ -322,6 +322,184 @@ export function ProductCard({
     onAddToCart?.(product, selectedSwatchId)
   }
 
+  const isList = layout === 'list'
+
+  const priceBlock = (
+    <Stack space={0}>
+      {typeof product.originalPrice === 'number' ? (
+        <Text variant="caption" color="muted" className="line-through">
+          {formatBrl(product.originalPrice)}
+        </Text>
+      ) : null}
+      <Inline align="baseline" className="gap-1.5">
+        <Text variant="body" className="text-lg font-bold text-am-primary">
+          {formatBrl(product.pixPrice)}
+        </Text>
+        <Badge tone="success">no Pix</Badge>
+      </Inline>
+      <Text variant="caption" color="muted">
+        ou {installments}x de {formatBrl(installmentValue)} sem juros (
+        {formatBrl(product.installmentPrice)})
+      </Text>
+    </Stack>
+  )
+
+  const wishlistButton = (
+    <Button
+      aria-label={
+        isWishlisted ? `Remover ${product.title} dos favoritos` : `Favoritar ${product.title}`
+      }
+      aria-pressed={isWishlisted}
+      variant={isWishlisted ? 'primary' : 'secondary'}
+      size="sm"
+      onClick={() => setIsWishlisted(!isWishlisted)}
+    >
+      <Heart aria-hidden="true" className={cn('size-4', isWishlisted && 'fill-current')} />
+    </Button>
+  )
+
+  const actionsBlock = (
+    <Stack space={2} className="w-full">
+      <Button variant="primary" size="sm" onClick={handleAddToCart} className="w-full">
+        <ShoppingBag aria-hidden="true" className="size-4" />
+        Adicionar à sacola
+      </Button>
+      {onQuickView || onCompare ? (
+        <Inline className="gap-2" wrap={false}>
+          {onQuickView ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => onQuickView(product)}
+              className="flex-1"
+            >
+              <Eye aria-hidden="true" className="size-3.5" />
+              Espiar
+            </Button>
+          ) : null}
+          {onCompare ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => onCompare(product)}
+              className="flex-1"
+            >
+              <ArrowLeftRight aria-hidden="true" className="size-3.5" />
+              Comparar
+            </Button>
+          ) : null}
+        </Inline>
+      ) : null}
+    </Stack>
+  )
+
+  if (isList) {
+    return (
+      <Article
+        aria-label={product.title}
+        className={cn('h-full', className)}
+        onMouseEnter={() => setIsHoveredOrFocused(true)}
+        onMouseLeave={() => setIsHoveredOrFocused(false)}
+        onFocus={() => setIsHoveredOrFocused(true)}
+        onBlur={() => setIsHoveredOrFocused(false)}
+      >
+        <Card className="flex h-full flex-col overflow-hidden sm:flex-row">
+          <Box
+            data-testid="product-card-media"
+            className="shrink-0 bg-am-surface-muted sm:w-44 md:w-48"
+          >
+            <CardMedia src={displayImage} alt={product.imageAlt} aspectRatio="1/1" />
+          </Box>
+
+          <Box
+            data-testid="product-card-meta"
+            className="flex min-w-0 flex-1 flex-col justify-center p-4"
+          >
+            <Stack space={2}>
+              {product.badges && product.badges.length > 0 ? (
+                <Inline className="gap-1">
+                  {product.badges.map((badge) => (
+                    <Badge key={badge} tone="primary">
+                      {badge}
+                    </Badge>
+                  ))}
+                </Inline>
+              ) : null}
+
+              {product.category ? (
+                <Text variant="caption" color="muted">
+                  {product.category}
+                </Text>
+              ) : null}
+
+              <Heading level={3} variant="title-3" className="text-base">
+                {product.title}
+              </Heading>
+
+              {typeof product.rating === 'number' ? (
+                <Inline align="center" className="gap-1.5">
+                  <Rating
+                    label={`Avaliação de ${product.title}`}
+                    hideLabel
+                    value={Math.round(product.rating)}
+                    readOnly
+                  />
+                  {typeof product.reviewCount === 'number' ? (
+                    <Text variant="caption" color="muted">
+                      ({product.reviewCount})
+                    </Text>
+                  ) : null}
+                </Inline>
+              ) : null}
+
+              {product.swatches && product.swatches.length > 0 ? (
+                <Inline align="center" className="gap-1.5 pt-1">
+                  {product.swatches.map((swatch) => {
+                    const isSelected = swatch.id === selectedSwatchId
+                    return (
+                      <Button
+                        key={swatch.id}
+                        size="sm"
+                        variant={isSelected ? 'secondary' : 'tertiary'}
+                        aria-pressed={isSelected}
+                        aria-label={`Cor ${swatch.label}`}
+                        onClick={() => setSelectedSwatchId(swatch.id)}
+                        className="h-7 px-2 text-xs"
+                      >
+                        <Span
+                          className="size-3 rounded-am-full border border-am-border"
+                          style={{ backgroundColor: swatch.colorHex }}
+                        />
+                        <Span>{swatch.label}</Span>
+                      </Button>
+                    )
+                  })}
+                </Inline>
+              ) : null}
+
+              {product.freeShipping ? (
+                <Box>
+                  <Badge tone="neutral">Frete grátis</Badge>
+                </Box>
+              ) : null}
+            </Stack>
+          </Box>
+
+          <Box
+            data-testid="product-card-actions"
+            className="flex shrink-0 flex-col justify-between gap-3 border-t border-am-border p-4 sm:w-56 sm:border-t-0 sm:border-l"
+          >
+            <Inline justify="between" align="start" wrap={false} className="gap-2">
+              {priceBlock}
+              {wishlistButton}
+            </Inline>
+            {actionsBlock}
+          </Box>
+        </Card>
+      </Article>
+    )
+  }
+
   return (
     <Article
       aria-label={product.title}
@@ -331,23 +509,9 @@ export function ProductCard({
       onFocus={() => setIsHoveredOrFocused(true)}
       onBlur={() => setIsHoveredOrFocused(false)}
     >
-      <Card
-        className={cn(
-          'flex h-full overflow-hidden',
-          layout === 'list' ? 'flex-col sm:flex-row' : 'flex-col',
-        )}
-      >
-        <Box
-          className={cn(
-            'relative bg-am-surface-muted',
-            layout === 'list' ? 'sm:w-56 shrink-0' : '',
-          )}
-        >
-          <CardMedia
-            src={displayImage}
-            alt={product.imageAlt}
-            aspectRatio={layout === 'list' ? '1/1' : '4/3'}
-          />
+      <Card className="flex h-full flex-col overflow-hidden">
+        <Box className="relative bg-am-surface-muted">
+          <CardMedia src={displayImage} alt={product.imageAlt} aspectRatio="4/3" />
           {product.badges && product.badges.length > 0 ? (
             <Inline className="absolute top-2 left-2 flex-wrap gap-1">
               {product.badges.map((badge) => (
@@ -358,21 +522,7 @@ export function ProductCard({
             </Inline>
           ) : null}
 
-          <Box className="absolute top-2 right-2">
-            <Button
-              aria-label={
-                isWishlisted
-                  ? `Remover ${product.title} dos favoritos`
-                  : `Favoritar ${product.title}`
-              }
-              aria-pressed={isWishlisted}
-              variant={isWishlisted ? 'primary' : 'secondary'}
-              size="sm"
-              onClick={() => setIsWishlisted(!isWishlisted)}
-            >
-              <Heart aria-hidden="true" className={cn('size-4', isWishlisted && 'fill-current')} />
-            </Button>
-          </Box>
+          <Box className="absolute top-2 right-2">{wishlistButton}</Box>
         </Box>
 
         <Box className="flex flex-1 flex-col justify-between p-4">
@@ -429,23 +579,7 @@ export function ProductCard({
                 </Inline>
               ) : null}
 
-              <Stack space={0} className="pt-1">
-                {typeof product.originalPrice === 'number' ? (
-                  <Text variant="caption" color="muted" className="line-through">
-                    {formatBrl(product.originalPrice)}
-                  </Text>
-                ) : null}
-                <Inline align="baseline" className="gap-1.5">
-                  <Text variant="body" className="text-lg font-bold text-am-primary">
-                    {formatBrl(product.pixPrice)}
-                  </Text>
-                  <Badge tone="success">no Pix</Badge>
-                </Inline>
-                <Text variant="caption" color="muted">
-                  ou {installments}x de {formatBrl(installmentValue)} sem juros (
-                  {formatBrl(product.installmentPrice)})
-                </Text>
-              </Stack>
+              <Box className="pt-1">{priceBlock}</Box>
 
               {product.freeShipping ? (
                 <Box>
@@ -455,40 +589,7 @@ export function ProductCard({
             </Stack>
           </CardContent>
 
-          <CardFooter className="mt-4 pt-3 border-t border-am-border">
-            <Stack space={2} className="w-full">
-              <Button variant="primary" size="sm" onClick={handleAddToCart} className="w-full">
-                <ShoppingBag aria-hidden="true" className="size-4" />
-                Adicionar à sacola
-              </Button>
-              {onQuickView || onCompare ? (
-                <Inline className="gap-2">
-                  {onQuickView ? (
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => onQuickView(product)}
-                      className="flex-1"
-                    >
-                      <Eye aria-hidden="true" className="size-3.5" />
-                      Espiar
-                    </Button>
-                  ) : null}
-                  {onCompare ? (
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => onCompare(product)}
-                      className="flex-1"
-                    >
-                      <ArrowLeftRight aria-hidden="true" className="size-3.5" />
-                      Comparar
-                    </Button>
-                  ) : null}
-                </Inline>
-              ) : null}
-            </Stack>
-          </CardFooter>
+          <CardFooter className="mt-4 pt-3 border-t border-am-border">{actionsBlock}</CardFooter>
         </Box>
       </Card>
     </Article>

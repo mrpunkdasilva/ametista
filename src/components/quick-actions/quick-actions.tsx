@@ -57,7 +57,7 @@ const actionTileVariants = cva(
         neutral:
           'border-am-border bg-am-surface text-am-foreground hover:border-am-primary hover:bg-am-surface-muted',
         primary:
-          'border-am-primary/35 bg-am-secondary/50 text-am-foreground hover:border-am-primary hover:bg-am-secondary',
+          'border-am-surface-selected-border bg-am-surface-selected text-am-surface-selected-fg hover:border-am-primary hover:bg-am-surface-selected/85',
       },
       disabled: {
         true: 'pointer-events-none cursor-not-allowed opacity-55 hover:translate-y-0 active:scale-100',
