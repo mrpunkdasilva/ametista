@@ -250,9 +250,9 @@ Rascunho de referência baseado em plataformas de ensino e LMS (**Coursera**, **
 
 ---
 
-## 11. Aceleradores Reais — Projetos da Opala Consultoria (`opala-consultoria`)
+## 11. Aceleradores Reais — Projetos Locais
 
-Mapeamento direto dos projetos ativos da Opala Consultoria para transformar o `@opalacorp/ametista` na base reutilizável de todos eles (MVPs para comércio e serviços locais com foco em conversão via WhatsApp, SEO e gestão enxuta):
+Mapeamento direto dos projetos ativos para transformar o `@opalacorp/ametista` na base reutilizável de todos eles (MVPs para comércio e serviços locais com foco em conversão via WhatsApp, SEO e gestão enxuta):
 
 - [x] **Catálogo de Orçamento via WhatsApp + Multiunidade (`QuoteListCatalog` — caso _Depósito Ebenezer_)**:
   - Seletor de **unidade/loja mais próxima** (ex.: _3 lojas_ com endereço, telefone e horário independente) logo no topo.
