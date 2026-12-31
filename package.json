@@ -24,7 +24,7 @@
       "require": "./dist/index.cjs"
     },
     "./primitives": {
-      "types": "./dist/primitives/index.d.ts",
+      "types": "./dist/primitives.d.ts",
       "import": "./dist/primitives.js",
       "require": "./dist/primitives.cjs"
     },
@@ -35,8 +35,8 @@
   ],
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && npm run check:primitives",
-    "check:primitives": "node -e \"const fs=require('fs'),path=require('path');const files=fs.readdirSync('dist').filter(f=>/^primitives.*\\.(js|cjs)$/.test(f));if(!files.length)throw new Error('No primitives bundle');for(const f of files){const c=fs.readFileSync(path.join('dist',f),'utf8');if(/\\b(createContext|useState|useEffect)\\b/.test(c))throw new Error('Client-only hook/context leaked into '+f);}\"",
+    "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && node -e \"require('fs').writeFileSync('dist/primitives.d.ts', \\\"export * from './primitives/index';\\\\n\\\")\" && npm run check:primitives",
+    "check:primitives": "node -e \"const fs=require('fs'),path=require('path');if(!fs.existsSync('dist/primitives.d.ts'))throw new Error('Missing dist/primitives.d.ts');const files=fs.readdirSync('dist').filter(f=>/^primitives.*\\.(js|cjs)$/.test(f));if(!files.length)throw new Error('No primitives bundle');for(const f of files){const c=fs.readFileSync(path.join('dist',f),'utf8');if(/\\b(createContext|useState|useEffect)\\b/.test(c))throw new Error('Client-only hook/context leaked into '+f);}\"",
     "build:storybook": "storybook build",
     "lint": "eslint .",
     "format": "prettier --write .",
