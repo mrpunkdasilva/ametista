@@ -171,7 +171,7 @@ export const BentoCollections: Story = {
   render: () => (
     <Section eyebrow="Departments" title="Browse by category" align="center">
       <BentoGrid columns={3}>
-        <BentoGrid.Item colSpan={2} className="bg-am-secondary/40">
+        <BentoGrid.Item colSpan={2} className="bg-am-surface-selected">
           <Badge tone="primary">Featured</Badge>
           <h3 className="mt-4 text-xl font-bold">Skincare & Sun Protection</h3>
           <p className="mt-1 text-sm text-am-muted">Dermatological lines with up to 25% off.</p>

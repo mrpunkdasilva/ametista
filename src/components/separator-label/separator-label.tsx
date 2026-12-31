@@ -25,7 +25,11 @@ export const separatorLabelBadgeVariants = cva(
       { variant: 'badge', tone: 'success', class: 'bg-am-success-surface text-am-success' },
       { variant: 'badge', tone: 'warning', class: 'bg-am-warning-surface text-am-warning' },
       { variant: 'badge', tone: 'danger', class: 'bg-am-danger-surface text-am-danger' },
-      { variant: 'pill', tone: 'primary', class: 'border-am-primary/30 bg-am-secondary/40' },
+      {
+        variant: 'pill',
+        tone: 'primary',
+        class: 'border-am-surface-selected-border bg-am-surface-selected',
+      },
       { variant: 'pill', tone: 'success', class: 'border-am-success/30 bg-am-success-surface' },
       { variant: 'pill', tone: 'warning', class: 'border-am-warning/30 bg-am-warning-surface' },
       { variant: 'pill', tone: 'danger', class: 'border-am-danger/30 bg-am-danger-surface' },

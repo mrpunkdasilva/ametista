@@ -307,7 +307,8 @@ export function StoreHeader({
                       space={3}
                       className={cn(
                         'justify-between px-3 py-2 text-sm',
-                        entry.isToday && 'bg-am-secondary/50 font-semibold text-am-foreground',
+                        entry.isToday &&
+                          'bg-am-surface-selected font-semibold text-am-surface-selected-fg',
                       )}
                     >
                       <DescriptionTerm className="text-am-foreground">

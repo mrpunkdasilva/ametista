@@ -910,7 +910,7 @@ export function CoworkingBookingDeskSection({
                             className={cn(
                               'rounded-am-md border p-3 motion-safe:transition-colors',
                               isChecked
-                                ? 'border-am-primary bg-am-secondary/40'
+                                ? 'border-am-primary bg-am-surface-selected'
                                 : 'border-am-border bg-am-surface',
                             )}
                           >

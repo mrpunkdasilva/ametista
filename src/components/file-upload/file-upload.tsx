@@ -266,7 +266,7 @@ export function FileUpload({
             onDrop={handleDrop}
             className={cn(
               'border-2 border-dashed border-am-border bg-am-surface transition-colors',
-              isDragging && !disabled && 'border-am-primary bg-am-secondary/30',
+              isDragging && !disabled && 'border-am-primary bg-am-surface-selected',
               (invalid || hasError) && 'border-am-danger',
               disabled && 'cursor-not-allowed bg-am-surface-muted opacity-60',
             )}

@@ -116,7 +116,7 @@ function TableRow({ selected, className, ...props }: TableRowProps) {
       aria-selected={selected || undefined}
       className={cn(
         'transition-colors hover:bg-am-surface-muted/65',
-        selected && 'bg-am-secondary/45 hover:bg-am-secondary/60',
+        selected && 'bg-am-surface-selected hover:bg-am-surface-selected/85',
         className,
       )}
       {...props}

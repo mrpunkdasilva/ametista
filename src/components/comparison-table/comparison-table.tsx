@@ -156,7 +156,7 @@ export function ComparisonTable({
               key={plan.id}
               className={cn(
                 'text-center align-middle text-am-foreground tabular-nums',
-                plan.highlighted && 'bg-am-secondary/20',
+                plan.highlighted && 'bg-am-surface-selected',
               )}
             >
               {renderFeatureCellValue(cellValue, includedLabel, excludedLabel)}
@@ -207,7 +207,7 @@ export function ComparisonTable({
                 scope="col"
                 className={cn(
                   'min-w-36 text-center align-top font-semibold text-am-foreground',
-                  plan.highlighted && 'bg-am-secondary/35',
+                  plan.highlighted && 'bg-am-surface-selected',
                 )}
               >
                 <div className="flex flex-col items-center gap-1.5">
@@ -268,7 +268,7 @@ export function ComparisonTable({
                   key={plan.id}
                   className={cn(
                     'text-center align-middle',
-                    plan.highlighted && 'bg-am-secondary/20',
+                    plan.highlighted && 'bg-am-surface-selected',
                   )}
                 >
                   {plan.action ?? null}

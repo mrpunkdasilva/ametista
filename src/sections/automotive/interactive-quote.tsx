@@ -345,7 +345,7 @@ export function InteractiveServiceQuote({
                 <Text className="text-lg font-bold">{formatCurrencyBrl(laborTotal)}</Text>
               </Stack>
             </Box>
-            <Box className="rounded-am-md border border-am-primary/40 bg-am-secondary/40 p-3.5">
+            <Box className="rounded-am-md border border-am-surface-selected-border bg-am-surface-selected p-3.5">
               <Stack space={0}>
                 <Text variant="caption" color="muted">
                   Total Aprovado

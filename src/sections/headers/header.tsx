@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import { type HTMLAttributes, type ReactNode, useState } from 'react'
 import { cn } from '../../lib/cn'
 import { Box, Inline, LandmarkHeader, Span, Stack } from '../../primitives'
+import { HamburgerMenu, type HamburgerMenuItem } from '../menus/hamburger-menu'
 
 export const headerVariants = cva('w-full text-am-foreground transition-colors', {
   variants: {
@@ -108,6 +109,10 @@ export interface HeaderProps
   size?: 'sm' | 'md' | 'lg'
   /** Rendered on small viewports (below `md`), typically a `HamburgerMenu`. */
   mobileMenu?: ReactNode
+  /** Shortcut items used to auto-render a `HamburgerMenu` below `md` when `mobileMenu` is omitted. */
+  mobileMenuItems?: readonly HamburgerMenuItem[]
+  /** Accessible title for the auto-generated mobile drawer menu. */
+  mobileMenuTitle?: string
   children?: ReactNode
 }
 
@@ -121,6 +126,8 @@ export function Header({
   actions,
   announcement,
   mobileMenu,
+  mobileMenuItems,
+  mobileMenuTitle,
   align = 'left',
   size = 'md',
   variant,
@@ -131,6 +138,11 @@ export function Header({
   ...props
 }: HeaderProps) {
   const isFloating = variant === 'floating'
+  const resolvedMobileMenu =
+    mobileMenu ??
+    (mobileMenuItems && mobileMenuItems.length > 0 ? (
+      <HamburgerMenu items={mobileMenuItems} title={mobileMenuTitle} />
+    ) : null)
 
   return (
     <LandmarkHeader
@@ -151,7 +163,9 @@ export function Header({
           {brand ? <Box className="flex shrink-0 items-center">{brand}</Box> : null}
           {navigation && align === 'left' ? (
             <Box
-              className={cn(mobileMenu ? 'hidden md:flex md:items-center' : 'flex items-center')}
+              className={cn(
+                resolvedMobileMenu ? 'hidden md:flex md:items-center' : 'flex items-center',
+              )}
             >
               {navigation}
             </Box>
@@ -161,7 +175,7 @@ export function Header({
         {navigation && align === 'center' ? (
           <Box
             className={cn(
-              mobileMenu
+              resolvedMobileMenu
                 ? 'hidden md:flex md:min-w-0 md:flex-1 md:items-center md:justify-center'
                 : 'flex min-w-0 flex-1 items-center justify-center',
             )}
@@ -179,7 +193,7 @@ export function Header({
               {actions}
             </Inline>
           ) : null}
-          {mobileMenu ? <Box className="md:hidden">{mobileMenu}</Box> : null}
+          {resolvedMobileMenu ? <Box className="md:hidden">{resolvedMobileMenu}</Box> : null}
         </Box>
       </Box>
     </LandmarkHeader>

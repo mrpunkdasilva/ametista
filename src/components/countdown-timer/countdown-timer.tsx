@@ -34,7 +34,7 @@ const countdownContainerVariants = cva(
       },
       tone: {
         neutral: '',
-        primary: 'border-am-primary/30 bg-am-secondary/40',
+        primary: 'border-am-surface-selected-border bg-am-surface-selected',
         warning: 'border-am-warning/40 bg-am-warning-surface',
         danger: 'border-am-danger/40 bg-am-danger-surface',
       },

@@ -59,7 +59,7 @@ export function RadioGroup({
             className={cn(
               'inline-flex min-h-9 cursor-pointer items-center gap-2.5 text-sm text-am-foreground',
               variant === 'card' &&
-                'items-start rounded-am-md border border-am-border bg-am-surface p-3.5 transition-colors hover:border-am-muted has-[:checked]:border-am-primary has-[:checked]:bg-am-secondary/35',
+                'items-start rounded-am-md border border-am-border bg-am-surface p-3.5 transition-colors hover:border-am-muted has-[:checked]:border-am-primary has-[:checked]:bg-am-surface-selected',
               option.disabled && 'cursor-not-allowed opacity-55',
             )}
           >

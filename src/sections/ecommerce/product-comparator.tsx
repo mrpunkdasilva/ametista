@@ -370,14 +370,14 @@ export function ProductComparator({
                       data-different={hasDifference ? 'true' : undefined}
                       className={cn(
                         'border-t border-am-border transition-colors',
-                        isHighlighting && hasDifference && 'bg-am-secondary/45',
+                        isHighlighting && hasDifference && 'bg-am-surface-selected',
                       )}
                     >
                       <th
                         scope="row"
                         className={cn(
                           'sticky left-0 z-10 bg-am-surface px-4 py-3.5 text-sm font-medium text-am-foreground',
-                          isHighlighting && hasDifference && 'bg-am-secondary/45',
+                          isHighlighting && hasDifference && 'bg-am-surface-selected',
                         )}
                       >
                         <Inline space={2} align="center" className="justify-between">
@@ -392,7 +392,7 @@ export function ProductComparator({
                           key={product.id}
                           className={cn(
                             'border-l border-am-border px-5 py-3.5 text-sm',
-                            product.recommended && 'bg-am-secondary/15',
+                            product.recommended && 'bg-am-surface-selected/60',
                           )}
                         >
                           {renderFeatureValue(product.features[key])}

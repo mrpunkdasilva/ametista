@@ -343,7 +343,7 @@ export const ProductComparator: Story = {
                   <p className="font-bold">Generic • $6.90</p>
                   <p className="mt-1 text-am-muted">Same active ingredient and bioequivalence.</p>
                 </div>
-                <div className="rounded-am-md border border-am-primary bg-am-secondary/40 p-3 text-xs">
+                <div className="rounded-am-md border border-am-primary bg-am-surface-selected p-3 text-xs">
                   <p className="font-bold">Brand-name • $12.90</p>
                   <p className="mt-1 text-am-muted">Original brand with scored blister pack.</p>
                 </div>

@@ -102,7 +102,7 @@ export function ModelSelector({
             className={cn(
               'flex w-full flex-col items-start gap-2 rounded-am-lg border p-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-focus disabled:cursor-not-allowed disabled:opacity-55',
               isSelected
-                ? 'border-am-primary bg-am-secondary/50 shadow-am-sm'
+                ? 'border-am-primary bg-am-surface-selected shadow-am-sm'
                 : 'border-am-border bg-am-surface hover:border-am-primary/60 hover:bg-am-surface-muted/60',
             )}
           >

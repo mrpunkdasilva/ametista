@@ -156,7 +156,7 @@ export function CodeBlock({
                     data-highlighted={isHighlighted || undefined}
                     className={cn(
                       'flex px-4',
-                      isHighlighted && 'border-l-2 border-am-primary bg-am-secondary/45 pl-3.5',
+                      isHighlighted && 'border-l-2 border-am-primary bg-am-surface-selected pl-3.5',
                     )}
                   >
                     {showLineNumbers ? (

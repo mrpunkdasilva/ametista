@@ -12,7 +12,7 @@ const aiSafetyBannerVariants = cva(
   {
     variants: {
       tone: {
-        info: 'border-am-border bg-am-secondary/45 text-am-foreground',
+        info: 'border-am-border bg-am-surface-selected text-am-surface-selected-fg',
         warning: 'border-am-warning/35 bg-am-warning-surface text-am-foreground',
         danger: 'border-am-danger/40 bg-am-danger-surface text-am-foreground',
         neutral: 'border-am-border bg-am-surface-muted text-am-foreground',

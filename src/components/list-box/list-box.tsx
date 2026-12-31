@@ -413,7 +413,7 @@ export function ListBox({
                 className={cn(
                   'flex min-h-9 cursor-pointer items-center justify-between gap-2.5 rounded-am-sm px-2.5 py-1.5 text-sm transition-colors select-none',
                   selected
-                    ? 'bg-am-secondary/75 font-medium text-am-secondary-fg'
+                    ? 'bg-am-surface-selected font-medium text-am-surface-selected-fg'
                     : 'text-am-foreground hover:bg-am-surface-muted',
                   isFocused && isActive && 'ring-2 ring-inset ring-am-primary/60',
                   !isFocused && isActive && !selected && 'bg-am-surface-muted/60',

@@ -71,7 +71,7 @@ export function ComparisonTable({
                     className={cn(
                       'px-4 py-3.5 text-center font-semibold',
                       plan.highlighted
-                        ? 'bg-am-secondary/40 text-am-primary'
+                        ? 'bg-am-surface-selected text-am-primary'
                         : 'text-am-foreground',
                     )}
                   >
@@ -93,7 +93,7 @@ export function ComparisonTable({
                         key={plan.id}
                         className={cn(
                           'px-4 py-3.5 text-center',
-                          plan.highlighted && 'bg-am-secondary/20',
+                          plan.highlighted && 'bg-am-surface-selected/60',
                         )}
                       >
                         {typeof value === 'boolean' ? (

@@ -26,7 +26,7 @@ const dropzoneSurfaceVariants = cva(
       },
       state: {
         idle: 'border-am-border bg-am-surface hover:border-am-primary/60 hover:bg-am-surface-muted/60',
-        dragging: 'border-am-primary bg-am-secondary/40',
+        dragging: 'border-am-primary bg-am-surface-selected',
         error: 'border-am-danger bg-am-danger-surface/40',
       },
     },
