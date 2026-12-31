@@ -108,25 +108,30 @@ export function ParallaxBox({
   ...props
 }: ParallaxBoxProps) {
   const ref = useRef<HTMLDivElement | null>(null)
-  const [offset, setOffset] = useState(0)
 
   useEffect(() => {
+    const node = ref.current
+    if (!node) return
+
     if (prefersReducedMotion() || typeof window === 'undefined') {
-      setOffset(0)
+      node.style.transform = 'translate3d(0, 0, 0)'
+      node.dataset.parallaxOffset = '0'
       return
     }
 
     let rafId = 0
 
     const update = () => {
-      const node = ref.current
-      if (!node) return
-      const rect = node.getBoundingClientRect()
+      const current = ref.current
+      if (!current) return
+      const rect = current.getBoundingClientRect()
       const viewportCenter = window.innerHeight / 2
       const elementCenter = rect.top + rect.height / 2
       const raw = (viewportCenter - elementCenter) * speed
       const clamped = Math.max(-maxOffset, Math.min(maxOffset, raw))
-      setOffset(Math.round(clamped * 100) / 100)
+      const rounded = Math.round(clamped * 100) / 100
+      current.style.transform = `translate3d(0, ${rounded}px, 0)`
+      current.dataset.parallaxOffset = String(rounded)
     }
 
     const onScroll = () => {
@@ -148,9 +153,9 @@ export function ParallaxBox({
   return (
     <div
       ref={ref}
-      data-parallax-offset={offset}
+      data-parallax-offset="0"
       style={{
-        transform: `translate3d(0, ${offset}px, 0)`,
+        transform: 'translate3d(0, 0, 0)',
         ...style,
       }}
       className={cn('will-change-transform', className)}
@@ -230,7 +235,7 @@ export function ScrollProgressBar({
     >
       <div
         data-testid="scroll-progress-fill"
-        className="h-full origin-left bg-am-primary transition-transform duration-150 ease-out"
+        className="h-full origin-left bg-am-primary motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out"
         style={{ transform: `scaleX(${progress / 100})` }}
       />
     </div>
