@@ -416,3 +416,18 @@ Mapeamento direto dos projetos ativos para transformar o `@opalacorp/ametista` n
   - Lista de tipos de atendimento (15 min, 30 min, 60 min — online/presencial), seleção de data (`DatePicker`), fuso horário, grade de horários, perguntas de qualificação e confirmação com exportação `.ics`.
 - [x] **AvailabilityRulesEditor & ScheduledEventsPanel (Disponibilidade & Agenda)**:
   - Editor de disponibilidade semanal (dias ativos, faixas de horário, buffer entre reuniões e datas bloqueadas) + painel de agendamentos futuros com reagendamento e cancelamento.
+
+---
+
+## 21. Débitos Técnicos Mapeados
+
+Levantamento completo documentado em [`specs/architecture/technical-debt.md`](../architecture/technical-debt.md):
+
+- [ ] **TD-01 (Alta)**: Introduzir subpath exports por domínio/seção (`./components`, `./icons`, `./sections/*`, `./domains/*`) e reduzir o bundle monolítico (`dist/index.js` 2,5 MB).
+- [ ] **TD-02 (Alta)**: Expor `./cn` (ou incluir em `./primitives`) e planejar diretivas `'use client'` granulares para Next.js App Router.
+- [ ] **TD-03 (Alta)**: Concluir migração de `lucide-react` nos 107 arquivos restantes (`src/sections/*` e `src/tests/*`) e remover de `dependencies`.
+- [ ] **TD-04 (Média)**: Ignorar `graphify-out/` no `.prettierignore` e em `eslint.config.mjs`.
+- [ ] **TD-05 (Média)**: Substituir `<div>` cru por primitivos semânticos nas 38 ocorrências de `src/sections/` e auditar `src/components/`.
+- [ ] **TD-06 (Média)**: Cobrir com testes os 19 componentes base e `src/sections/chat/` sem `*.test.tsx`, além das 3 stories faltantes.
+- [ ] **TD-07 (Média)**: Substituir a geração inline de `dist/primitives.d.ts` no script `build` por emissão nativa via `tsc`/bundler.
+- [ ] **TD-08 (Baixa)**: Criar `projects/ametista/AGENTS.md` e remover `build:storybook` redundante do `publish.yml`.
